@@ -19,7 +19,7 @@ So, in order:
 2. **Back:** the spine in detail (each vertebra, the pelvis, then discs if the model has them), with motion spread across the vertebrae in a way biomechanics supports.
 3. **Knees and every other joint.** Zoomed-in joints have their own sister sites: [Site__Health__Elbow](https://github.com/SovereignWebsite/Site__Health__Elbow) (elbow.health.sovereignweb.site) and [Site__Health__Ankle](https://github.com/SovereignWebsite/Site__Health__Ankle) (ankle.health.sovereignweb.site), on the same shared skeleton.
 4. **Later, maybe:** muscles, then fascia, as layers.
-5. **Later:** into My Knee Score and the rest of the family.
+5. **Later:** into the rest of the health family, the seven sites in [site/family/family.json](../site/family/family.json). My Knee Score has left the family (Dinis, 15 Dec 2026 ~21:06Z; Note-HS-5 in [to-cg-1.md](to-cg-1.md)): no links to or from it.
 
 No virtual reality. Live site: https://skeleton.health.sovereignweb.site (this repository, `site/`).
 
