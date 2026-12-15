@@ -8,9 +8,10 @@
   "anterior": "+Z",
   "left": "+X (anatomical left)",
   "angles": "degrees",
-  "axes": "ISB recommendations (Wu et al. 2002 lower limb and spine; Wu et al. 2005 upper limb)"
+  "axes": "ISB recommendations (Wu et al. 2002 lower limb and spine; Wu et al. 2005 upper limb)",
+  "opensim": "cast (x, y, z) = OpenSim ground (-z, y, x); OpenSim stores angles in radians, the cast in degrees."
  },
- "joint_names": "OpenSim coordinate names: the Rajagopal full-body model for the pelvis, lower limb, lumbar and arm (arm names as in the Holzbaur upper-extremity model). Per-level lumbar names (L1_L2_flexion and so on) are this cast's own, in the same style, until a published model's names are adopted.",
+ "joint_names": "OpenSim coordinate names from Rajagopal et al. 2016 (Rajagopal2016.osim) throughout, its arm adapted from Holzbaur et al. 2005. Per-level lumbar names (L1_L2_flexion and so on) are this cast's own, in the same style, until a published model's names are adopted. tests/cast.test.mjs holds the allowed list.",
  "characters": [
   {
    "id": "digital-me",
@@ -218,7 +219,8 @@
     "status": "planned",
     "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
    },
-   "status": "planned"
+   "status": "planned",
+   "note": "Neck: shown, not articulated yet (no cervical coordinates in Rajagopal 2016); cervical names to be adopted from a published model before any motion."
   },
   {
    "id": "ankle",
@@ -373,5 +375,6 @@
    },
    "status": "planned"
   }
- ]
+ ],
+ "sides": "A character that lists joints for one side only serves the other side by mirroring across the sagittal plane (x to -x), with _l and _r swapped, until it publishes both."
 }

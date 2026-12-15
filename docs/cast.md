@@ -8,8 +8,10 @@ Basis: Dinis, 15 Dec 2026, in cl-1.health.conductor's session ([decisions.md](ht
 
 ## Conventions every character follows
 
-- **Frame:** metres, +Y up, +Z anterior, +X anatomical left; angles in degrees; joint axes per the ISB recommendations (Wu et al. 2002, lower limb and spine; Wu et al. 2005, upper limb).
-- **Joint names:** OpenSim coordinate names from the Rajagopal full-body model (for example `hip_flexion_l`, `knee_angle_l`, `ankle_angle_l`, `subtalar_angle_l`, `lumbar_extension`, `elbow_flex_r`, `pro_sup_r`), so Simulation's OpenSim work needs no conversion. Per-level lumbar names (`L4_L5_flexion` and so on) are this cast's own, in the same style, until a published model's names are adopted.
+- **Frame:** metres, +Y up, +Z anterior, +X anatomical left; angles in degrees; joint axes per the ISB recommendations (Wu et al. 2002, lower limb and spine; Wu et al. 2005, upper limb). Against OpenSim's ground frame (X anterior, Y up, Z right; radians): cast (x, y, z) = OpenSim (-z, y, x), and angles convert from radians to degrees.
+- **Sides:** a character that lists one side's joints serves the other by mirroring across the sagittal plane (x to -x, `_l` and `_r` swapped) until it publishes both.
+- **Neck:** Spine shows the neck but does not move it yet; Rajagopal 2016 has no cervical coordinates, so cervical names come from a published model first.
+- **Joint names:** OpenSim coordinate names from Rajagopal et al. 2016 throughout, its arm adapted from Holzbaur et al. 2005 (for example `hip_flexion_l`, `knee_angle_l`, `ankle_angle_l`, `subtalar_angle_l`, `lumbar_extension`, `elbow_flex_r`, `pro_sup_r`), so Simulation's OpenSim work needs no conversion. Per-level lumbar names (`L4_L5_flexion` and so on) are this cast's own, in the same style, until a published model's names are adopted.
 - **Regions:** the family's body-map ids (`neck`, `lower_back`, `left_knee`, `left_ankle_foot` ...) from the template's [body-map.json](https://github.com/SovereignWebsite/Site__Template__Health-Check/blob/dev/site/api/v0/v0.9/data/body-map.json). They are labels for linking and data, not joint names.
 
 ## A released character
