@@ -384,5 +384,5 @@
   }
  ],
  "sides": "A character that lists joints for one side only serves the other side by mirroring across the sagittal plane (x to -x), with _l and _r swapped, until it publishes both.",
- "delivery": "Released characters are published once at https://skeleton.health.sovereignweb.site/cast/characters/<id>/<version>/ (from the owner's vault); family pages fetch them cross-origin and check sha256 against this file (Dinis ~23:03Z)."
+ "delivery": "Released characters are published once at https://skeleton.health.sovereignweb.site/cast/characters/<id>/<version>/ (from the owner's vault). A family page checks every file's sha256 against its own same-origin copy of this file before parsing or rendering; its connect-src adds exactly https://skeleton.health.sovereignweb.site (docs/cast.md)."
 }

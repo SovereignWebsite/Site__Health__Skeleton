@@ -8,18 +8,31 @@ const cast = JSON.parse(readFileSync('site/cast/cast.json', 'utf8'))
 const REGIONS = new Set(['head', 'brain', 'neck', 'left_shoulder', 'right_shoulder', 'chest', 'heart', 'lungs', 'stomach', 'liver', 'kidneys', 'upper_back', 'lower_back', 'left_arm', 'right_arm', 'left_elbow', 'right_elbow', 'left_wrist_hand', 'right_wrist_hand', 'left_hip', 'right_hip', 'left_knee', 'right_knee', 'left_ankle_foot', 'right_ankle_foot'])
 const CAST = ['digital-me', 'skeleton', 'spine', 'ankle', 'elbow', 'shoulder', 'knee']
 const STATUS = new Set(['planned', 'draft', 'released'])
+// cast/1 entry keys (docs/cast.md): required ones always present (null where unstated), optional ones only those listed.
+const REQUIRED = ['id', 'name', 'role', 'owner', 'repository', 'site', 'vault', 'release', 'model', 'joints', 'regions', 'region_data', 'status']
+const OPTIONAL = new Set(['live', 'view_of', 'draft', 'bodies', 'joint', 'shared', 'open', 'note'])
+const MODEL = new Set(['source', 'licence', 'attribution', 'record', 'rig_names', 'note', 'open'])
+const FRAME = { units: 'metres', up: '+Y', anterior: '+Z', left: '+X (anatomical left)', angles: 'degrees' }
 // Allowed joint names: the coordinates of Rajagopal2016.osim (cl-1.google.dev CA-2 checked them), plus this cast's declared per-level lumbar set.
 const sided = ['hip_flexion', 'hip_adduction', 'hip_rotation', 'knee_angle', 'ankle_angle', 'subtalar_angle', 'mtp_angle', 'arm_flex', 'arm_add', 'arm_rot', 'elbow_flex', 'pro_sup', 'wrist_flex', 'wrist_dev']
 const JOINTS = new Set(['pelvis_tilt', 'pelvis_list', 'pelvis_rotation', 'pelvis_tx', 'pelvis_ty', 'pelvis_tz', 'lumbar_extension', 'lumbar_bending', 'lumbar_rotation',
   ...sided.flatMap((j) => [j + '_r', j + '_l']),
   ...['L1_L2', 'L2_L3', 'L3_L4', 'L4_L5', 'L5_S1'].flatMap((l) => ['flexion', 'bending', 'rotation'].map((m) => `${l}_${m}`))])
 
+test('the frame is pinned', () => {
+  for (const [k, v] of Object.entries(FRAME)) assert.equal(cast.frame[k], v, `frame.${k}`)
+  assert.match(cast.frame.opensim, /cast \(x, y, z\) = OpenSim ground \(-z, y, x\)/)
+})
 test('schema and the seven characters, once each', () => {
   assert.equal(cast.schema, 'cast/1')
   assert.deepEqual(cast.characters.map((c) => c.id), CAST)
 })
 for (const c of cast.characters) {
   test(`${c.id}: owner, status, regions, joints, region data`, () => {
+    for (const k of REQUIRED) assert.ok(k in c, `missing ${k}`)
+    for (const k of Object.keys(c)) assert.ok(REQUIRED.includes(k) || OPTIONAL.has(k), `unknown key ${k}`)
+    for (const k of Object.keys(c.model)) assert.ok(MODEL.has(k), `unknown model key ${k}`)
+    assert.ok('source' in c.model && 'licence' in c.model, 'model source and licence')
     assert.ok(c.name && c.owner && c.owner.agent, 'name and owner')
     assert.ok(STATUS.has(c.status), 'status')
     assert.ok(Array.isArray(c.regions) && c.regions.length > 0, 'regions')
@@ -34,6 +47,13 @@ for (const c of cast.characters) {
     }
   })
 }
+test('a one-sided character lists one side only (the other is mirrored)', () => {
+  for (const c of cast.characters) {
+    if (['skeleton', 'spine', 'digital-me'].includes(c.id)) continue
+    const sides = new Set(c.joints.map((j) => j.slice(-2)).filter((x) => x === '_l' || x === '_r'))
+    assert.ok(sides.size <= 1, `${c.id} lists both sides: publish both as a whole-body character or one side only`)
+  }
+})
 test('every lower-limb and arm joint name has a side', () => {
   for (const c of cast.characters) for (const j of c.joints)
     if (/^(hip|knee|ankle|subtalar|mtp|arm|elbow|pro|wrist)_/.test(j)) assert.match(j, /_[lr]$/, j)
