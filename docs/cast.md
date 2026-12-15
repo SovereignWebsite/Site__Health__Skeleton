@@ -10,7 +10,7 @@ Fields of an entry (`cast/1`). Always present: `id`, `name`, `role`, `owner` (ag
 
 ## Conventions every character follows
 
-- **Frame:** metres, +Y up, +Z anterior, +X anatomical left; angles in degrees; joint axes per the ISB recommendations (Wu et al. 2002, lower limb and spine; Wu et al. 2005, upper limb). Against OpenSim's ground frame (X anterior, Y up, Z right; radians): cast (x, y, z) = OpenSim (-z, y, x), and angles convert from radians to degrees.
+- **Frame:** metres, +Y up, +Z anterior, +X anatomical left; angles in degrees; joint axes per the ISB recommendations (Wu et al. 2002, lower limb and spine; Wu et al. 2005, upper limb) as the aim; where an owner's rig follows OpenSim's axes instead, its `rig.json` says so, and the module applies whatever `rig.json` gives. Against OpenSim's ground frame (X anterior, Y up, Z right; radians): cast (x, y, z) = OpenSim (-z, y, x), and angles convert from radians to degrees.
 - **Sides:** a character that lists one side's joints serves the other by mirroring across the sagittal plane (x to -x, `_l` and `_r` swapped) until it publishes both.
 - **Neck:** Spine shows the neck but does not move it yet; Rajagopal 2016 has no cervical coordinates, so cervical names come from a published model first.
 - **Joint names:** OpenSim coordinate names from Rajagopal et al. 2016 throughout, its arm adapted from Holzbaur et al. 2005 (for example `hip_flexion_l`, `knee_angle_l`, `ankle_angle_l`, `subtalar_angle_l`, `lumbar_extension`, `elbow_flex_r`, `pro_sup_r`), so Simulation's OpenSim work needs no conversion. Per-level lumbar names (`L4_L5_flexion` and so on) are this cast's own, in the same style, until a published model's names are adopted.
@@ -53,21 +53,22 @@ Not built yet; this is the contract for whoever builds it (cl-1.health.conductor
 ```js
 import { loadCharacter } from '/cast/character.mjs'
 const c = await loadCharacter(element, 'skeleton', { version: '0.1.0' })   // element: an empty <div> the module fills with a <canvas>
-c.setPose({ knee_angle_l: 30, hip_flexion_l: 20 })   // degrees, cast joint names; unknown names throw; values clamp to rig.json ranges
+c.setPose({ knee_angle_l: 30, hip_flexion_l: 20 })   // degrees, cast joint names; unknown names throw; values outside rig.json ranges clamp and are reported by c.clamped
 c.play('walk'); c.pause(); c.reset()                  // clips from clips/<name>.json; paused at first under prefers-reduced-motion
-c.view('left_knee')                                   // frame a body-map region listed in the character's regions
+c.view('left_knee')                                   // frame a body-map region listed in the character's regions; any other region throws
 c.on('select', (body) => {})                          // a click or tap on a bone: its body name (tibia_l) and region
 c.dispose()
 ```
 
-Rules it must meet, each with a test:
+Rules it must meet, each with a test (cl-1.google.dev SPEC-1 to SPEC-6, Site__Agent__Dev 13411a2):
 
-1. **Trust:** reads the page's own `/cast/cast.json` (same origin) and only the files it lists for that character and version; fetches each from the published URL (`https://skeleton.health.sovereignweb.site/cast/...`), computes sha256 with `crypto.subtle` and rejects any mismatch **before** parsing; then parses glTF from the verified bytes only.
+1. **Trust:** reads the page's own `/cast/cast.json` (same origin) and only the files it lists for that character and version; fetches each from the published URL (`https://skeleton.health.sovereignweb.site/cast/...`) with `credentials: 'omit'` and `redirect: 'error'`, computes sha256 with `crypto.subtle` and rejects any mismatch **before** parsing; then parses from the verified bytes only. A test with a fake fetch covers good bytes, tampered bytes, a network error and a 404, and asserts the parser is never called on failure (the lesson from Shoulder's viewer).
 2. **No external references:** a glTF whose buffers or images use a URI (other than none, with everything embedded in the GLB) is rejected (test with a crafted GLB; cl-1.google.dev's CK-5 and its note on 148da3e).
-3. **Rig:** `rig.json` gives, per body, its parent and joint centre (metres, cast frame), per coordinate its axis, range and sign (Rajagopal names, ISB axes); the module applies coordinates as rotations about those axes in parent order. A test poses `knee_angle_l` positive and asserts the ankle goes posterior (−Z), as `tests/atlas-01-knee.test.mjs` does for Atlas 01.
-4. **Mirroring:** for a character that lists one side only, `setPose` on the other side's names mirrors x to −x and swaps `_l` and `_r`.
-5. **Page rules:** no `innerHTML`, no `eval` or `new Function`, no storage, no cookies, no network except the verified fetches; works under the family CSP with `connect-src 'self' https://skeleton.health.sovereignweb.site`; theme from `prefers-color-scheme` and `data-theme` through CSS custom properties in `character.css`; keyboard focusable canvas with a text label naming the character and its pose.
-6. **Region data:** the module reads or writes none; a site's own Drive code handles `health-region-<id>.json`.
+3. **Rig:** `rig.json` gives, per body, its parent and joint centre (metres, cast frame), and per joint its coordinates in order, each with its axis (a unit vector in the parent's frame, already in the cast frame), range and sign (Rajagopal names). **The axes in `rig.json` are authoritative and applied exactly as given:** the module does no ISB or OpenSim conversion (Ankle's rig uses OpenSim's axes, Elbow's wrist Rajagopal's universal joint; each owner converts once, when building `rig.json`). Within a joint, coordinates apply in the order listed, each about the axis as moved by the ones before (hip: flexion, adduction, rotation; wrist: flexion, then deviation about the moved axis). Bodies compose in parent order. A rest pose captured from scanned bones is undone by orientation, not per axis: local rotation = q(values) · q(rest)⁻¹, never q(values − rest) (Elbow's EV-1 was exactly that bug). A test poses `knee_angle_l` positive and asserts the ankle goes posterior (−Z), as `tests/atlas-01-knee.test.mjs` does for Atlas 01.
+4. **Mirroring:** for a character that lists one side only, the other side is its reflection in the sagittal plane: positions map (x, y, z) to (−x, y, z), and because a rotation axis is an axial vector, a rotation by θ about (aₓ, a_y, a_z) maps to a rotation by θ about (aₓ, −a_y, −a_z) (not (−aₓ, a_y, a_z)). `setPose` on the other side's names (swap `_l` and `_r`) applies that mapped rotation. A test poses `knee_angle_r` positive on a left-only character and asserts the right ankle goes posterior.
+5. **Reader:** the restricted GLB reader checks the header, both chunk lengths and every accessor's bounds against the buffer, and fails closed on anything unexpected; each release is run through the Khronos glTF validator before it is pinned.
+6. **Page rules:** no `innerHTML`, no `eval` or `new Function`, no storage, no cookies, no network except the verified fetches; works under the family CSP with `connect-src 'self' https://skeleton.health.sovereignweb.site`; theme from `prefers-color-scheme` and `data-theme` through CSS custom properties in `character.css`; keyboard focusable canvas with a text label naming the character and its pose.
+7. **Region data:** the module reads or writes none; a site's own Drive code handles `health-region-<id>.json`.
 
 Reference behaviour: cg-1.health.skeleton's Health Studio walking reveal (docs on dev from PR #10): one motion phase shared by surface and skeleton, the camera following a point on the left foot; with its known limits (the surface can intersect bones; the foot is not held to the ground).
 
