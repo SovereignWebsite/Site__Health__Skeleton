@@ -1,0 +1,56 @@
+{
+  "spine0.glb.gz": {
+    "url": "https://skeleton.health.sovereignweb.site/assets/models/spine0.glb.gz",
+    "sha256": "683905a228966d3305d1ad862a0f88ff34e372645b7b48d9d71a90bffa8bc340",
+    "bytes": 461323,
+    "credit": "BodyParts3D CC BY 4.0 via Human Atlas and Motion Atlas"
+  },
+  "pelvis.glb.gz": {
+    "url": "https://skeleton.health.sovereignweb.site/assets/models/pelvis.glb.gz",
+    "sha256": "4cd55b31bdd731a7d8203abf7d73a56950037de0b9fa1d647d260b45b2809727",
+    "bytes": 83801,
+    "credit": "BodyParts3D CC BY 4.0 via Human Atlas and Motion Atlas"
+  },
+  "head0.glb.gz": {
+    "url": "https://skeleton.health.sovereignweb.site/assets/models/head0.glb.gz",
+    "sha256": "b3ead6f8ed14ae29b995c956a43a4cbe93f14c613ddc1b901c915eae7f0c401c",
+    "bytes": 424796,
+    "credit": "BodyParts3D CC BY 4.0 via Human Atlas and Motion Atlas"
+  },
+  "spine1.glb.gz": {
+    "url": "https://skeleton.health.sovereignweb.site/assets/models/spine1.glb.gz",
+    "sha256": "d10d44e6fb97c120fa65c77702b59c8b4330402d444103240daa3b99e7718ecb",
+    "bytes": 449659,
+    "credit": "BodyParts3D CC BY 4.0 via Human Atlas and Motion Atlas"
+  },
+  "ribs.glb.gz": {
+    "url": "https://skeleton.health.sovereignweb.site/assets/models/ribs.glb.gz",
+    "sha256": "4df1007468390dc7d31a5b5cb9dd63ce44e032abb2e1d5f6644dcb2325ad72c3",
+    "bytes": 501076,
+    "credit": "BodyParts3D CC BY 4.0 via Human Atlas and Motion Atlas"
+  },
+  "body.glb.gz": {
+    "url": "https://skeleton.health.sovereignweb.site/assets/models/body.glb.gz",
+    "sha256": "d2fd3fcb72c5abd4838dae04f904c2668542b8b0bf27a746ffc78bb04e729940",
+    "bytes": 708032,
+    "credit": "BodyParts3D CC BY 4.0 via Human Atlas and Motion Atlas"
+  },
+  "head1.glb.gz": {
+    "url": "https://skeleton.health.sovereignweb.site/assets/models/head1.glb.gz",
+    "sha256": "142a41fe3309f67f19d43c1c375451a4a644a9430da0f6e49676d5ac76f75eb6",
+    "bytes": 391212,
+    "credit": "BodyParts3D CC BY 4.0 via Human Atlas and Motion Atlas"
+  },
+  "knee.glb": {
+    "url": "https://raw.githubusercontent.com/SovereignWebsite/AgileCell__Education__Knee-VR/bf6a2ed3a754d828574bb7a4b42610ccbaf84797/site/assets/models/knee.glb",
+    "sha256": "799a96c1537fb97a94d6224f0807adfd5bec0f1638e5e297ec2544a17e8203f8",
+    "bytes": 1766696,
+    "credit": "SPL Knee Atlas via Knee VR"
+  },
+  "cycles.json": {
+    "url": "https://skeleton.health.sovereignweb.site/assets/motion/cycles.json",
+    "sha256": "52ad9338cc2be656809886935811a28dd3ac74c482719ef5af6b9dee58a4bd4e",
+    "bytes": 79871,
+    "credit": "CMU 02_01 and 02_03 via Motion Atlas"
+  }
+}
