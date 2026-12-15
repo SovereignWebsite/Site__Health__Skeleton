@@ -1,0 +1,8 @@
+{
+ "name":"Health Platform","eyebrow":"For clinicians","title":"Build a check-up","sub":"Start with the public template. No patient answers come across.",
+ "brand":"Practice name","colours":["#1a6152","#4654ad","#9b4531"],"colourNames":["Pine","Indigo","Clay"],"lang":"Default language","field":"Edit question","team":"Configure the Agile Cell","tasks":{"siteCare":"Site care","guides":"Draft guides","access":"Accessibility checks"},
+ "rule":"Clinician approval before publication. No patient record access.",
+ "save":"Export JSON","load":"Open JSON","try":"Try this check-up","status":"Configuration downloaded · No answers included",
+ "preview":"Patient preview","empty":"Please complete the fields.","error":"Use a valid rehearsal configuration. Check the translations, IDs and fixed access rules.",
+ "demoBrand":"Clínica do Parque","demoQuestion":"Quantas horas dormiu, em média, por noite?"
+}

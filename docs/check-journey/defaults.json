@@ -1,0 +1,13 @@
+{
+ "version":1,
+ "brand":{"name":"Sovereign Health","colour":"#1a6152"},
+ "defaultLocale":"en-GB",
+ "locales":{"en-GB":{"label":"English (UK)","direction":"ltr","title":"Your check-up","unit":"hours","intro":"Think about the past week. Choose the answer that feels closest."},"pt-PT":{"label":"Português (PT)","direction":"ltr","title":"O seu questionário","unit":"horas","intro":"Pense na última semana. Escolha a resposta mais próxima."}},
+ "questions":[
+  {"id":"sleep_hours","options":[5,6,7,8,9],"text":{"en-GB":"Hours of sleep per night","pt-PT":"Horas de sono por noite"}},
+  {"id":"energy","options":[1,2,3,4,5],"text":{"en-GB":"Energy · 1 low to 5 high","pt-PT":"Energia · 1 baixa a 5 alta"}},
+  {"id":"stress","options":[1,2,3,4,5],"text":{"en-GB":"Stress · 1 low to 5 high","pt-PT":"Stress · 1 baixo a 5 alto"}}
+ ],
+ "operation":{"tasks":["siteCare"],"clinicalApproval":true,"patientRecordAccess":false},
+ "storage":{"target":"Google Drive","environment":"rehearsal","connected":false}
+}
