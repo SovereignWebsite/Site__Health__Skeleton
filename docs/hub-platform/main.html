@@ -1,0 +1,86 @@
+<main>
+<nav id="local" aria-label="Site navigation"></nav>
+<section>
+  <div class="copy">
+    <div class="kicker">Personal check-up</div>
+    <h1>How are you<br><em>feeling today?</em></h1>
+    <p id="intro">Take a few minutes to record how you feel. Come back to see what’s changed since your last check-up.</p>
+    <div class="actions">
+      <a class="primary" target="_blank" rel="noopener" href="https://health.sovereignweb.site/google/">Start a check-up <span>↗</span></a>
+      <a class="minor" target="_blank" rel="noopener" href="https://health.sovereignweb.site/visit/">Try a sample visit</a>
+    </div>
+<div id="diary" hidden>
+  <div id="regions" class="pills" aria-label="Example regions"></div>
+  <div class="ledger">
+    <div class="keyline"><strong id="region"></strong><span>Stiffness · out of 10</span></div>
+    <div id="visits" class="pills"></div>
+    <p id="entry" aria-live="polite"></p>
+    <a id="zoom">Explore anatomy →</a>
+  </div>
+</div>
+<div tabindex="-1" id="builder" hidden>
+ <label for="template">01　Choose a starting point</label>
+ <select id="template"></select>
+ <label>02　Choose the work you need</label>
+ <div class="pills" tabindex="-1" id="options">
+  <button aria-pressed="true" disabled>Template ✓</button>
+  <button aria-pressed="true">Setup</button>
+  <button aria-pressed="true">Agile Cell</button>
+ </div>
+ <div class="actions"><button id="saveBrief" class="primary">Download brief ↓</button><a class="minor" target="_blank" rel="noopener" href="https://riskmandate.ai/contact.html">Discuss your site ↗</a></div>
+ <small id="scope" aria-live="polite"></small>
+</div>
+    <div class="choices" role="group" aria-label="Explore the body">
+      <a href="#tour" id="tourLink">▷　Watch Digital Me walk　·　9 s</a>
+      <button data-view="shoulder">Shoulder</button>
+      <button data-view="skeleton">Skeleton</button>
+      <button data-view="spine">Spine</button>
+      <button data-view="elbow">Elbow</button>
+      <button data-view="knee">Knee</button>
+      <button data-view="ankle">Ankle</button>
+    </div>
+  </div>
+  <div id="exhibit" data-view="twin">
+    <div id="sample" hidden></div><div class="stage">
+      
+      <canvas id="twin" tabindex="0" aria-label="Digital Me. Drag or use arrow keys to rotate. Select a body marker." width="600" height="940"></canvas>
+      <canvas id="model" hidden tabindex="0" aria-label="3D model. Drag or use arrow keys to turn."></canvas>
+      <div id="loading" role="status" hidden></div>
+      <div id="callout"><span>Digital Me</span><strong id="area" aria-live="polite">Left knee</strong></div>
+    </div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <div id="bodyControls">
+        <select id="shape" aria-label="Body shape"><option value="neutral">Neutral</option><option value="female">Female</option><option value="male">Male</option></select>
+        <select id="size" aria-label="Body size"><option value="regular">Regular</option><option value="smaller">Smaller</option><option value="larger">Larger</option></select>
+      </div>
+      <label id="motionControls" hidden><input type="range" id="progress" aria-label="Motion position" min="0" max="100" value="20"><output id="value"></output></label>
+      <button id="reset">Reset</button>
+    </div>
+    <p id="caption"></p>
+  </div>
+</section>
+<article class="panel" id="notes" tabindex="-1">
+<div><div class="kicker">Field notes</div><h2 id="guideTitle"></h2></div>
+<p id="noteA"></p><p id="noteB"></p>
+</article>
+<div id="patient" class="panel">
+<div><div class="kicker">Your record</div><h2>Keep it in your Drive.</h2></div>
+<p>Try a <a href="https://health.sovereignweb.site/visit/?example=1">sample visit</a> without signing in. For your own check-ups, use the live Health site to review your answers and save to your Google Drive.</p>
+<p><a href="https://health.sovereignweb.site/google/">Sign in with Google ↗</a><br><a href="https://health.sovereignweb.site/how-it-works/">How it works</a><br><a href="https://health.sovereignweb.site/privacy/">Privacy and deletion</a></p>
+</div>
+<article id="briefNotes" tabindex="-1" hidden>
+<div class="panel"><div><div class="kicker">01　Template</div><h2>Make it yours.</h2><p id="one"></p><a id="openExample">Open example →</a></div>
+<div><div class="kicker">02　Setup</div><h2>Launch the site.</h2><p id="two"></p></div>
+<div><div class="kicker">03　Operation</div><h2>Keep it current.</h2><p id="operate"></p></div></div>
+<div class="panel" id="underneath" tabindex="-1"><h2>How it works</h2><p><b>Google sign-in and Drive</b><br>The live Health check-up keeps a person’s record in their own Drive. Connecting Google to a new site requires its own setup and permissions. This preview never requests access.</p><p><b>Models and licences</b><br>Digital Me uses a procedural body. The walking skeleton uses BodyParts3D and CMU motion. The knee has its own atlas. <a href="#credits" id="creditsLink">Read the credits and licences</a>.</p></div>
+<div class="panel" id="governance" tabindex="-1"><h2>Who can change what?</h2><p>For example, an agent can draft a guide. A named clinician approves its medical wording before publication. The site team records the decision. Agree these boundaries before launch.</p><p><a href="https://riskmandate.ai/">Risk Mandate ↗</a><br><a href="https://agenticcells.ai/">Meet the cells ↗</a><br>Please keep patient information out of enquiries.</p></div>
+</article>
+</main>
+<footer><span id="buildSlot"></span><span>Digital Me · Illustrative movement · Fictional examples</span><a id="source" target="_blank" rel="noopener">Open Digital Me ↗</a></footer>
+<details id="credits"><summary>About the models</summary>
+<p>The figure comes from Health Check. The spine, elbow and ankle are close-ups of the Motion Atlas reference skeleton. Knee VR provides a separate left knee model. This review contains its own 3D models. No visit is opened. Information, not medical advice.</p>
+<p>The tour fits the neutral Digital Me surface to the reference walking rig. The fit and motion are illustrative. Digital Me uses Health Check's procedural mesh and body anchors. The selectable markers are examples. Shapes are display presets.</p>
+<p>BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Simplified, posed and recoloured via Human Atlas and Skeleton. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Adapted walking trials 02_01 and 02_03.</p>
+<p>Modified SPL Knee Atlas via Knee VR. New lighting, colours and illustrative hinge motion. Source notices below.</p>
+<pre>MODEL_NOTICES</pre></details>
