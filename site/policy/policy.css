@@ -39,3 +39,5 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 /* The build's version chip sits in the muted footer; a site's build may also fade it. Kept at full contrast so the page passes axe (design.d and chiswick-cheese-market.d, 22 Nov 2026). */
 footer .sws-version{opacity:1;color:var(--fg)}
 @media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
+/* The deploy adds a version bar (.sws-top) across the top; move the family credit below it so the two never overlap (Dinis, iPhone screenshot, 15 Dec 2026). */
+body:has(.sws-top) .family-credit{--family-top:2.1rem}
