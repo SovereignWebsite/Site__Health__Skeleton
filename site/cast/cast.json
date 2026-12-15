@@ -306,7 +306,7 @@
     "agent": "cl-1.health.shoulder@dinis",
     "session": "session_018yvwtLLbCvDL99a5JpKnpi"
    },
-   "repository": null,
+   "repository": "SovereignWebsite/Site__Health__Shoulder",
    "site": null,
    "vault": null,
    "release": null,
@@ -314,7 +314,11 @@
     "source": null,
     "licence": null
    },
-   "joints": [],
+   "joints": [
+    "arm_flex_r",
+    "arm_add_r",
+    "arm_rot_r"
+   ],
    "regions": [
     "left_shoulder",
     "right_shoulder"
@@ -326,7 +330,9 @@
     "status": "planned",
     "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
    },
-   "status": "planned"
+   "status": "planned",
+   "joint": "acromial_r (Rajagopal)",
+   "open": "Scapula and clavicle degrees of freedom: names to be adopted from a published model (Holzbaur upper extremity or Seth thoracoscapular) before any display."
   },
   {
    "id": "knee",
