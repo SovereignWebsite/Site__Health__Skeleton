@@ -11,5 +11,23 @@ j=j.replace('../../assets/vendor/three/0.180.0/three.module.min.js','data:text/j
 import re
 j,n=re.subn(r"await \(await fetch\('\.\./\.\./assets/motion/cycles.json'\)\)\.json\(\)",lambda _:Path('site/assets/motion/cycles.json').read_text().strip(),j)
 assert n==1 and "fetch('../../assets/" not in j
-html=(a/'index.html').read_text().replace('src="viewer.js">','>'+j).replace('</body>','<!-- '+(v/'LICENSE.txt').read_text()+' --></body>')
+# Bind inline content in the standalone artefact only. The hosted page retains
+# its original family policy and external styles and scripts.
+import hashlib
+def digest(text):
+    return base64.b64encode(hashlib.sha256(text.encode()).digest()).decode()
+
+css=(a/'page.css').read_text()
+policy=(f"default-src 'none'; script-src 'sha256-{digest(j)}' data:; "
+        f"style-src 'sha256-{digest(css)}'; img-src data:; connect-src data:; "
+        "base-uri 'none'; form-action 'none'; object-src 'none'")
+html=(a/'index.html').read_text()
+html,count=re.subn(r'(<meta http-equiv="Content-Security-Policy" content=")[^"]+(">)',
+                   lambda match:match[1]+policy+match[2],html)
+assert count==1
+style='<link rel="stylesheet" href="page.css">'
+script='<script type="module" src="viewer.js"></script>'
+assert style in html and script in html
+html=html.replace(style,'<style>'+css+'</style>').replace(script,'<script type="module">'+j+'</script>')
+html=html.replace('</body>','<!-- '+(v/'LICENSE.txt').read_text()+' --></body>')
 Path('Skeleton-Atlas.html').write_text(html)
