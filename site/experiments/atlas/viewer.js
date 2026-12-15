@@ -71,8 +71,63 @@ async function load(name) {
     byKey.set(node.extras.key, m)
   }
 }
+const tracks = []
+let paired = false
+const countRows = () => (paired ? 2 : 1)
+const peakCache = new Map()
+const offsetFrame = (gait, frame) => (peak(cycles[gait]) + frame + 120) % 240
+const slot = (row, reference) => row * 2 + (reference ? 0 : 1)
+function drawChain(w, h) {
+  const el = $('track')
+  el.width = w
+  el.height = h
+  if (!$('trace').checked || view !== 0) return
+  const ctx = el.getContext('2d')
+  const cell = h / countRows()
+  function line(row, index, points, colour, ghost = false) {
+    const half = w / 2
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(index * half, row * cell, half, cell)
+    ctx.clip()
+    const coords = points.map((p) => {
+      const q = p.clone().project(camera)
+      return [
+        index * half + ((q.x + 1) * half) / 2,
+        row * cell + ((1 - q.y) * cell) / 2,
+      ]
+    })
+    ctx.beginPath()
+    for (const point of coords) ctx.lineTo(...point)
+    if (ghost) ctx.setLineDash([5, 5])
+    ctx.lineWidth = ghost ? 2 : 3
+    ctx.strokeStyle = colour
+    ctx.shadowColor = '#08141f'
+    ctx.shadowBlur = 3
+    ctx.stroke()
+    ctx.setLineDash([])
+    for (const point of coords) {
+      ctx.beginPath()
+      ctx.arc(...point, ghost ? 3 : w < 640 ? 3.5 : 5, 0, 2 * Math.PI)
+      ctx.fillStyle = colour
+      ctx.fill()
+      ctx.strokeStyle = '#092535'
+      ctx.lineWidth = 1.4
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
+  for (let row = 0; row < countRows(); row++) {
+    line(row, 0, tracks[row * 2], '#66f4d7')
+    line(row, 1, tracks[row * 2], '#66f4d7', true)
+    line(row, 1, tracks[row * 2 + 1], '#ff953c')
+  }
+}
+
 function draw() {
-  const a = canvas.clientWidth / canvas.clientHeight
+  const a =
+    ((canvas.clientWidth / canvas.clientHeight) * countRows()) /
+    (compare ? 2 : 1)
   const h =
     ((canvas.clientWidth < 510 ? 1.16 : 1) * scale * Math.max(1, 0.52 / a)) / 2
   Object.assign(camera, { left: -h * a, right: h * a, top: h, bottom: -h })
@@ -81,7 +136,28 @@ function draw() {
     .add(target)
   camera.lookAt(target)
   camera.updateProjectionMatrix()
-  renderer.render(scene, camera)
+  if (!compare) {
+    renderer.render(scene, camera)
+    return
+  }
+  const w = canvas.clientWidth,
+    height = canvas.clientHeight,
+    half = Math.floor(w / 2)
+  renderer.setScissorTest(true)
+  for (let row = 0; row < countRows(); row++) {
+    const cellHeight = Math.floor(height / countRows())
+    const bottom = paired && row === 0 ? cellHeight : 0
+    const cell = bottom ? height - bottom : cellHeight
+    for (let i = 0; i < 2; i++) {
+      usePose(i === 0, row)
+      renderer.setViewport(i * half, bottom, i ? w - half : half, cell)
+      renderer.setScissor(i * half, bottom, i ? w - half : half, cell)
+      renderer.render(scene, camera)
+    }
+  }
+  drawChain(w, height)
+  renderer.setScissorTest(false)
+  renderer.setViewport(0, 0, w, height)
 }
 function inView(m) {
   const { zone } = m.userData
@@ -227,11 +303,195 @@ function limbs(rig, row, s) {
   const upper = (rig[k + 'arm'] = segment(rig.trunk, shoulder, elbow, dir(3)))
   rig[k + 'forearm'] = segment(upper, elbow, wrist, dir(4))
 }
+// Comparison uses the same sampled stride and rest geometry on both sides.
+// The angle is a sagittal proxy referenced to the atlas ankle-to-toe vector.
+let compare = false,
+  baseline = null
+const sideStart = () => ($('side').value === 'left' ? 7 : 22)
+function ankleAngle(row, k) {
+  return (
+    (Math.atan2(-row[k + 5], -row[k + 4]) +
+      Math.atan2(row[k + 7], row[k + 8]) +
+      Math.atan2(0.041, 0.167)) /
+    rad
+  )
+}
+function peak(c = clip()) {
+  const key = c.source + sideStart()
+  if (peakCache.has(key)) return peakCache.get(key)
+  let best = 0,
+    f = 0
+  for (let i = 0; i <= 240; i++) {
+    const v = ankleAngle(sample(c, i / 240), sideStart())
+    if (v > best) {
+      best = v
+      f = i
+    }
+  }
+  peakCache.set(key, f)
+  return f
+}
+function changeStride(row) {
+  const k = sideStart(),
+    start = ankleAngle(row, k),
+    cap = +$('cap').value
+  const loss = Math.max(0, start - cap),
+    shared = $('strategy').value === 'shared'
+  // Illustrative allocation, not a fitted clinical response.
+  const shin = shared ? 0.55 * loss : 0,
+    thigh = shared ? 0.25 * loss : 0,
+    tilt = shared ? 0.2 * loss : 0
+  function pitch(i, d) {
+    const dir = new V()
+      .fromArray(row, k + i * 3)
+      .applyAxisAngle(new V(1, 0, 0), d * rad)
+    dir.toArray(row, k + i * 3)
+  }
+  pitch(0, -thigh)
+  pitch(1, -shin)
+  pitch(2, loss - shin)
+  row[1] += tilt
+  row[4] -= tilt
+  const lumbarActive = lumbar.some((_, i) => +$('w' + i).value > 0)
+  return {
+    side: $('side').value,
+    cap,
+    before: start,
+    after: ankleAngle(row, k),
+    loss,
+    knee: thigh - shin,
+    hip: thigh + tilt,
+    pelvis: tilt,
+    lumbar: lumbarActive ? -tilt : 0,
+  }
+}
+function showChange(d) {
+  const signed = (v) =>
+    (v > 0.049 ? '+' : '') + (Math.abs(v) < 0.05 ? 0 : v).toFixed(1) + '°'
+  $('limit').textContent = d.cap + '°'
+  $('affected').textContent = d.side + ' · ' + d.cap + '° limit'
+  $('affected').textContent = $('affected').textContent.toUpperCase()
+  $('actual').textContent =
+    d.before.toFixed(1) + '° → ' + d.after.toFixed(1) + '°'
+  for (const key of ['knee', 'hip', 'pelvis', 'lumbar'])
+    $('delta-' + key).textContent = signed(d[key])
+  $('status').textContent =
+    d.loss < 0.001
+      ? 'Below the limit at this frame'
+      : d.loss.toFixed(1) + '° removed at the ankle'
+}
+function setPaired(enabled) {
+  if (!enabled && !paired) return
+  paired = enabled
+  document.querySelector('main').classList.toggle('paired', paired)
+  $('pair').setAttribute('aria-pressed', paired)
+  $('pair').textContent = paired ? 'One stride' : 'Walk + run'
+  $('motion').disabled = paired
+  $('frame').setAttribute(
+    'aria-label',
+    paired ? 'Stride offset from peak bend' : 'Frame',
+  )
+  if (enabled && !compare) toggleLab(true)
+  else inspectPeak()
+}
+function toggleLab(active) {
+  if (!active && paired) {
+    paired = false
+    document.querySelector('main').classList.remove('paired')
+    $('pair').setAttribute('aria-pressed', false)
+    $('pair').textContent = 'Walk + run'
+    $('motion').disabled = false
+    $('frame').setAttribute('aria-label', 'Frame')
+  }
+  compare = active
+  document.querySelector('main').classList.toggle('compare', active)
+  $('lab').hidden = !active
+  $('compare').setAttribute('aria-pressed', active)
+  $('compare').textContent = active ? 'Exit comparison' : 'Compare ankles'
+  $('motion')
+    .querySelectorAll('option')
+    .forEach((o, i) => (o.disabled = active && i < 3))
+  if (active) {
+    if (!clip()) $('motion').selectedIndex = 3
+    $('style').selectedIndex = 0
+    focus(0)
+    inspectPeak()
+  } else {
+    baseline = null
+    focus(0)
+  }
+}
+function inspectPeak() {
+  stop()
+  if (view === 0) {
+    yaw = $('side').value === 'left' ? 1.35 : -1.35
+    scale = 2.35
+  }
+  setFrame(paired ? 120 : peak())
+}
+function usePose(reference, row = 0) {
+  for (const m of meshes) {
+    m.matrix.copy(m.poses[slot(row, reference)])
+    m.matrixWorldNeedsUpdate = true
+  }
+}
+
 function pose() {
-  const f = +$('frame').value,
-    t = f / 240,
-    c = clip(),
+  if (paired) {
+    const frame = +$('frame').value
+    const states = ['walking', 'running'].map((name, index) => {
+      const f = offsetFrame(name, frame)
+      baseline = applyPose(true, index, f, name)
+      return applyPose(false, index, f, name)
+    })
+    snapshot = {
+      motion: 'paired',
+      frame,
+      walking: states[0],
+      running: states[1],
+    }
+    const [walk, run] = states.map((s) => s.changes)
+    showChange(walk)
+    const fixed = (x) => (Math.abs(x) < 0.05 ? '0.0' : x.toFixed(1))
+    for (const [index, d] of [walk, run].entries()) {
+      const cells = $('values').querySelectorAll(
+        'tr td:nth-child(' + (index + 2) + ')',
+      )
+      ;[d.before, d.after, d.knee, d.hip, d.pelvis, d.lumbar].forEach(
+        (n, k) => {
+          cells[k].textContent =
+            (k >= 2 && n >= 0.05 ? '+' : '') + fixed(n) + '°'
+        },
+      )
+    }
+    $('count').textContent =
+      frame === 120 ? 'At peak' : ((frame - 120) / 2.4).toFixed(1) + '%'
+    $('source').textContent = 'Aligned at peak ankle bend · 4 s replay'
+    $('axis').textContent = 'Walking flexion'
+    $('status').textContent =
+      'Ankle reduction · ' +
+      fixed(walk.loss) +
+      '° walk / ' +
+      fixed(run.loss) +
+      '° run'
+    draw()
+    return
+  }
+  if (compare && clip()) {
+    baseline = applyPose(true)
+    applyPose(false)
+  } else applyPose(false)
+}
+function applyPose(
+  reference,
+  index = 0,
+  f = +$('frame').value,
+  name = motionName(),
+) {
+  const t = f / 240,
+    c = cycles[name],
     row = c ? sample(c, t) : null
+  const changes = compare && row && !reference ? changeStride(row) : null
   const angle = (1 - Math.cos(2 * Math.PI * t)) * 0.5
   const total = row
     ? row.slice(4, 7)
@@ -258,23 +518,52 @@ function pose() {
       .multiply(pivot(p, rotation(local.map((a) => a / 2))))
     chain = chain.clone().multiply(pivot(p, rotation(local)))
     rig['L' + (i + 1)] = chain
-    $('a' + i).textContent =
-      local[
-        $('motion').selectedIndex === 1
-          ? 2
-          : $('motion').selectedIndex === 2
-            ? 1
-            : 0
-      ].toFixed(1) + '°'
+    if (index === 0)
+      $('a' + i).textContent =
+        local[
+          $('motion').selectedIndex === 1
+            ? 2
+            : $('motion').selectedIndex === 2
+              ? 1
+              : 0
+        ].toFixed(1) + '°'
   }
   rig.trunk = chain
   if (row) {
     limbs(rig, row, 1)
     limbs(rig, row, -1)
   }
+  // Match one virtual forefoot point to the reference at this instant.
+  // This is a moving anchor, not ground contact or a two-foot constraint.
+  const left = $('side').value === 'left'
+  const anchor = row
+    ? new V(left ? 0.085 : -0.085, 0.032, 0.145).applyMatrix4(
+        rig[left ? 'lfoot' : 'rfoot'],
+      )
+    : null
+  if (changes) {
+    const offset = baseline.clone().sub(anchor)
+    changes.anchorShift = offset.toArray()
+    for (const matrix of new Set(Object.values(rig)))
+      matrix.premultiply(shift(offset))
+    changes.residual = anchor.clone().add(offset).distanceTo(baseline)
+  }
+  if (compare) {
+    const sign = left ? 1 : -1,
+      k = left ? 'l' : 'r'
+    tracks[slot(index, reference)] = [
+      new V(sign * 0.085, 0.032, 0.145).applyMatrix4(rig[k + 'foot']),
+      new V(sign * 0.073, 0.073, -0.022).applyMatrix4(rig[k + 'shin']),
+      new V(sign * 0.079, 0.45, -0.018).applyMatrix4(rig[k + 'thigh']),
+      new V(sign * 0.089, 0.886, -0.012).applyMatrix4(pelvis),
+      lumbar[4].pivot.clone().applyMatrix4(pelvis),
+      lumbar[0].pivot.clone().applyMatrix4(chain),
+    ]
+  }
   // Follow the pelvis in close studies, keeping the entire reference in the world view.
+  const [dx, dy, dz] = changes?.anchorShift ?? [0, 0, 0]
   const follow = view
-    ? new M().makeTranslation(0, -(row?.[0] || 0), 0)
+    ? new M().makeTranslation(-dx, -(row?.[0] || 0) - dy, -dz)
     : new M()
   for (const m of meshes) {
     const { zone } = m.userData
@@ -291,10 +580,21 @@ function pose() {
     m.matrix.copy(follow).multiply(rig[m.segment] || (fixed ? pelvis : chain))
     if (zone === 'spine' && $('style').selectedIndex === 5)
       m.matrix.elements[13] += (centre(m).y - 1.25) * 0.38
+    if (compare) {
+      const key = slot(index, reference)
+      m.poses ??= []
+      m.poses[key] ??= new M()
+      m.poses[key].copy(m.matrix)
+    }
     m.matrixWorldNeedsUpdate = true
   }
+  if (reference) return anchor
+  if (paired)
+    return { motion: name, frame: f, changes, levels, seconds: t * c.seconds }
+  if (changes) showChange(changes)
   snapshot = {
     motion: motionName(),
+    changes,
     frame: f,
     levels,
     seconds: t * (c?.seconds || 5),
@@ -318,6 +618,8 @@ function pose() {
 }
 function chooseMotion(name) {
   if (!names.includes(name)) throw Error('Unknown motion')
+  if (paired) setPaired(false)
+  if (compare && names.indexOf(name) < 3) toggleLab(false)
   stop()
   $('motion').selectedIndex = names.indexOf(name)
   if (clip() && view === 0) {
@@ -326,7 +628,8 @@ function chooseMotion(name) {
     scale = 2.09
   }
   if (!clip() && view === 3) focus(2)
-  setFrame(0)
+  if (compare) inspectPeak()
+  else setFrame(0)
 }
 function play() {
   stop()
@@ -352,7 +655,7 @@ function tick(now) {
   if (!playing) return
   cursor =
     (cursor +
-      (((now - time) * 0.24) / (clip()?.seconds || 5)) *
+      (((now - time) * 0.24) / (paired ? 4 : clip()?.seconds || 5)) *
         ($('slow').checked ? 0.25 : 1)) %
     240
   time = now
@@ -371,8 +674,11 @@ function focus(i) {
   if (!clip()) $('frame').value = 0
   pitch = 0.04
   yaw = [0.28, -2.64, 1.15, 0.2][i]
-  scale = [2.03, 0.95, 0.245, 0.43][i]
-  if (clip() && i === 0) {
+  scale = (compare ? [2.35, 1.14, 0.31, 0.46] : [2.03, 0.95, 0.245, 0.43])[i]
+  if (compare && i === 0) {
+    yaw = $('side').value === 'left' ? 1.35 : -1.35
+    scale = 2.35
+  } else if (clip() && i === 0) {
     yaw = 1.19
     scale = 2.09
   }
@@ -422,6 +728,11 @@ function selectBone(key) {
   refresh()
 }
 function reset() {
+  if (compare) toggleLab(false)
+  $('cap').value = 8
+  $('strategy').value = 'shared'
+  $('side').value = 'left'
+  $('trace').checked = true
   $('style').selectedIndex = 0
   $('motion').selectedIndex = 0
   $('slow').checked = false
@@ -433,6 +744,17 @@ function zoom(f) {
   draw()
 }
 function controls() {
+  $('pair').onclick = () => setPaired(!paired)
+  $('method').onclick = () => {
+    $('rules').hidden = !$('rules').hidden
+    $('method').setAttribute('aria-expanded', !$('rules').hidden)
+  }
+  $('trace').onchange = draw
+  $('compare').onclick = () => toggleLab(!compare)
+  $('side').onchange = inspectPeak
+  $('cap').oninput = pose
+  $('strategy').onchange = pose
+  $('peak').onclick = inspectPeak
   modes.forEach((v, i) => button('views', v, () => focus(i)))
   for (let i = 1; i <= 5; i++)
     button('levels', 'L' + i, () => selectBone('L' + i))
@@ -543,7 +865,9 @@ function controls() {
         new V(-dx, dy, 0)
           .applyQuaternion(camera.quaternion)
           .multiplyScalar(
-            (camera.top - camera.bottom) / canvas.clientHeight / (d ? 2 : 1),
+            ((camera.top - camera.bottom) * countRows()) /
+              canvas.clientHeight /
+              (d ? 2 : 1),
           ),
       )
     } else {
@@ -557,16 +881,23 @@ function controls() {
     points.delete(e.pointerId)
     if (moved > 5) return
     const r = canvas.getBoundingClientRect()
+    const u = (e.x - r.left) / r.width,
+      v = (e.y - r.top) / r.height
+    if (compare) {
+      usePose(u < 0.5, paired && v >= 0.5 ? 1 : 0)
+      scene.updateMatrixWorld(true)
+    }
     ray.setFromCamera(
       {
-        x: (2 * (e.x - r.left)) / r.width - 1,
-        y: 1 - (2 * (e.y - r.top)) / r.height,
+        x: 2 * (compare ? (u * 2) % 1 : u) - 1,
+        y: 1 - 2 * (paired ? (v * 2) % 1 : v),
       },
       camera,
     )
     const hit = ray.intersectObjects(
       meshes.filter((m) => m.visible && m.userData.layer !== 'skin'),
     )[0]
+    if (compare) usePose(false)
     if (hit) selectBone(hit.object.userData.key)
   }
 }
@@ -604,7 +935,11 @@ try {
   }).observe(canvas)
   $('caption').textContent =
     'Drag to turn · Pinch or scroll to zoom · Shift + drag to pan'
+  if (location.hash === '#ankle') toggleLab(true)
+  if (location.hash === '#strides') setPaired(true)
   window.skeleton = {
+    compareStrides: setPaired,
+    compareAnkle: toggleLab,
     play(name) {
       if (name) chooseMotion(name)
       play()
