@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "asset": "Health-family.jpg",
+      "sha256": "bcd96b27dbd265587a3cb12eaec5daa2ba8c64894feb87f0a815ea07e194cc12"
+    },
+    {
+      "asset": "Walking-reveal.mp4",
+      "sha256": "7f3a1761e55f814bc7fad823c61585404ed112eaa08d864d50965ab56af0d528"
+    },
+    {
+      "asset": "Walking-reveal.gif",
+      "sha256": "e4a95d14d38d72ab9f8744665f2191ff64603f10a178019ee2507e9548c25c79"
+    }
+  ],
+  "source": "Local browser captures of the PRs in README.md. Fictional examples and adult reference models.",
+  "licence": "CC BY 4.0 for original review content. Third-party material retains its own terms.",
+  "anatomy": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "motion": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.",
+  "terms": "See the corresponding site assets/models and assets/motion LICENCES.json files for source and changes."
+}
