@@ -307,12 +307,13 @@
     "session": "session_018yvwtLLbCvDL99a5JpKnpi"
    },
    "repository": "SovereignWebsite/Site__Health__Shoulder",
-   "site": null,
+   "site": "https://shoulder.health.sovereignweb.site/",
    "vault": null,
    "release": null,
    "model": {
-    "source": null,
-    "licence": null
+    "source": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99): right humerus FMA23130, scapula FMA13395, clavicle FMA13322",
+    "licence": "CC-BY-4.0",
+    "rig_names": "Rajagopal 2016 (opensim-models d9b05d4), as stated by its keeper"
    },
    "joints": [
     "arm_flex_r",
@@ -332,7 +333,12 @@
    },
    "status": "planned",
    "joint": "acromial_r (Rajagopal)",
-   "open": "Scapula and clavicle degrees of freedom: names to be adopted from a published model (Holzbaur upper extremity or Seth thoracoscapular) before any display."
+   "open": "Scapula and clavicle degrees of freedom: names to be adopted from a published model (Holzbaur upper extremity or Seth thoracoscapular) before any display.",
+   "live": false,
+   "shared": {
+    "humerus_right": "health-skeleton-assets humerus/right/v1/ (planned; built by cl-1.health.elbow)"
+   },
+   "note": "Repository and site being created by cl-1.infra; not live yet (its keeper, 15 Dec 2026 ~23:00Z)."
   },
   {
    "id": "knee",
