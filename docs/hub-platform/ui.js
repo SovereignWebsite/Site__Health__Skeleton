@@ -238,7 +238,7 @@ const studies={
  left_shoulder:['Left shoulder','shoulder',[4,2,3],['Felt stiff reaching up.','A little easier this morning.','Noticed it carrying a bag.']],
  left_elbow:['Left elbow','elbow',[2,3,1],['Stiff first thing.','Long day typing.','Barely noticed it today.']]
 }
-let region='left_ankle_foot',visit=2,route
+let region='left_knee',visit=2,route
 const offer={
  health:['Digital Me','A personal check-up with a body map and example visits.'],
  metrics:['Health metrics','An index of dated readings and documents.'],
@@ -286,6 +286,16 @@ function brief(){
  const parts=['Sovereign Health   /   '+label+'\n\n'+description]
  const setup=el('options').children[1].getAttribute('aria-pressed')==='true'
  const cell=el('options').children[2].getAttribute('aria-pressed')==='true'
+ el('sitePlan').hidden=!setup
+ el('cellPlan').hidden=!cell
+ el('receipt').hidden=true
+ const practice=setup?document.querySelector('#brands [aria-pressed=true]').textContent:'Sovereign Health'
+ const jobs=[...document.querySelectorAll('#roles [aria-pressed=true]')].map(b=>b.textContent)
+ const review=jobs.includes('Draft guides')?'A clinician approves each guide before publication.':'A named person approves changes before release.'
+ el('approval').textContent=review+' No patient record access.'
+ el('sample').textContent=practice+' / '+label
+ if(setup)parts.push('Practice — '+practice+' (example brand)')
+ if(cell)parts.push('Responsibilities — '+(jobs.join(', ')||'To agree')+'\n'+el('approval').textContent)
  if(setup)parts.push('Setup — agree branding, content, hosting, accessibility and pre-launch review with the practice.')
  if(cell)parts.push('Agile Cell — assign people and agents to maintain the site. Define permitted actions, approval gates and escalation in Risk Mandate Agent Behaviour Policies.')
  parts.push('Agree clinical review, data handling, costs and ownership before launch. No patient information requested.')
@@ -295,12 +305,20 @@ function brief(){
  el('operate').textContent=cell?'An Agile Cell of people and AI agents maintains your site. Risk Mandate policies define access, permitted changes and human approval.':'Your team maintains the site and reviews changes.'
  return parts.join('\n\n')
 }
-for(const b of el('options').children)b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));brief()}
+for(const b of el('brands').children)b.onclick=()=>{
+ for(const sibling of el('brands').children)sibling.setAttribute('aria-pressed',String(sibling===b))
+ brief()
+}
+for(const b of document.querySelectorAll('#options button, #roles button'))b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));brief()}
 el('saveBrief').onclick=()=>{
  const a=document.createElement('a')
  a.download='Sovereign-Health-'+current+'.txt'
- a.href=URL.createObjectURL(new Blob([brief()],{type:'text/plain'}))
- a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ const summary=brief()
+ a.href=URL.createObjectURL(new Blob([summary],{type:'text/plain'}))
+ a.click()
+ el('receipt').textContent='Brief prepared · '+a.download
+ el('receipt').hidden=false
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 function compose(site){
  const pro=platform(),me=journal()

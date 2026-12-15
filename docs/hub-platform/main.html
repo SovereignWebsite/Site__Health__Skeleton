@@ -24,11 +24,20 @@
  <label>02　Choose the work you need</label>
  <div class="pills" tabindex="-1" id="options">
   <button aria-pressed="true" disabled>Template ✓</button>
-  <button aria-pressed="true">Setup</button>
-  <button aria-pressed="true">Agile Cell</button>
+  <button aria-pressed="false">Setup</button>
+  <button aria-pressed="false">Agile Cell</button>
+ </div>
+ <div id="sitePlan" hidden>
+  <label >03　Practice identity · fictional examples</label>
+  <div class="pills" id="brands"><button aria-pressed="true">Sovereign Health</button><button aria-pressed="false">Willow Physio</button></div>
+ </div>
+ <div id="cellPlan" hidden>
+  <label>04　Agile Cell responsibilities</label>
+  <div class="pills" id="roles"><button aria-pressed="true">Site care</button><button aria-pressed="false">Draft guides</button><button aria-pressed="false">Accessibility checks</button></div>
+  <div id="approval" role="status"></div>
  </div>
  <div class="actions"><button id="saveBrief" class="primary">Download brief ↓</button><a class="minor" target="_blank" rel="noopener" href="https://riskmandate.ai/contact.html">Discuss your site ↗</a></div>
- <small id="scope" aria-live="polite"></small>
+ <div hidden id="receipt" role="status"></div><small id="scope" aria-live="polite"></small>
 </div>
     <div class="choices" role="group" aria-label="Explore the body">
       <a href="#tour" id="tourLink">▷　Watch Digital Me walk　·　9 s</a>

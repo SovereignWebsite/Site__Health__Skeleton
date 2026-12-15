@@ -99,3 +99,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 }
 
 #buildSlot a{font-weight:bold;color:var(--mark)} #buildSlot:empty{display:none} [data-screen=platform] #buildSlot{display:none}
+
+#approval,#receipt{color:var(--mark);font-size:14px;margin-top:14px;line-height:1.5}
+#builder button[aria-pressed=true]:not(:disabled)::before{content:'✓';margin-right:5px}
+#roles button{padding:10px;font-size:13px}
+[data-screen=platform] h1{font-size:clamp(38px,4vw,64px)}
+[data-screen=platform] #exhibit{position:sticky;top:16px;align-self:start}
+#sample{margin-bottom:12px;font-weight:bold}
+@media(max-width:740px){[data-screen=platform] #exhibit{position:static}}

@@ -26,10 +26,14 @@ with sync_playwright() as api:
    t.wait_for_selector('#builder')
    assert t.input_value('#template')=='ankle'
    t.locator('#options button').nth(1).click()
+   t.locator('#brands button').nth(1).click()
+   t.locator('#options button').nth(2).click()
+   t.locator('#roles button').nth(1).click()
+   t.locator('#roles button').nth(2).click()
    with t.expect_download() as download:
     t.locator('#saveBrief').click()
    brief=download.value.path().read_text()
-   assert 'Setup —' not in brief and 'Agile Cell —' in brief and 'Ankle' in brief
+   assert 'Willow Physio' in brief and 'A clinician approves' in brief and 'Accessibility checks' in brief and 'Setup —' in brief and 'Agile Cell —' in brief and 'Ankle' in brief
    for key in ['health','metrics','supplements','shoulder','elbow','knee','ankle','skeleton','spine','simulation']:
     t.select_option('#template',key)
     t.wait_for_function("key=>document.querySelector('#openExample').hash==='#'+key",arg=key)

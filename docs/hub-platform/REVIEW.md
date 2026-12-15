@@ -11,6 +11,6 @@ Both pages contain the same code and differ by initial route. The two real domai
 For the keeper, please build and archive the two generated files in the public asset vault after review. Generated HTML and screenshots are excluded from Git. SHA-256 from the local build with pinned dependencies follows.
 
 ```
-12cb56895cc0bd08e26aadb5ae4e61efd19e753f692c628d9410421ceabe0059  Health-Hub.html
-566d7262ccb110526c42efdecfd3d43fe211a2579548ea6198573f74e85dd18e  Health-Platform.html
+6d5d2b4dbc805508499a702820e1920d608b37832767852158f6fa4afeee827f  Health-Hub.html
+56cebb2f713b300443d87311690193f8d16782b2b1ecc57fd36dec050426947a  Health-Platform.html
 ```
