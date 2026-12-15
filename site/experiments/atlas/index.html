@@ -1,43 +1,345 @@
 <!doctype html>
 <html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skeleton • Motion atlas</title>
-<meta name="description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Skeleton">
-<meta property="og:locale" content="en_GB">
-<meta property="og:url" content="https://skeleton.health.sovereignweb.site/experiments/atlas/">
-<meta property="og:title" content="Skeleton">
-<meta property="og:description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
-<meta property="og:image" content="https://skeleton.health.sovereignweb.site/assets/share/card-1200x630.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Skeleton">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Skeleton">
-<meta name="twitter:description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
-<meta name="twitter:image" content="https://skeleton.health.sovereignweb.site/assets/share/card-1200x630.jpg">
-<link rel="canonical" href="https://skeleton.health.sovereignweb.site/experiments/atlas/">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0a1521;color:#e9f3fa;font:15px system-ui}header,footer,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:16px 3vw}header{border-bottom:1px solid #283744}b{font-weight:550}header b{font-size:20px;letter-spacing:-.6px}small,footer,p{font-size:13px;color:#aabbcc}strong{color:#78e2d2;font:600 11px monospace;letter-spacing:1.7px;text-transform:uppercase}main{display:grid;grid-template-columns:1fr 324px;max-width:1550px;margin:auto}section{position:relative;min-width:0;background:radial-gradient(ellipse,#243e52,#0a1521 73%);height:max(680px,82vh)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}aside{background:#101e2b;padding:22px;border-left:1px solid #283744}h1{font:normal 33px Georgia;margin:9px 0}h2{font-size:17px;margin:8px 0}p{line-height:1.55;margin:6px 0 12px}button,select{background:#192c3c;color:inherit;border:1px solid #354958;border-radius:8px;padding:9px 11px;font:inherit;font-size:13px;cursor:pointer;min-height:38px}button:hover,button:focus-visible,select:focus-visible{border-color:#77decd}button[aria-pressed=true],#play{background:#80e0cf;color:#0a2430}nav button{flex:1}select{width:100%;margin:8px 0}hr{border:0;border-top:1px solid #2b3c4b;margin:19px 0}input{accent-color:#79dacb;vertical-align:middle}input[type=range]{width:100%}label{font-size:14px}#layers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#tools,#caption{position:absolute;left:18px}#tools{top:16px}#caption{bottom:15px;background:#091724dd;padding:8px 12px;border-radius:8px;font-size:12px}footer{border-top:1px solid #283744}a{color:#95dcd6}#levels button{padding:7px 10px}#levels{gap:5px;margin:5px 0 10px}#part{min-height:22px}.paper{background:radial-gradient(ellipse,#f9f7ed,#b7c7ce)}
-@media(max-width:760px){main{display:block}section{height:59svh;min-height:390px}header b{font-size:16px}header{padding:10px}#tools{top:9px;left:9px}#tools button{padding:7px}aside{padding:16px}#caption{bottom:5px;left:7px}h1{font-size:26px}}
-</style></head>
-<body><header><b>Skeleton &nbsp; / &nbsp; Motion atlas</b><nav id="views"></nav><button id="reset">Reset</button></header>
-<main><section><canvas aria-label="Rotatable adult anatomy. Use the structure list and camera buttons for keyboard access."></canvas>
-<div id="tools" class="row"><button>Front</button><button>Side</button><button>Back</button><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button></div>
-<div id="caption">Loading reference anatomy…</div></section>
-<aside><strong>01 &nbsp; / &nbsp; Study</strong><h1 id="title">Whole body</h1>
-<select id="style" aria-label="Visual approach"><option>Illuminated</option><option>Ivory on paper</option><option>Colour by region</option><option>Mesh study</option><option>Transparent body</option><option>Exploded spine</option></select>
-<hr><strong>02 &nbsp; / &nbsp; Structure</strong><h2 id="part" aria-live="polite">Select a surface</h2>
-<div class="row" id="levels"></div><select id="bones" aria-label="Choose structure"></select>
-<div class="row"><button id="solo">Isolate</button><button id="hide">Hide</button><button id="restore">Restore</button></div>
-<hr><strong>03 &nbsp; / &nbsp; Layers</strong><div id="layers"></div>
-<label>Rib cage opacity<input id="opacity" type="range" min="0" max="100" value="100"></label>
-<hr><strong>04 &nbsp; / &nbsp; Movement</strong><select id="motion" aria-label="Movement"><option>Forward bend</option><option>Side bend</option><option>Axial turn</option></select>
-<div class="row"><button id="play">Play</button><button id="prev">−1</button><button id="next">+1</button><label><input id="slow" type="checkbox"> Slow</label><small id="count"></small></div>
-<input id="frame" aria-label="Frame" type="range" min="0" max="240" value="0"><p>Illustrative motion only. No motion capture or validated joint mechanics. Skin hides during movement.</p></aside></main>
-<footer><span>One adult reference anatomy. Information, not medical advice.</span><span>Adapted from BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a> · <a href="https://github.com/ashemag/human-atlas">Human Atlas</a></span></footer>
-<script type="module" src="viewer.js"></script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skeleton • Motion atlas</title>
+    <meta
+      name="description"
+      content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Skeleton" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:url"
+      content="https://skeleton.health.sovereignweb.site/experiments/atlas/"
+    />
+    <meta property="og:title" content="Skeleton" />
+    <meta
+      property="og:description"
+      content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository."
+    />
+    <meta
+      property="og:image"
+      content="https://skeleton.health.sovereignweb.site/assets/share/card-1200x630.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Skeleton" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skeleton" />
+    <meta
+      name="twitter:description"
+      content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository."
+    />
+    <meta
+      name="twitter:image"
+      content="https://skeleton.health.sovereignweb.site/assets/share/card-1200x630.jpg"
+    />
+    <link
+      rel="canonical"
+      href="https://skeleton.health.sovereignweb.site/experiments/atlas/"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0a1521;
+        color: #e9f3fa;
+        font: 15px system-ui;
+      }
+      header,
+      footer,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 16px 3vw;
+      }
+      header {
+        border-bottom: 1px solid #283744;
+      }
+      b {
+        font-weight: 550;
+      }
+      header b {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+      }
+      small,
+      footer,
+      p {
+        font-size: 13px;
+        color: #aabbcc;
+      }
+      strong {
+        color: #78e2d2;
+        font: 600 11px monospace;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 324px;
+        max-width: 1550px;
+        margin: auto;
+      }
+      section {
+        position: relative;
+        min-width: 0;
+        background: radial-gradient(ellipse, #243e52, #0a1521 73%);
+        height: max(680px, 82vh);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      aside {
+        background: #101e2b;
+        padding: 22px;
+        border-left: 1px solid #283744;
+      }
+      h1 {
+        font: normal 33px Georgia;
+        margin: 9px 0;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 8px 0;
+      }
+      p {
+        line-height: 1.55;
+        margin: 6px 0 12px;
+      }
+      button,
+      select {
+        background: #192c3c;
+        color: inherit;
+        border: 1px solid #354958;
+        border-radius: 8px;
+        padding: 9px 11px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        min-height: 38px;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      button:hover,
+      button:focus-visible,
+      select:focus-visible {
+        border-color: #77decd;
+      }
+      button[aria-pressed='true'],
+      #play {
+        background: #80e0cf;
+        color: #0a2430;
+      }
+      nav button {
+        flex: 1;
+      }
+      select {
+        width: 100%;
+        margin: 8px 0;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #2b3c4b;
+        margin: 19px 0;
+      }
+      input {
+        accent-color: #79dacb;
+        vertical-align: middle;
+      }
+      input[type='range'] {
+        width: 100%;
+      }
+      label {
+        font-size: 14px;
+      }
+      #layers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 12px 0;
+      }
+      #tools,
+      #caption {
+        position: absolute;
+        left: 18px;
+      }
+      #tools {
+        top: 16px;
+      }
+      #caption {
+        bottom: 15px;
+        background: #091724dd;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+      footer {
+        border-top: 1px solid #283744;
+      }
+      a {
+        color: #95dcd6;
+      }
+      #levels button {
+        padding: 7px 10px;
+      }
+      #levels {
+        gap: 5px;
+        margin: 5px 0 10px;
+      }
+      #part {
+        min-height: 22px;
+      }
+      .paper {
+        background: radial-gradient(ellipse, #f9f7ed, #b7c7ce);
+      }
+      @media (max-width: 760px) {
+        main {
+          display: block;
+        }
+        section {
+          height: 59svh;
+          min-height: 390px;
+        }
+        header b {
+          font-size: 16px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+        }
+        nav button {
+          padding: 6px;
+          white-space: nowrap;
+        }
+        header {
+          padding: 10px;
+        }
+        #tools {
+          top: 9px;
+          left: 9px;
+        }
+        #tools button {
+          padding: 7px;
+        }
+        aside {
+          padding: 16px;
+        }
+        #caption {
+          bottom: 5px;
+          left: 7px;
+        }
+        h1 {
+          font-size: 26px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>Skeleton &nbsp; / &nbsp; Motion atlas</b>
+      <nav id="views"></nav>
+      <button id="reset">Reset</button>
+    </header>
+    <main>
+      <section>
+        <canvas
+          aria-label="Rotatable adult anatomy. Use the structure list and camera buttons for keyboard access."
+        ></canvas>
+        <div id="tools" class="row">
+          <button>Front</button><button>Side</button><button>Back</button
+          ><button aria-label="Zoom out">−</button
+          ><button aria-label="Zoom in">+</button>
+        </div>
+        <div id="caption">Loading reference anatomy…</div>
+      </section>
+      <aside>
+        <strong>01 &nbsp; / &nbsp; Study</strong>
+        <h1 id="title">Whole body</h1>
+        <select id="style" aria-label="Visual approach">
+          <option>Illuminated</option>
+          <option>Ivory on paper</option>
+          <option>Colour by region</option>
+          <option>Mesh study</option>
+          <option>Transparent body</option>
+          <option>Exploded spine</option>
+        </select>
+        <hr />
+        <strong>02 &nbsp; / &nbsp; Structure</strong>
+        <h2 id="part" aria-live="polite">Select a surface</h2>
+        <div class="row" id="levels"></div>
+        <select id="bones" aria-label="Choose structure"></select>
+        <div class="row">
+          <button id="solo">Isolate</button><button id="hide">Hide</button
+          ><button id="restore">Restore</button>
+        </div>
+        <hr />
+        <strong>03 &nbsp; / &nbsp; Layers</strong>
+        <div id="layers"></div>
+        <label
+          >Rib cage opacity<input
+            id="opacity"
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+        /></label>
+        <hr />
+        <strong>04 &nbsp; / &nbsp; Movement</strong
+        ><select id="motion" aria-label="Movement">
+          <option>Forward bend</option>
+          <option>Side bend</option>
+          <option>Axial turn</option>
+        </select>
+        <div class="row">
+          <button id="play">Play</button><button id="prev">−1</button
+          ><button id="next">+1</button
+          ><label><input id="slow" type="checkbox" /> Slow</label
+          ><small id="count"></small>
+        </div>
+        <input
+          id="frame"
+          aria-label="Frame"
+          type="range"
+          min="0"
+          max="240"
+          value="0"
+        />
+        <p>
+          Illustrative motion only. No motion capture or validated joint
+          mechanics. Skin hides during movement.
+        </p>
+      </aside>
+    </main>
+    <footer>
+      <span>One adult reference anatomy. Information, not medical advice.</span
+      ><span
+        >Adapted from BodyParts3D, © The Database Center for Life Science
+        licensed under
+        <a href="https://creativecommons.org/licenses/by/4.0/"
+          >CC Attribution 4.0 International</a
+        >
+        · <a href="https://github.com/ashemag/human-atlas">Human Atlas</a></span
+      >
+    </footer>
+    <script type="module" src="viewer.js"></script>
+  </body>
+</html>
