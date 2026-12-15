@@ -42,7 +42,7 @@
     "credit": "BodyParts3D CC BY 4.0 via Human Atlas and Motion Atlas"
   },
   "knee.glb": {
-    "url": "https://raw.githubusercontent.com/SovereignWebsite/AgileCell__Education__Knee-VR/dev/site/assets/models/knee.glb",
+    "url": "https://raw.githubusercontent.com/SovereignWebsite/AgileCell__Education__Knee-VR/bf6a2ed3a754d828574bb7a4b42610ccbaf84797/site/assets/models/knee.glb",
     "sha256": "799a96c1537fb97a94d6224f0807adfd5bec0f1638e5e297ec2544a17e8203f8",
     "bytes": 1766696,
     "credit": "SPL Knee Atlas via Knee VR"
