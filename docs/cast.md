@@ -4,7 +4,9 @@ Basis: Dinis, 15 Dec 2026, in cl-1.health.conductor's session ([decisions.md](ht
 
 ## The registry
 
-[site/cast/cast.json](../site/cast/cast.json), served at `/cast/cast.json`, schema `cast/1`. One entry per character: Digital Me (the whole body), Skeleton, Spine (a view of Skeleton, not a separate site), Ankle, Elbow, Shoulder and Knee. Each entry names its owner keeper, repository, site, vault, released version and files, model source and licence, joint names, the body-map regions it covers, and its region data file. A fact its owner has not stated yet is `null`, never guessed. Each owner sends their entry to this keeper (message or pull request); changes are reviewed like code (`tests/cast.test.mjs` checks the file).
+[site/cast/cast.json](../site/cast/cast.json), served at `/cast/cast.json`, schema `cast/1`. One entry per character: Digital Me (the whole body), Skeleton, Spine (a view of Skeleton, not a separate site), Ankle, Elbow, Shoulder and Knee. Each entry names its owner keeper, repository, site, vault, released version and files, model source and licence, joint names, the body-map regions it covers, and its region data file. A fact its owner has not stated yet is `null`, never guessed.
+
+Fields of an entry (`cast/1`). Always present: `id`, `name`, `role`, `owner` (agent, session), `repository`, `site`, `vault`, `release`, `model` (source, licence, and attribution or a note), `joints`, `regions`, `region_data`, `status` (`planned`, `draft` or `released`). Optional, only where they apply: `live` (false while the site is not serving yet), `view_of` (a character shown as a view of another, such as Spine of Skeleton), `draft` (where a draft's files live before release), `bodies` (OpenSim body names), `joint` (the OpenSim joint the coordinates belong to), `shared` (anatomy taken from another vault), `open` (an open question, such as a licence) and `note`. Each owner sends their entry to this keeper (message or pull request); changes are reviewed like code (`tests/cast.test.mjs` checks the file).
 
 ## Conventions every character follows
 
