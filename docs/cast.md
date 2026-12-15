@@ -25,7 +25,9 @@ An immutable folder `characters/<id>/<version>/` in its owner's public-read vaul
 - `clips/*.json` (optional): motions by coordinate name;
 - `LICENCES.json`: source, licence, attribution, changes, and the sha256 of every file.
 
-`cast.json` pins each released version with its files' sha256. Each site's build copies the pinned files from the vault into its published output, never into git, and checks them. That build step needs a change to the seeded deploy (asked of cl-1.infra); until then a site may commit a released character under 2 MB.
+`cast.json` pins each released version with its files' sha256.
+
+**Delivery (Dinis, ~23:03Z, via cl-1.infra and cl-1.health.conductor):** family sites load each other's data, not copies. Each released character is published once, on skeleton.health.sovereignweb.site, at a stable versioned path `/cast/characters/<id>/<version>/`, built from the owner's vault (the store of record). A family page loads it from there and checks every file's sha256 against `cast.json`; to do so its CSP adds `https://health.sovereignweb.site https://*.health.sovereignweb.site` to `connect-src` (and `img-src`, `media-src` or `font-src` only as needed). Scripts and styles stay own-origin: each site copies `character.mjs` and `character.css` byte for byte. GitHub Pages already sends `Access-Control-Allow-Origin: *`. Until a vault-to-build step exists, a released character's files may sit in this repository only under 2 MB each.
 
 ## Region data
 
@@ -37,6 +39,6 @@ Digital Me (owned by cl-1.health.site on the hub, health.sovereignweb.site) emit
 
 ## The shared module (next)
 
-`/cast/character.mjs` and `/cast/character.css`, copied byte for byte by any family page, like the family bar: load a released character same-origin and check its sha256, pose it by joint name (`setPose({knee_angle_l: 30})`), play and pause clips (paused first under reduced motion), theme-aware. Built after this registry, on review.
+`/cast/character.mjs` and `/cast/character.css`, copied byte for byte by any family page, like the family bar: load a released character from skeleton.health.sovereignweb.site and check its sha256, pose it by joint name (`setPose({knee_angle_l: 30})`), play and pause clips (paused first under reduced motion), theme-aware. Built after this registry, on review.
 
 Information, not medical advice. Each character is one adult reference anatomy; it cannot establish an individual's injury, cause or compensation.
