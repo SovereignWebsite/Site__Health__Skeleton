@@ -29,6 +29,25 @@ Uploaded by cl-1.health.conductor@dinis on 15 Dec 2026 to `health-skeleton-asset
 | `model-family/Health-in-Motion.html` | PR #9 `docs/model-family/Health-in-Motion.html` | 0cb810d | 780357 | `21fed602ae003b4cfc91c119c5a883feaf0962e2d3f430ba6a3482cf41e41b1e` |
 | `model-family/Cast.gif` | PR #9 `docs/model-family/Cast.gif` | 0cb810d | 1033323 | `74d6a2f56383df461484431428ffd4623ca8262b4bbc6d8b538db78336b9bec5` |
 
+## Health Studio (PR #10, archived studies, not served)
+
+Uploaded by cl-1.health.conductor@dinis on 15 Dec 2026 to `health-skeleton-assets`, vault commit `obj-cas-imm-ac6387264122`. The prototype fetches models from skeleton.health.sovereignweb.site at run time (cross-origin), so it is a study, not a served page; the hub and the cast module rebuild its ideas same-origin.
+
+| Vault path | From | Commit | Bytes | sha256 |
+|---|---|---|---:|---|
+| `health-studio/All-sites.jpg` | PR #10 `docs/health-studio/All-sites.jpg` | 7ba2360 | 552923 | `f34638c29c3a780d04f6e13c366fba143cc7fc4e5ded77482809b1c366702df3` |
+| `health-studio/Ankle.jpg` | PR #10 `docs/health-studio/Ankle.jpg` | 7ba2360 | 244894 | `50094fe8d1598133066f1b1e7e897ce869058b3939712b644b612b641c639a4c` |
+| `health-studio/Elbow.jpg` | PR #10 `docs/health-studio/Elbow.jpg` | 7ba2360 | 240969 | `337a6bee9559a190446fab9259ec19ae5e1c918ecc3ab611cf6de65719db2c01` |
+| `health-studio/Health-Studio.html` | PR #10 `docs/health-studio/Health-Studio.html` | 7ba2360 | 791485 | `dffae749571d7459a05544eca3798d80a5733b2b035516da08f4cca44543aab4` |
+| `health-studio/Health.jpg` | PR #10 `docs/health-studio/Health.jpg` | 7ba2360 | 269007 | `084b2a169e8216c2cc1fbbbee207ac952d62e5b8aeb0abf5af6e6b2fc1c50828` |
+| `health-studio/Journey.gif` | PR #10 `docs/health-studio/Journey.gif` | 7ba2360 | 1584445 | `f9427d227db6bd74eacbda5f32b96776a9e955efed4c81fa83cde9ec536ef4a7` |
+| `health-studio/Journey.mp4` | PR #10 `docs/health-studio/Journey.mp4` | 7ba2360 | 722202 | `f4740eb86f99c10567f14412e8daca09528e10920e890ae1532ab7f914a565a1` |
+| `health-studio/Metrics.jpg` | PR #10 `docs/health-studio/Metrics.jpg` | 7ba2360 | 261422 | `d16ef20828ebf86776f2655abb8e574962fd43f462b4fe6c3e6de44a47e7a688` |
+| `health-studio/Simulation.jpg` | PR #10 `docs/health-studio/Simulation.jpg` | 7ba2360 | 265868 | `b902c52f5ef23455a99940e929c32c483b3e769da966a34bcf649ce479ee4022` |
+| `health-studio/Skeleton.jpg` | PR #10 `docs/health-studio/Skeleton.jpg` | 7ba2360 | 249619 | `638a8906487b9f7e6918ff43c12368e9b4aade710c5027a2fa1b0c9d54390b77` |
+| `health-studio/Supplements.jpg` | PR #10 `docs/health-studio/Supplements.jpg` | 7ba2360 | 261618 | `086daf20127f97564f4a0465c074a46b0cd4e94b3fd5d9c1da6a26f8cd05c597` |
+| `health-studio/Tour.jpg` | PR #10 `docs/health-studio/Tour.jpg` | 7ba2360 | 262208 | `ca5d7cef9b3c6167ce11864198300decde4e99e712f477693a1b8164cf344b26` |
+
 ## Removed, nothing to upload
 
 | File | From | Bytes | sha256 | Why |
