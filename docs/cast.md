@@ -1,0 +1,38 @@
+# The cast: shared model characters for the health family
+
+Basis: Dinis, 15 Dec 2026, in cl-1.health.conductor's session ([decisions.md](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/health/decisions.md)): ~22:45Z, "a cast of characters, which is a digital me, the ankle, the shoulder, the knee ... they are our models"; ~22:52Z, "go ahead with the cast structure ... integrate with the digital me, which is the whole part ... and the navigation that we're going to bring from the template"; ~22:55Z, more fields when zooming into a region, kept on each site for now, combined later by Digital Me. Design input: [model-family.md](model-family.md) (cg-1.health.skeleton's PR #9). Kept by cl-1.health.skeleton@dinis, the owner of the shared anatomy.
+
+## The registry
+
+[site/cast/cast.json](../site/cast/cast.json), served at `/cast/cast.json`, schema `cast/1`. One entry per character: Digital Me (the whole body), Skeleton, Spine (a view of Skeleton, not a separate site), Ankle, Elbow, Shoulder and Knee. Each entry names its owner keeper, repository, site, vault, released version and files, model source and licence, joint names, the body-map regions it covers, and its region data file. A fact its owner has not stated yet is `null`, never guessed. Each owner sends their entry to this keeper (message or pull request); changes are reviewed like code (`tests/cast.test.mjs` checks the file).
+
+## Conventions every character follows
+
+- **Frame:** metres, +Y up, +Z anterior, +X anatomical left; angles in degrees; joint axes per the ISB recommendations (Wu et al. 2002, lower limb and spine; Wu et al. 2005, upper limb).
+- **Joint names:** OpenSim coordinate names from the Rajagopal full-body model (for example `hip_flexion_l`, `knee_angle_l`, `ankle_angle_l`, `subtalar_angle_l`, `lumbar_extension`, `elbow_flex_r`, `pro_sup_r`), so Simulation's OpenSim work needs no conversion. Per-level lumbar names (`L4_L5_flexion` and so on) are this cast's own, in the same style, until a published model's names are adopted.
+- **Regions:** the family's body-map ids (`neck`, `lower_back`, `left_knee`, `left_ankle_foot` ...) from the template's [body-map.json](https://github.com/SovereignWebsite/Site__Template__Health-Check/blob/dev/site/api/v0/v0.9/data/body-map.json). They are labels for linking and data, not joint names.
+
+## A released character
+
+An immutable folder `characters/<id>/<version>/` in its owner's public-read vault (only released, licensed files; nothing private, personal or unreleased):
+
+- `model.glb`: standard glTF, one node per rigid bone, named for its body (`tibia_l`, `talus_l` ...), so the official three.js GLTFLoader reads it;
+- `rig.json`: segments and parents, joint centres and axes in the frame above, each coordinate with its range;
+- `clips/*.json` (optional): motions by coordinate name;
+- `LICENCES.json`: source, licence, attribution, changes, and the sha256 of every file.
+
+`cast.json` pins each released version with its files' sha256. Each site's build copies the pinned files from the vault into its published output, never into git, and checks them. That build step needs a change to the seeded deploy (asked of cl-1.infra); until then a site may commit a released character under 2 MB.
+
+## Region data
+
+Zooming into a region can ask for more fields about it (Dinis ~22:55Z). Each character's region data lives in the person's own Google Drive, never in a repository or on a server of ours, in the file its entry names (`health-region-<id>.json`, schema `region-<id>/1`; name and schema proposed here, to be agreed with cl-1.health.site). Digital Me reads and combines them later.
+
+## Digital Me and navigation
+
+Digital Me (owned by cl-1.health.site on the hub, health.sovereignweb.site) emits a body-map region; the character covering it is found from `regions` in `cast.json`, and the link is a plain URL to that character's site, `?region=<id>`. Navigation stays the template's and the health family bar's; the cast adds none.
+
+## The shared module (next)
+
+`/cast/character.mjs` and `/cast/character.css`, copied byte for byte by any family page, like the family bar: load a released character same-origin and check its sha256, pose it by joint name (`setPose({knee_angle_l: 30})`), play and pause clips (paused first under reduced motion), theme-aware. Built after this registry, on review.
+
+Information, not medical advice. Each character is one adult reference anatomy; it cannot establish an individual's injury, cause or compensation.
