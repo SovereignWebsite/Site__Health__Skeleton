@@ -251,6 +251,32 @@
           font-size: 26px;
         }
       }
+      details {
+        padding: 10px 0 0;
+      }
+      summary {
+        cursor: pointer;
+        color: #80e0cf;
+      }
+      .weight {
+        display: grid;
+        grid-template-columns: 28px 1fr 55px;
+        align-items: center;
+        margin: 6px 0;
+      }
+      output {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      aside {
+        max-height: max(680px, 82vh);
+        overflow: auto;
+      }
+      @media (max-width: 760px) {
+        aside {
+          max-height: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -283,31 +309,13 @@
           <option>Exploded spine</option>
         </select>
         <hr />
-        <strong>02 &nbsp; / &nbsp; Structure</strong>
-        <h2 id="part" aria-live="polite">Select a surface</h2>
-        <div class="row" id="levels"></div>
-        <select id="bones" aria-label="Choose structure"></select>
-        <div class="row">
-          <button id="solo">Isolate</button><button id="hide">Hide</button
-          ><button id="restore">Restore</button>
-        </div>
-        <hr />
-        <strong>03 &nbsp; / &nbsp; Layers</strong>
-        <div id="layers"></div>
-        <label
-          >Rib cage opacity<input
-            id="opacity"
-            type="range"
-            min="0"
-            max="100"
-            value="100"
-        /></label>
-        <hr />
-        <strong>04 &nbsp; / &nbsp; Movement</strong
+        <strong>02 &nbsp; / &nbsp; Movement</strong
         ><select id="motion" aria-label="Movement">
           <option>Forward bend</option>
           <option>Side bend</option>
           <option>Axial turn</option>
+          <option>Walking</option>
+          <option>Running</option>
         </select>
         <div class="row">
           <button id="play">Play</button><button id="prev">−1</button
@@ -323,10 +331,86 @@
           max="240"
           value="0"
         />
+        <small id="source"></small>
+        <details>
+          <summary>Lumbar motion · <span id="axis"></span></summary>
+          <p>
+            Adjust each level’s share of the rotation. Zero locks a level. The
+            remaining levels share the movement.
+          </p>
+          <label class="weight"
+            >L1<input
+              type="range"
+              min="0"
+              max="3"
+              step=".1"
+              id="w0"
+              value="1"
+              aria-label="L1 rotation weight" /><output id="a0"></output></label
+          ><label class="weight"
+            >L2<input
+              type="range"
+              min="0"
+              max="3"
+              step=".1"
+              id="w1"
+              value="1"
+              aria-label="L2 rotation weight" /><output id="a1"></output></label
+          ><label class="weight"
+            >L3<input
+              type="range"
+              min="0"
+              max="3"
+              step=".1"
+              id="w2"
+              value="1"
+              aria-label="L3 rotation weight" /><output id="a2"></output></label
+          ><label class="weight"
+            >L4<input
+              type="range"
+              min="0"
+              max="3"
+              step=".1"
+              id="w3"
+              value="1"
+              aria-label="L4 rotation weight" /><output id="a3"></output></label
+          ><label class="weight"
+            >L5<input
+              type="range"
+              min="0"
+              max="3"
+              step=".1"
+              id="w4"
+              value="1"
+              aria-label="L5 rotation weight" /><output id="a4"></output
+          ></label>
+          <button id="equal">Equal shares</button>
+        </details>
         <p>
-          Illustrative motion only. No motion capture or validated joint
-          mechanics. Skin hides during movement.
+          Walk and run use CMU motion capture. Lumbar angles and joint pivots
+          are illustrative. Skin hides during movement.
         </p>
+        <hr />
+        <strong>03 &nbsp; / &nbsp; Structure</strong>
+        <h2 id="part" aria-live="polite">Select a surface</h2>
+        <div class="row" id="levels"></div>
+        <select id="bones" aria-label="Choose structure"></select>
+        <div class="row">
+          <button id="solo">Isolate</button><button id="hide">Hide</button
+          ><button id="restore">Restore</button>
+        </div>
+        <hr />
+        <strong>04 &nbsp; / &nbsp; Layers</strong>
+        <div id="layers"></div>
+        <label
+          >Rib cage opacity<input
+            id="opacity"
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+        /></label>
+        <hr />
       </aside>
     </main>
     <footer>
@@ -338,6 +422,11 @@
           >CC Attribution 4.0 International</a
         >
         · <a href="https://github.com/ashemag/human-atlas">Human Atlas</a></span
+      >
+      <small
+        >Motion data from
+        <a href="http://mocap.cs.cmu.edu/">CMU Graphics Lab</a>, NSF
+        EIA-0196217. Adapted trials 02_01 and 02_03.</small
       >
     </footer>
     <script type="module" src="viewer.js"></script>
