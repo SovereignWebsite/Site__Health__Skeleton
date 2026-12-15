@@ -232,16 +232,21 @@
    },
    "repository": "SovereignWebsite/Site__Health__Ankle",
    "site": "https://ankle.health.sovereignweb.site/",
-   "vault": null,
+   "vault": {
+    "name": "health-ankle-assets",
+    "id": "lf7vly2x",
+    "server": "https://dev.send.sgraph.ai",
+    "read_key": "docs/vault.md in its repository"
+   },
    "release": null,
    "model": {
-    "source": "BodyParts3D 4.0 (planned, per its keeper's plan)",
-    "licence": null
+    "source": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99, archive sha256 ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793), its keeper's own copy of 30 OBJs at bp3d-4.0/obj_99/ in its vault",
+    "licence": "CC-BY-4.0",
+    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
    },
    "joints": [
     "ankle_angle_l",
-    "subtalar_angle_l",
-    "mtp_angle_l"
+    "subtalar_angle_l"
    ],
    "bodies": [
     "tibia_l",
@@ -260,7 +265,9 @@
     "status": "planned",
     "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
    },
-   "status": "planned"
+   "status": "planned",
+   "joint": "ankle_l and subtalar_l (Rajagopal 2016 and gait2392, opensim-models d9b05d4)",
+   "open": "Signs from OpenSim: ankle_angle_l positive is dorsiflexion (-40 to +30), subtalar_angle_l positive is inversion (±20). ISB agreement not claimed until Wu et al. 2002 is read. mtp_angle_l later. Right side by mirroring until published."
   },
   {
    "id": "elbow",
