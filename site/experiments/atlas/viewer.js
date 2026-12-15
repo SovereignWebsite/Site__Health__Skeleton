@@ -28,6 +28,7 @@ function button(parent, text, action) {
   b.onclick = action
   $(parent).append(b)
 }
+const HIDDEN_PARTS = new Set(['FJ2554', 'FJ2555'])
 // Restricted reader for pack.py's single-buffer, tightly packed, untransformed GLB nodes.
 async function load(name) {
   const r = await fetch('../../assets/models/' + name + '.glb.gz')
@@ -50,6 +51,10 @@ async function load(name) {
     )
   }
   for (const node of doc.nodes) {
+    // The two major alar cartilages (FJ2554, FJ2555) are the only nose cartilages in this conversion: without the
+    // septal and lateral cartilages and the skin they float in front of the upper teeth, so they are not shown
+    // (Dinis, 15 Dec 2026 ~23:30Z: "this cartilage on the nose ... doesn't look correct"). Atlas 01 leaves them out too.
+    if (HIDDEN_PARTS.has(node.extras.key)) continue
     const p = doc.meshes[node.mesh].primitives[0],
       g = new T.BufferGeometry()
     g.setAttribute(
