@@ -1,7 +1,7 @@
 """Run from repo root with Playwright and a Chromium executable path. Optional second argument is the viewer URL."""
 import json,sys
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 data=json.loads(Path('site/assets/motion/cycles.json').read_text())
 for key,frames in [('walking',132),('running',92)]:
     c=data[key]
@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(sys.argv[2] if len(sys.argv)>2 else Path('Skeleton-Atlas.html').resolve().as_uri())
-    page.wait_for_function('!!window.skeleton')
+    page.locator('#views button').first.wait_for()
     for key in data:
         page.select_option('#motion',label=key.title())
         page.evaluate('skeleton.setFrame(120)')
@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         assert page.evaluate('skeleton.state()')==state
         page.evaluate("skeleton.focus('whole')")
         page.evaluate('skeleton.play()')
-        page.wait_for_function('skeleton.state().frame!==120')
+        expect(page.locator('#frame')).not_to_have_value('120',timeout=15000)
         page.evaluate('skeleton.pause()')
     page.evaluate("skeleton.focus('lumbar_spine'); skeleton.chooseMotion('bend');skeleton.setFrame(120)")
     page.click('summary')
