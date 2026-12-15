@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-SCRIPT_HASH'; style-src 'sha256-STYLE_HASH'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walking and running with a left ankle limit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09141f;color:#eaf3fa;font:16px system-ui;font-variant-numeric:tabular-nums}main{max-width:1130px;margin:auto;padding:18px}h1{font:normal 34px Georgia;margin:4px 0 8px}p,footer{color:#bfd0df;font-size:14px;line-height:1.5;margin:6px 0}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{margin:14px 0;flex-wrap:wrap}button{font:inherit;font-size:14px;color:inherit;padding:10px 14px;cursor:pointer;background:#1a3042;border:1px solid #365067;border-radius:8px}button:hover,button:focus{border-color:#67f4d8}#play{background:#67e2c8;color:#0a1927;min-width:84px}input{flex:1;min-width:130px;accent-color:#67e2c8}article{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{background:#101f2c;border:1px solid #293948;border-radius:14px;overflow:hidden}h2{font-size:20px;margin:0}small{color:#afc2d3;font-size:13px}.row{padding:10px 16px}.legend{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:13px;letter-spacing:.06em;color:#67f4d8}.legend span+span{color:#ffad68}.model{position:relative}.model:after{position:absolute;content:'';width:1px;left:50%;top:3%;bottom:3%;background:#345164}img{display:block;width:100%;height:auto}.metrics{border-top:1px solid #293948;margin:0 16px 10px}.metrics div{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.metrics b{font-weight:500;color:#ffbd84}footer{margin-top:12px;font-size:12px}summary{cursor:pointer;color:#67f4d8;margin-top:12px}#offset{min-width:105px;text-align:right;font-size:14px} @media(max-width:680px){main{padding:10px}article{gap:6px}.row{display:block;padding:8px}h2{font-size:16px}.legend{letter-spacing:0;font-size:11px}.metrics{margin:0 7px 8px}.metrics div{font-size:12px;display:grid}button{padding:8px}input{order:5;flex-basis:100%}h1{font-size:26px}#offset{min-width:65px}small{font-size:11px}}
+</style></head>
+<body><main>
+<h1>One ankle limit, two strides</h1>
+<p>Left ankle capped at 8°. The turquoise trace follows the reference. Orange shows one illustrative response. The dashed line repeats the reference.</p>
+<nav><button id="play">Play</button><button id="back" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><button id="peak">Peak bend</button><input type="range" id="phase" min="0" max="39" value="20" aria-label="Stride relative to peak ankle bend"><output id="offset"></output></nav>
+<article></article>
+<p>Both clips reach their own peak ankle bend together. Playback uses a common cycle duration for comparison. The numbers are changes imposed by the model, not measured responses or joint loads.</p>
+<details><summary>How the movement is constructed</summary>
+<p>The ankle value is a side-view estimate of shin and foot orientation. Above the limit, the model assigns 55% of the excess to a more upright shin and 45% to turning the toes down. It advances the thigh by 25% of the excess and tilts the pelvis forward by 20%. The lumbar spine counters that tilt. A forefoot point follows the original path. The other foot may slide.</p>
+<p>These are two different recordings. Their peak frames may occur at different stages of foot contact. The clips have no ground-force solver. This comparison does not use OpenSim or predict an individual’s response.</p></details>
+<footer>One adult reference anatomy. Information, not medical advice. Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Motion data from CMU Graphics Lab, NSF EIA-0196217.</footer>
+</main>
+<script>
+const images=IMAGES_JSON,rows=ROWS_JSON
+const id=k=>document.getElementById(k)
+const fields=['Ankle estimate','Knee flexion','Hip flexion','Pelvic tilt','Lumbar flexion']
+for(const [i,name] of ['Walking','Running'].entries()){
+ const s=document.createElement('section')
+ s.innerHTML='<div class="row"><h2>'+name+'</h2><small>CMU '+rows[i*40].trial+' · '+(i?'0.77':'1.10')+' s stride</small></div><div class="legend"><span>Reference</span><span>Left · 8° limit</span></div><div class="model"><img width="640" height="600" alt="'+name+' with joint paths on the reference and restricted skeletons"></div><div class="metrics">'+fields.map(f=>'<div><span>'+f+'</span><b></b></div>').join('')+'</div>'
+ document.querySelector('article').append(s)
+}
+const deg=x=>((x>0.049?'+':'')+(Math.abs(x)<.05?0:x).toFixed(1)+'°')
+let timer
+function show(i){
+ i=(i+40)%40
+ id('phase').value=i
+ id('offset').textContent=i===20?'Peak bend':((i-20)*2.5>0?'+':'')+(i-20)*2.5+'% stride'
+ document.querySelectorAll('section').forEach((s,n)=>{
+  const k=i+n*40,r=rows[k]
+  s.querySelector('img').src=images[k]
+  const values=[r.before_deg.toFixed(1)+'° → '+r.after_deg.toFixed(1)+'°',...['knee','hip','pelvis','lumbar'].map(key=>deg(r[key+'_deg']))]
+  s.querySelectorAll('b').forEach((b,j)=>b.textContent=values[j])
+ })
+}
+function stop(){clearInterval(timer);timer=null;id('play').textContent='Play'}
+id('play').onclick=()=>{if(timer)return stop();timer=setInterval(()=>show(+id('phase').value+1),100);id('play').textContent='Pause'}
+id('peak').onclick=()=>{stop();show(20)}
+id('phase').oninput=()=>{stop();show(+id('phase').value)}
+for(const k of ['back','next'])id(k).onclick=()=>{stop();show(+id('phase').value+(k==='next'?1:-1))}
+show(20)
+</script></body></html>
