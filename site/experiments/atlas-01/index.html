@@ -2,12 +2,14 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skeleton | Atlas 01</title>
 <meta name="description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skeleton | Atlas 01">
 <meta property="og:locale" content="en_GB">
+<link rel="canonical" href="https://skeleton.health.sovereignweb.site/experiments/atlas-01/">
 <meta property="og:url" content="https://skeleton.health.sovereignweb.site/experiments/atlas-01/">
 <meta property="og:title" content="Skeleton | Atlas 01">
 <meta property="og:description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
@@ -44,6 +46,6 @@
 <button id="ghost">Compare neutral</button><button id="save">Pin pose</button><button id="export">Export JSON</button><p>Illustrative motion only. One adult reference anatomy. Information, not medical advice.</p>
 </aside></main>
 <footer><a href="plan.html">Project plan &amp; debrief</a> · BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">Source</a> · Simplified, recoloured and posed. Three.js r160 (MIT).</footer>
-<script src="three.min.js"></script><script src="catalogue.js"></script>
-<script src="pack0.js"></script><script src="pack1.js"></script><script src="pack2.js"></script><script src="pack3.js"></script><script src="pack4.js"></script>
-<script src="atlas.js"></script></body></html>
+<script type="module" src="three-global.js"></script><script defer src="catalogue.js"></script>
+<script defer src="pack0.js"></script><script defer src="pack1.js"></script><script defer src="pack2.js"></script><script defer src="pack3.js"></script><script defer src="pack4.js"></script>
+<script defer src="atlas.js"></script></body></html>

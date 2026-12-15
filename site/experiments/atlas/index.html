@@ -2,6 +2,7 @@
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Skeleton • Motion atlas</title>
     <meta
@@ -42,245 +43,7 @@
       rel="canonical"
       href="https://skeleton.health.sovereignweb.site/experiments/atlas/"
     />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #0a1521;
-        color: #e9f3fa;
-        font: 15px system-ui;
-      }
-      header,
-      footer,
-      .row,
-      nav {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      header,
-      footer {
-        justify-content: space-between;
-        padding: 16px 3vw;
-      }
-      header {
-        border-bottom: 1px solid #283744;
-      }
-      b {
-        font-weight: 550;
-      }
-      header b {
-        font-size: 20px;
-        letter-spacing: -0.6px;
-      }
-      small,
-      footer,
-      p {
-        font-size: 13px;
-        color: #aabbcc;
-      }
-      strong {
-        color: #78e2d2;
-        font: 600 11px monospace;
-        letter-spacing: 1.7px;
-        text-transform: uppercase;
-      }
-      main {
-        display: grid;
-        grid-template-columns: 1fr 324px;
-        max-width: 1550px;
-        margin: auto;
-      }
-      section {
-        position: relative;
-        min-width: 0;
-        background: radial-gradient(ellipse, #243e52, #0a1521 73%);
-        height: max(680px, 82vh);
-      }
-      canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-        touch-action: none;
-        cursor: grab;
-      }
-      aside {
-        background: #101e2b;
-        padding: 22px;
-        border-left: 1px solid #283744;
-      }
-      h1 {
-        font: normal 33px Georgia;
-        margin: 9px 0;
-      }
-      h2 {
-        font-size: 17px;
-        margin: 8px 0;
-      }
-      p {
-        line-height: 1.55;
-        margin: 6px 0 12px;
-      }
-      button,
-      select {
-        background: #192c3c;
-        color: inherit;
-        border: 1px solid #354958;
-        border-radius: 8px;
-        padding: 9px 11px;
-        font: inherit;
-        font-size: 13px;
-        cursor: pointer;
-        min-height: 38px;
-      }
-      button:disabled {
-        opacity: 0.5;
-      }
-      button:hover,
-      button:focus-visible,
-      select:focus-visible {
-        border-color: #77decd;
-      }
-      button[aria-pressed='true'],
-      #play {
-        background: #80e0cf;
-        color: #0a2430;
-      }
-      nav button {
-        flex: 1;
-      }
-      select {
-        width: 100%;
-        margin: 8px 0;
-      }
-      hr {
-        border: 0;
-        border-top: 1px solid #2b3c4b;
-        margin: 19px 0;
-      }
-      input {
-        accent-color: #79dacb;
-        vertical-align: middle;
-      }
-      input[type='range'] {
-        width: 100%;
-      }
-      label {
-        font-size: 14px;
-      }
-      #layers {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin: 12px 0;
-      }
-      #tools,
-      #caption {
-        position: absolute;
-        left: 18px;
-      }
-      #tools {
-        top: 16px;
-      }
-      #caption {
-        bottom: 15px;
-        background: #091724dd;
-        padding: 8px 12px;
-        border-radius: 8px;
-        font-size: 12px;
-      }
-      footer {
-        border-top: 1px solid #283744;
-      }
-      a {
-        color: #95dcd6;
-      }
-      #levels button {
-        padding: 7px 10px;
-      }
-      #levels {
-        gap: 5px;
-        margin: 5px 0 10px;
-      }
-      #part {
-        min-height: 22px;
-      }
-      .paper {
-        background: radial-gradient(ellipse, #f9f7ed, #b7c7ce);
-      }
-      @media (max-width: 760px) {
-        main {
-          display: block;
-        }
-        section {
-          height: 59svh;
-          min-height: 390px;
-        }
-        header b {
-          font-size: 16px;
-        }
-        nav {
-          order: 3;
-          width: 100%;
-        }
-        nav button {
-          padding: 6px;
-          white-space: nowrap;
-        }
-        header {
-          padding: 10px;
-        }
-        #tools {
-          top: 9px;
-          left: 9px;
-        }
-        #tools button {
-          padding: 7px;
-        }
-        aside {
-          padding: 16px;
-        }
-        #caption {
-          bottom: 5px;
-          left: 7px;
-        }
-        h1 {
-          font-size: 26px;
-        }
-      }
-      details {
-        padding: 10px 0 0;
-      }
-      summary {
-        cursor: pointer;
-        color: #80e0cf;
-      }
-      .weight {
-        display: grid;
-        grid-template-columns: 28px 1fr 55px;
-        align-items: center;
-        margin: 6px 0;
-      }
-      .wl {
-        display: contents;
-      }
-      output {
-        text-align: right;
-        font-variant-numeric: tabular-nums;
-      }
-      aside {
-        max-height: max(680px, 82vh);
-        overflow: auto;
-      }
-      @media (max-width: 760px) {
-        aside {
-          max-height: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="page.css">
   </head>
   <body>
     <header>
@@ -426,9 +189,10 @@
         · <a href="https://github.com/ashemag/human-atlas">Human Atlas</a></span
       >
       <small
-        >Motion data from
-        <a href="http://mocap.cs.cmu.edu/">CMU Graphics Lab</a>, NSF
-        EIA-0196217. Adapted trials 02_01 and 02_03.</small
+        >The data used in this project was obtained from
+        <a href="http://mocap.cs.cmu.edu/">mocap.cs.cmu.edu</a>. The database
+        was created with funding from NSF EIA-0196217. Adapted trials 02_01 and
+        02_03.</small
       >
     </footer>
     <script type="module" src="viewer.js"></script>

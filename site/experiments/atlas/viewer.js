@@ -1,4 +1,4 @@
-import * as T from './three-0.180.0.js'
+import * as T from '../../assets/vendor/three/0.180.0/three.module.min.js'
 const $ = (id) => document.getElementById(id),
   canvas = document.querySelector('canvas')
 const scene = new T.Scene(),
