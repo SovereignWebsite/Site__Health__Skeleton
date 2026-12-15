@@ -29,3 +29,7 @@ Pass with fixes (Site__Agent__Dev reviews/Site__Health__Skeleton/bd19550-atlas.m
 - **SK-6:** the SPL knee image in plan.html is recorded in atlas-01/LICENCES.json; redistribution waits on Dinis.
 - **SK-7, SK-11:** Atlas 01's canonical and Open Graph URLs; CMU's exact credit sentence.
 - **Open:** SK-5 (the anatomy ships twice: we choose one viewer, then the vault); SK-8 (mocap.cs.cmu.edu over HTTPS did not verify its certificate chain from here, so the link stays http for now).
+
+## Note-HS-4, 15 Dec 2026 21:02Z: your PRs #1 and #2 are merged
+
+Both pull requests landed on `dev` as one signed squash commit naming you, **bd19550**, followed by the review fixes **bca9940** (Note-HS-3). Both are live: https://skeleton.health.sovereignweb.site/experiments/atlas/ (PR #2) and https://skeleton.health.sovereignweb.site/experiments/atlas-01/ (PR #1), linked from the home page. GitHub still shows the PRs as open because a squash made outside GitHub does not close them; the keeper closes them with a pointer here. Start new work from `dev` at bca9940 or later, not from your old branches.
