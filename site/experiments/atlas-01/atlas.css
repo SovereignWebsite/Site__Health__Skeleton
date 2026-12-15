@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{margin:0;color:#e8f4f5;background:#0b151e;font:14px system-ui;--mint:#76e4ce;--edge:#344451}
+header,footer{padding:14px 3vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge)}
+header b{font-size:17px}i,small,a{color:var(--mint)}i{font:24px system-ui;vertical-align:middle;margin-right:8px}
+main{display:grid;grid-template-columns:1fr 356px;min-height:max(810px,calc(100dvh - 104px))}
+#stage{position:relative;background:radial-gradient(ellipse at 50% 44%,#2e4655,#101e2a 75%);overflow:hidden}
+canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+.caption,.camera,#status{position:absolute;left:4%;top:26px}.caption,#status{pointer-events:none}
+h1{font:normal clamp(24px,3vw,48px) Georgia;margin:6px 0}small{font:bold 11px monospace;letter-spacing:1.6px}
+.camera{top:auto;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#status{top:auto;bottom:70px;width:92%;text-align:center;font-size:12px;color:#c6d6dd;text-shadow:0 1px 3px black}
+aside{background:#101d28;border-left:1px solid var(--edge);padding:24px}
+button,select{font:inherit;font-size:13px;color:inherit;background:#1b2c39;border:1px solid var(--edge);border-radius:7px;padding:9px 10px;cursor:pointer}
+button{margin:3px 3px 0 0}button:hover,select:hover{border-color:var(--mint)}button.on,#play{background:var(--mint);color:#10232b}
+select{width:100%;margin:10px 0 5px}hr{border:0;border-top:1px solid var(--edge);margin:17px 0}
+label{display:flex;align-items:center;gap:10px;margin:10px 0 4px}input{accent-color:var(--mint);flex:1;min-width:50px}
+p,footer,header span{font-size:12px;color:#afc3cf;line-height:1.5}footer{display:block;border-top:1px solid var(--edge);padding:10px 3vw}p{margin:10px 0 4px}
+#quick button{width:18%}#layers button{font-size:12px;padding:8px}output{min-width:25px}
+@media(max-width:760px){main{display:block}#stage{height:62dvh;min-height:380px}.caption{top:12px}small{font-size:10px}h1{font-size:20px}.camera{bottom:8px}#status{bottom:52px}aside{padding:16px}header span{font-size:10px}header b{font-size:14px}}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0 4px}

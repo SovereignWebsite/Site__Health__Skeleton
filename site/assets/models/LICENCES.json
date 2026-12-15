@@ -1,0 +1,2591 @@
+{
+  "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+  "version": "isa_BP3D_4.0_obj_99.zip",
+  "via": "https://github.com/ashemag/human-atlas/tree/1c38bf35c254a891200d3cedecfd57abebe83d8d/public",
+  "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "licence": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "terms": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Upstream simplification and Y-up metres. Selected surfaces regrouped as GLB, 16-bit indices, normals rebuilt at runtime. Illustrative transforms and colours.",
+  "files": [
+    {
+      "asset": "head0.glb.gz",
+      "bytes": 424796,
+      "unpacked": 609696,
+      "sha256": "b3ead6f8ed14ae29b995c956a43a4cbe93f14c613ddc1b901c915eae7f0c401c",
+      "parts": [
+        {
+          "key": "FJ1254",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1254",
+          "fma": "FMA55704",
+          "name": "Left lower first secondary molar tooth",
+          "triangles": 1606
+        },
+        {
+          "key": "FJ1256",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1256",
+          "fma": "FMA55703",
+          "name": "Left lower second secondary molar tooth",
+          "triangles": 1492
+        },
+        {
+          "key": "FJ1258",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1258",
+          "fma": "FMA57143",
+          "name": "Left lower central secondary incisor tooth",
+          "triangles": 642
+        },
+        {
+          "key": "FJ1260",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1260",
+          "fma": "FMA55687",
+          "name": "Left lower secondary canine tooth",
+          "triangles": 720
+        },
+        {
+          "key": "FJ1262",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1262",
+          "fma": "FMA55690",
+          "name": "Left upper first secondary premolar tooth",
+          "triangles": 1098
+        },
+        {
+          "key": "FJ1264",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1264",
+          "fma": "FMA55691",
+          "name": "Left upper second secondary premolar tooth",
+          "triangles": 1114
+        },
+        {
+          "key": "FJ1266",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1266",
+          "fma": "FMA55683",
+          "name": "Left upper lateral secondary incisor tooth",
+          "triangles": 728
+        },
+        {
+          "key": "FJ1268",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1268",
+          "fma": "FMA55705",
+          "name": "Right lower first secondary molar tooth",
+          "triangles": 1594
+        },
+        {
+          "key": "FJ1270",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1270",
+          "fma": "FMA55706",
+          "name": "Right lower second secondary molar tooth",
+          "triangles": 1454
+        },
+        {
+          "key": "FJ1272",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1272",
+          "fma": "FMA57142",
+          "name": "Right lower central secondary incisor tooth",
+          "triangles": 648
+        },
+        {
+          "key": "FJ1274",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1274",
+          "fma": "FMA55686",
+          "name": "Right lower secondary canine tooth",
+          "triangles": 722
+        },
+        {
+          "key": "FJ1276",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1276",
+          "fma": "FMA55698",
+          "name": "Right upper first secondary molar tooth",
+          "triangles": 1792
+        },
+        {
+          "key": "FJ1278",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1278",
+          "fma": "FMA55688",
+          "name": "Right upper second secondary premolar tooth",
+          "triangles": 1122
+        },
+        {
+          "key": "FJ1280",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1280",
+          "fma": "FMA55680",
+          "name": "Right upper lateral secondary incisor tooth",
+          "triangles": 706
+        },
+        {
+          "key": "FJ2554",
+          "layer": "cartilage",
+          "zone": "head",
+          "source": "FJ2554",
+          "fma": "FMA59505",
+          "name": "Right major alar cartilage",
+          "triangles": 350
+        },
+        {
+          "key": "FJ2772",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ2772",
+          "fma": "FMA52749",
+          "name": "Hyoid bone",
+          "triangles": 1036
+        },
+        {
+          "key": "FJ2795",
+          "layer": "cartilage",
+          "zone": "head",
+          "source": "FJ2795",
+          "fma": "FMA55117",
+          "name": "Right cuneiform cartilage",
+          "triangles": 170
+        },
+        {
+          "key": "FJ3200",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3200",
+          "fma": "FMA52734",
+          "name": "Frontal bone",
+          "triangles": 5112
+        },
+        {
+          "key": "FJ3269",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3269",
+          "fma": "FMA53650",
+          "name": "Left maxilla",
+          "triangles": 3598
+        },
+        {
+          "key": "FJ3273",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3273",
+          "fma": "FMA53656",
+          "name": "Left palatine bone",
+          "triangles": 1606
+        },
+        {
+          "key": "FJ3281",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3281",
+          "fma": "FMA52739",
+          "name": "Left temporal bone",
+          "triangles": 2828
+        },
+        {
+          "key": "FJ3289",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3289",
+          "fma": "FMA52748",
+          "name": "Mandible",
+          "triangles": 2348
+        },
+        {
+          "key": "FJ3375",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3375",
+          "fma": "FMA53649",
+          "name": "Right maxilla",
+          "triangles": 3660
+        },
+        {
+          "key": "FJ3379",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3379",
+          "fma": "FMA53655",
+          "name": "Right palatine bone",
+          "triangles": 1486
+        },
+        {
+          "key": "FJ3386",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3386",
+          "fma": "FMA52738",
+          "name": "Right temporal bone",
+          "triangles": 2906
+        },
+        {
+          "key": "FJ3394",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3394",
+          "fma": "FMA52736",
+          "name": "Sphenoid bone",
+          "triangles": 4238
+        }
+      ]
+    },
+    {
+      "asset": "head1.glb.gz",
+      "bytes": 391212,
+      "unpacked": 560588,
+      "sha256": "142a41fe3309f67f19d43c1c375451a4a644a9430da0f6e49676d5ac76f75eb6",
+      "parts": [
+        {
+          "key": "FJ1255",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1255",
+          "fma": "FMA55693",
+          "name": "Left lower first secondary premolar tooth",
+          "triangles": 900
+        },
+        {
+          "key": "FJ1257",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1257",
+          "fma": "FMA55692",
+          "name": "Left lower second secondary premolar tooth",
+          "triangles": 890
+        },
+        {
+          "key": "FJ1259",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1259",
+          "fma": "FMA57141",
+          "name": "Left lower lateral secondary incisor tooth",
+          "triangles": 640
+        },
+        {
+          "key": "FJ1261",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1261",
+          "fma": "FMA55699",
+          "name": "Left upper first secondary molar tooth",
+          "triangles": 1812
+        },
+        {
+          "key": "FJ1263",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1263",
+          "fma": "FMA55700",
+          "name": "Left upper second secondary molar tooth",
+          "triangles": 1598
+        },
+        {
+          "key": "FJ1265",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1265",
+          "fma": "FMA55682",
+          "name": "Left upper central secondary incisor tooth",
+          "triangles": 792
+        },
+        {
+          "key": "FJ1267",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1267",
+          "fma": "FMA55799",
+          "name": "Left upper secondary canine tooth",
+          "triangles": 770
+        },
+        {
+          "key": "FJ1269",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1269",
+          "fma": "FMA55694",
+          "name": "Right lower first secondary premolar tooth",
+          "triangles": 920
+        },
+        {
+          "key": "FJ1271",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1271",
+          "fma": "FMA55695",
+          "name": "Right lower second secondary premolar tooth",
+          "triangles": 908
+        },
+        {
+          "key": "FJ1273",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1273",
+          "fma": "FMA57140",
+          "name": "Right lower lateral secondary incisor tooth",
+          "triangles": 614
+        },
+        {
+          "key": "FJ1275",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1275",
+          "fma": "FMA55697",
+          "name": "Right upper second secondary molar tooth",
+          "triangles": 1628
+        },
+        {
+          "key": "FJ1277",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1277",
+          "fma": "FMA55689",
+          "name": "Right upper first secondary premolar tooth",
+          "triangles": 1096
+        },
+        {
+          "key": "FJ1279",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1279",
+          "fma": "FMA55681",
+          "name": "Right upper central secondary incisor tooth",
+          "triangles": 792
+        },
+        {
+          "key": "FJ1281",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1281",
+          "fma": "FMA55798",
+          "name": "Right upper secondary canine tooth",
+          "triangles": 760
+        },
+        {
+          "key": "FJ2555",
+          "layer": "cartilage",
+          "zone": "head",
+          "source": "FJ2555",
+          "fma": "FMA59506",
+          "name": "Left major alar cartilage",
+          "triangles": 388
+        },
+        {
+          "key": "FJ2773",
+          "layer": "cartilage",
+          "zone": "head",
+          "source": "FJ2773",
+          "fma": "FMA55118",
+          "name": "Left cuneiform cartilage",
+          "triangles": 174
+        },
+        {
+          "key": "FJ3199",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3199",
+          "fma": "FMA52740",
+          "name": "Ethmoid",
+          "triangles": 8618
+        },
+        {
+          "key": "FJ3201",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3201",
+          "fma": "FMA52749",
+          "name": "Hyoid bone",
+          "triangles": 1036
+        },
+        {
+          "key": "FJ3272",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3272",
+          "fma": "FMA53648",
+          "name": "Left nasal bone",
+          "triangles": 388
+        },
+        {
+          "key": "FJ3274",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3274",
+          "fma": "FMA52789",
+          "name": "Left parietal bone",
+          "triangles": 3732
+        },
+        {
+          "key": "FJ3287",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3287",
+          "fma": "FMA52893",
+          "name": "Left zygomatic bone",
+          "triangles": 1056
+        },
+        {
+          "key": "FJ3309",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3309",
+          "fma": "FMA52735",
+          "name": "Occipital bone",
+          "triangles": 4912
+        },
+        {
+          "key": "FJ3378",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3378",
+          "fma": "FMA53647",
+          "name": "Right nasal bone",
+          "triangles": 392
+        },
+        {
+          "key": "FJ3380",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3380",
+          "fma": "FMA52788",
+          "name": "Right parietal bone",
+          "triangles": 3694
+        },
+        {
+          "key": "FJ3392",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3392",
+          "fma": "FMA52892",
+          "name": "Right zygomatic bone",
+          "triangles": 1146
+        },
+        {
+          "key": "FJ3395",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3395",
+          "fma": "FMA9710",
+          "name": "Vomer",
+          "triangles": 1586
+        }
+      ]
+    },
+    {
+      "asset": "body.glb.gz",
+      "bytes": 708032,
+      "unpacked": 1049400,
+      "sha256": "d2fd3fcb72c5abd4838dae04f904c2668542b8b0bf27a746ffc78bb04e729940",
+      "parts": [
+        {
+          "key": "FJ2440",
+          "layer": "cartilage",
+          "zone": "body",
+          "source": "FJ2440",
+          "fma": "FMA9615",
+          "name": "Cricoid cartilage",
+          "triangles": 1514
+        },
+        {
+          "key": "FJ2769",
+          "layer": "cartilage",
+          "zone": "body",
+          "source": "FJ2769",
+          "fma": "FMA9615",
+          "name": "Cricoid cartilage",
+          "triangles": 1514
+        },
+        {
+          "key": "FJ2775",
+          "layer": "cartilage",
+          "zone": "body",
+          "source": "FJ2775",
+          "fma": "FMA55114",
+          "name": "Left arytenoid cartilage",
+          "triangles": 528
+        },
+        {
+          "key": "FJ2776",
+          "layer": "cartilage",
+          "zone": "body",
+          "source": "FJ2776",
+          "fma": "FMA55116",
+          "name": "Left corniculate cartilage",
+          "triangles": 134
+        },
+        {
+          "key": "FJ2792",
+          "layer": "cartilage",
+          "zone": "body",
+          "source": "FJ2792",
+          "fma": "FMA55113",
+          "name": "Right arytenoid cartilage",
+          "triangles": 534
+        },
+        {
+          "key": "FJ2793",
+          "layer": "cartilage",
+          "zone": "body",
+          "source": "FJ2793",
+          "fma": "FMA55115",
+          "name": "Right corniculate cartilage",
+          "triangles": 172
+        },
+        {
+          "key": "FJ2808",
+          "layer": "cartilage",
+          "zone": "body",
+          "source": "FJ2808",
+          "fma": "FMA55099",
+          "name": "Thyroid cartilage",
+          "triangles": 2058
+        },
+        {
+          "key": "FJ3179",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3179",
+          "fma": "FMA32653",
+          "name": "Distal phalanx of left second toe",
+          "triangles": 238
+        },
+        {
+          "key": "FJ3180",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3180",
+          "fma": "FMA32655",
+          "name": "Distal phalanx of left third toe",
+          "triangles": 336
+        },
+        {
+          "key": "FJ3181",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3181",
+          "fma": "FMA32657",
+          "name": "Distal phalanx of left fourth toe",
+          "triangles": 226
+        },
+        {
+          "key": "FJ3182",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3182",
+          "fma": "FMA32651",
+          "name": "Distal phalanx of left big toe",
+          "triangles": 366
+        },
+        {
+          "key": "FJ3183",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3183",
+          "fma": "FMA23953",
+          "name": "Distal phalanx of left index finger",
+          "triangles": 318
+        },
+        {
+          "key": "FJ3184",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3184",
+          "fma": "FMA23959",
+          "name": "Distal phalanx of left little finger",
+          "triangles": 198
+        },
+        {
+          "key": "FJ3185",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3185",
+          "fma": "FMA32659",
+          "name": "Distal phalanx of left little toe",
+          "triangles": 220
+        },
+        {
+          "key": "FJ3186",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3186",
+          "fma": "FMA23955",
+          "name": "Distal phalanx of left middle finger",
+          "triangles": 260
+        },
+        {
+          "key": "FJ3187",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3187",
+          "fma": "FMA23957",
+          "name": "Distal phalanx of left ring finger",
+          "triangles": 192
+        },
+        {
+          "key": "FJ3188",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3188",
+          "fma": "FMA23951",
+          "name": "Distal phalanx of left thumb",
+          "triangles": 262
+        },
+        {
+          "key": "FJ3189",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3189",
+          "fma": "FMA32652",
+          "name": "Distal phalanx of right second toe",
+          "triangles": 196
+        },
+        {
+          "key": "FJ3190",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3190",
+          "fma": "FMA32654",
+          "name": "Distal phalanx of right third toe",
+          "triangles": 258
+        },
+        {
+          "key": "FJ3191",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3191",
+          "fma": "FMA32656",
+          "name": "Distal phalanx of right fourth toe",
+          "triangles": 240
+        },
+        {
+          "key": "FJ3192",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3192",
+          "fma": "FMA32650",
+          "name": "Distal phalanx of right big toe",
+          "triangles": 404
+        },
+        {
+          "key": "FJ3193",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3193",
+          "fma": "FMA24460",
+          "name": "Distal phalanx of right index finger",
+          "triangles": 208
+        },
+        {
+          "key": "FJ3194",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3194",
+          "fma": "FMA24463",
+          "name": "Distal phalanx of right little finger",
+          "triangles": 184
+        },
+        {
+          "key": "FJ3195",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3195",
+          "fma": "FMA32658",
+          "name": "Distal phalanx of right little toe",
+          "triangles": 210
+        },
+        {
+          "key": "FJ3196",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3196",
+          "fma": "FMA24461",
+          "name": "Distal phalanx of right middle finger",
+          "triangles": 170
+        },
+        {
+          "key": "FJ3197",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3197",
+          "fma": "FMA24462",
+          "name": "Distal phalanx of right ring finger",
+          "triangles": 112
+        },
+        {
+          "key": "FJ3198",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3198",
+          "fma": "FMA24459",
+          "name": "Distal phalanx of right thumb",
+          "triangles": 228
+        },
+        {
+          "key": "FJ3237",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3237",
+          "fma": "FMA13323",
+          "name": "Left clavicle",
+          "triangles": 826
+        },
+        {
+          "key": "FJ3240",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3240",
+          "fma": "FMA24465",
+          "name": "Left first metacarpal bone",
+          "triangles": 556
+        },
+        {
+          "key": "FJ3241",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3241",
+          "fma": "FMA24508",
+          "name": "Left first metatarsal bone",
+          "triangles": 944
+        },
+        {
+          "key": "FJ3243",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3243",
+          "fma": "FMA24467",
+          "name": "Left second metacarpal bone",
+          "triangles": 592
+        },
+        {
+          "key": "FJ3244",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3244",
+          "fma": "FMA24510",
+          "name": "Left second metatarsal bone",
+          "triangles": 618
+        },
+        {
+          "key": "FJ3246",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3246",
+          "fma": "FMA24469",
+          "name": "Left third metacarpal bone",
+          "triangles": 586
+        },
+        {
+          "key": "FJ3247",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3247",
+          "fma": "FMA24512",
+          "name": "Left third metatarsal bone",
+          "triangles": 628
+        },
+        {
+          "key": "FJ3249",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3249",
+          "fma": "FMA24471",
+          "name": "Left fourth metacarpal bone",
+          "triangles": 432
+        },
+        {
+          "key": "FJ3250",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3250",
+          "fma": "FMA24514",
+          "name": "Left fourth metatarsal bone",
+          "triangles": 610
+        },
+        {
+          "key": "FJ3252",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3252",
+          "fma": "FMA24473",
+          "name": "Left fifth metacarpal bone",
+          "triangles": 468
+        },
+        {
+          "key": "FJ3253",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3253",
+          "fma": "FMA24516",
+          "name": "Left fifth metatarsal bone",
+          "triangles": 702
+        },
+        {
+          "key": "FJ3256",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3256",
+          "fma": "FMA24498",
+          "name": "Left calcaneus",
+          "triangles": 1122
+        },
+        {
+          "key": "FJ3257",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3257",
+          "fma": "FMA24447",
+          "name": "Left capitate",
+          "triangles": 388
+        },
+        {
+          "key": "FJ3258",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3258",
+          "fma": "FMA24529",
+          "name": "Left cuboid bone",
+          "triangles": 806
+        },
+        {
+          "key": "FJ3259",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3259",
+          "fma": "FMA24475",
+          "name": "Left femur",
+          "triangles": 884
+        },
+        {
+          "key": "FJ3260",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3260",
+          "fma": "FMA24481",
+          "name": "Left fibula",
+          "triangles": 278
+        },
+        {
+          "key": "FJ3261",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3261",
+          "fma": "FMA24449",
+          "name": "Left hamate",
+          "triangles": 440
+        },
+        {
+          "key": "FJ3262",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3262",
+          "fma": "FMA23131",
+          "name": "Left humerus",
+          "triangles": 962
+        },
+        {
+          "key": "FJ3264",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3264",
+          "fma": "FMA24524",
+          "name": "Left intermediate cuneiform bone",
+          "triangles": 440
+        },
+        {
+          "key": "FJ3266",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3266",
+          "fma": "FMA45098",
+          "name": "Sesamoid bone of left foot",
+          "triangles": 100
+        },
+        {
+          "key": "FJ3267",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3267",
+          "fma": "FMA24526",
+          "name": "Left lateral cuneiform bone",
+          "triangles": 648
+        },
+        {
+          "key": "FJ3268",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3268",
+          "fma": "FMA24438",
+          "name": "Left lunate",
+          "triangles": 308
+        },
+        {
+          "key": "FJ3270",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3270",
+          "fma": "FMA45098",
+          "name": "Sesamoid bone of left foot",
+          "triangles": 142
+        },
+        {
+          "key": "FJ3271",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3271",
+          "fma": "FMA24522",
+          "name": "Left medial cuneiform bone",
+          "triangles": 872
+        },
+        {
+          "key": "FJ3275",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3275",
+          "fma": "FMA24487",
+          "name": "Left patella",
+          "triangles": 304
+        },
+        {
+          "key": "FJ3276",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3276",
+          "fma": "FMA24442",
+          "name": "Left pisiform",
+          "triangles": 210
+        },
+        {
+          "key": "FJ3277",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3277",
+          "fma": "FMA23465",
+          "name": "Left radius",
+          "triangles": 406
+        },
+        {
+          "key": "FJ3278",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3278",
+          "fma": "FMA24436",
+          "name": "Left scaphoid",
+          "triangles": 304
+        },
+        {
+          "key": "FJ3279",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3279",
+          "fma": "FMA13396",
+          "name": "Left scapula",
+          "triangles": 6180
+        },
+        {
+          "key": "FJ3280",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3280",
+          "fma": "FMA24483",
+          "name": "Left talus",
+          "triangles": 1144
+        },
+        {
+          "key": "FJ3282",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3282",
+          "fma": "FMA24478",
+          "name": "Left tibia",
+          "triangles": 620
+        },
+        {
+          "key": "FJ3283",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3283",
+          "fma": "FMA24444",
+          "name": "Left trapezium",
+          "triangles": 348
+        },
+        {
+          "key": "FJ3284",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3284",
+          "fma": "FMA24445",
+          "name": "Left trapezoid",
+          "triangles": 396
+        },
+        {
+          "key": "FJ3285",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3285",
+          "fma": "FMA24440",
+          "name": "Left triquetral",
+          "triangles": 300
+        },
+        {
+          "key": "FJ3286",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3286",
+          "fma": "FMA23468",
+          "name": "Left ulna",
+          "triangles": 434
+        },
+        {
+          "key": "FJ3291",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3291",
+          "fma": "FMA23942",
+          "name": "Middle phalanx of left ring finger",
+          "triangles": 326
+        },
+        {
+          "key": "FJ3292",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3292",
+          "fma": "FMA24457",
+          "name": "Middle phalanx of right ring finger",
+          "triangles": 306
+        },
+        {
+          "key": "FJ3293",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3293",
+          "fma": "FMA32643",
+          "name": "Middle phalanx of left second toe",
+          "triangles": 322
+        },
+        {
+          "key": "FJ3294",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3294",
+          "fma": "FMA32645",
+          "name": "Middle phalanx of left third toe",
+          "triangles": 288
+        },
+        {
+          "key": "FJ3295",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3295",
+          "fma": "FMA32647",
+          "name": "Middle phalanx of left fourth toe",
+          "triangles": 280
+        },
+        {
+          "key": "FJ3296",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3296",
+          "fma": "FMA23938",
+          "name": "Middle phalanx of left index finger",
+          "triangles": 300
+        },
+        {
+          "key": "FJ3297",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3297",
+          "fma": "FMA23944",
+          "name": "Middle phalanx of left little finger",
+          "triangles": 252
+        },
+        {
+          "key": "FJ3298",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3298",
+          "fma": "FMA230988",
+          "name": "Middle phalanx of left little toe",
+          "triangles": 224
+        },
+        {
+          "key": "FJ3299",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3299",
+          "fma": "FMA23940",
+          "name": "Middle phalanx of left middle finger",
+          "triangles": 366
+        },
+        {
+          "key": "FJ3300",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3300",
+          "fma": "FMA32642",
+          "name": "Middle phalanx of right second toe",
+          "triangles": 258
+        },
+        {
+          "key": "FJ3301",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3301",
+          "fma": "FMA32644",
+          "name": "Middle phalanx of right third toe",
+          "triangles": 292
+        },
+        {
+          "key": "FJ3302",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3302",
+          "fma": "FMA32646",
+          "name": "Middle phalanx of right fourth toe",
+          "triangles": 342
+        },
+        {
+          "key": "FJ3303",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3303",
+          "fma": "FMA24455",
+          "name": "Middle phalanx of right index finger",
+          "triangles": 256
+        },
+        {
+          "key": "FJ3304",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3304",
+          "fma": "FMA24458",
+          "name": "Middle phalanx of right little finger",
+          "triangles": 206
+        },
+        {
+          "key": "FJ3305",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3305",
+          "fma": "FMA230986",
+          "name": "Middle phalanx of right little toe",
+          "triangles": 136
+        },
+        {
+          "key": "FJ3306",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3306",
+          "fma": "FMA24456",
+          "name": "Middle phalanx of right middle finger",
+          "triangles": 330
+        },
+        {
+          "key": "FJ3307",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3307",
+          "fma": "FMA24501",
+          "name": "Navicular bone of left foot",
+          "triangles": 624
+        },
+        {
+          "key": "FJ3308",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3308",
+          "fma": "FMA24500",
+          "name": "Navicular bone of right foot",
+          "triangles": 618
+        },
+        {
+          "key": "FJ3310",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3310",
+          "fma": "FMA43253",
+          "name": "Proximal phalanx of right big toe",
+          "triangles": 468
+        },
+        {
+          "key": "FJ3311",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3311",
+          "fma": "FMA32637",
+          "name": "Proximal phalanx of left third toe",
+          "triangles": 388
+        },
+        {
+          "key": "FJ3312",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3312",
+          "fma": "FMA32639",
+          "name": "Proximal phalanx of left fourth toe",
+          "triangles": 418
+        },
+        {
+          "key": "FJ3313",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3313",
+          "fma": "FMA71915",
+          "name": "Proximal phalanx of left index finger",
+          "triangles": 384
+        },
+        {
+          "key": "FJ3314",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3314",
+          "fma": "FMA66791",
+          "name": "Proximal phalanx of left little finger",
+          "triangles": 270
+        },
+        {
+          "key": "FJ3315",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3315",
+          "fma": "FMA32641",
+          "name": "Proximal phalanx of left little toe",
+          "triangles": 386
+        },
+        {
+          "key": "FJ3316",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3316",
+          "fma": "FMA71908",
+          "name": "Proximal phalanx of left middle finger",
+          "triangles": 440
+        },
+        {
+          "key": "FJ3317",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3317",
+          "fma": "FMA71916",
+          "name": "Proximal phalanx of left ring finger",
+          "triangles": 366
+        },
+        {
+          "key": "FJ3318",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3318",
+          "fma": "FMA65470",
+          "name": "Proximal phalanx of left thumb",
+          "triangles": 336
+        },
+        {
+          "key": "FJ3319",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3319",
+          "fma": "FMA32634",
+          "name": "Proximal phalanx of right second toe",
+          "triangles": 392
+        },
+        {
+          "key": "FJ3320",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3320",
+          "fma": "FMA32636",
+          "name": "Proximal phalanx of right third toe",
+          "triangles": 398
+        },
+        {
+          "key": "FJ3321",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3321",
+          "fma": "FMA32638",
+          "name": "Proximal phalanx of right fourth toe",
+          "triangles": 418
+        },
+        {
+          "key": "FJ3322",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3322",
+          "fma": "FMA24451",
+          "name": "Proximal phalanx of right index finger",
+          "triangles": 360
+        },
+        {
+          "key": "FJ3323",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3323",
+          "fma": "FMA24454",
+          "name": "Proximal phalanx of right little finger",
+          "triangles": 312
+        },
+        {
+          "key": "FJ3324",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3324",
+          "fma": "FMA32640",
+          "name": "Proximal phalanx of right little toe",
+          "triangles": 386
+        },
+        {
+          "key": "FJ3325",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3325",
+          "fma": "FMA24452",
+          "name": "Proximal phalanx of right middle finger",
+          "triangles": 448
+        },
+        {
+          "key": "FJ3326",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3326",
+          "fma": "FMA24453",
+          "name": "Proximal phalanx of right ring finger",
+          "triangles": 364
+        },
+        {
+          "key": "FJ3327",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3327",
+          "fma": "FMA24450",
+          "name": "Proximal phalanx of right thumb",
+          "triangles": 316
+        },
+        {
+          "key": "FJ3328",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3328",
+          "fma": "FMA32635",
+          "name": "Proximal phalanx of left second toe",
+          "triangles": 374
+        },
+        {
+          "key": "FJ3329",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3329",
+          "fma": "FMA43254",
+          "name": "Proximal phalanx of left big toe",
+          "triangles": 502
+        },
+        {
+          "key": "FJ3349",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3349",
+          "fma": "FMA23464",
+          "name": "Right radius",
+          "triangles": 408
+        },
+        {
+          "key": "FJ3350",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3350",
+          "fma": "FMA24464",
+          "name": "Right first metacarpal bone",
+          "triangles": 526
+        },
+        {
+          "key": "FJ3351",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3351",
+          "fma": "FMA24507",
+          "name": "Right first metatarsal bone",
+          "triangles": 908
+        },
+        {
+          "key": "FJ3352",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3352",
+          "fma": "FMA24466",
+          "name": "Right second metacarpal bone",
+          "triangles": 610
+        },
+        {
+          "key": "FJ3353",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3353",
+          "fma": "FMA24509",
+          "name": "Right second metatarsal bone",
+          "triangles": 612
+        },
+        {
+          "key": "FJ3354",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3354",
+          "fma": "FMA24468",
+          "name": "Right third metacarpal bone",
+          "triangles": 586
+        },
+        {
+          "key": "FJ3355",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3355",
+          "fma": "FMA24511",
+          "name": "Right third metatarsal bone",
+          "triangles": 620
+        },
+        {
+          "key": "FJ3356",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3356",
+          "fma": "FMA24470",
+          "name": "Right fourth metacarpal bone",
+          "triangles": 422
+        },
+        {
+          "key": "FJ3357",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3357",
+          "fma": "FMA24513",
+          "name": "Right fourth metatarsal bone",
+          "triangles": 554
+        },
+        {
+          "key": "FJ3358",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3358",
+          "fma": "FMA24472",
+          "name": "Right fifth metacarpal bone",
+          "triangles": 428
+        },
+        {
+          "key": "FJ3359",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3359",
+          "fma": "FMA24515",
+          "name": "Right fifth metatarsal bone",
+          "triangles": 670
+        },
+        {
+          "key": "FJ3360",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3360",
+          "fma": "FMA24497",
+          "name": "Right calcaneus",
+          "triangles": 1076
+        },
+        {
+          "key": "FJ3361",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3361",
+          "fma": "FMA24446",
+          "name": "Right capitate",
+          "triangles": 406
+        },
+        {
+          "key": "FJ3362",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3362",
+          "fma": "FMA13322",
+          "name": "Right clavicle",
+          "triangles": 820
+        },
+        {
+          "key": "FJ3364",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3364",
+          "fma": "FMA24528",
+          "name": "Right cuboid bone",
+          "triangles": 822
+        },
+        {
+          "key": "FJ3365",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3365",
+          "fma": "FMA24474",
+          "name": "Right femur",
+          "triangles": 930
+        },
+        {
+          "key": "FJ3366",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3366",
+          "fma": "FMA24480",
+          "name": "Right fibula",
+          "triangles": 298
+        },
+        {
+          "key": "FJ3367",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3367",
+          "fma": "FMA24448",
+          "name": "Right hamate",
+          "triangles": 490
+        },
+        {
+          "key": "FJ3368",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3368",
+          "fma": "FMA23130",
+          "name": "Right humerus",
+          "triangles": 1070
+        },
+        {
+          "key": "FJ3370",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3370",
+          "fma": "FMA24523",
+          "name": "Right intermediate cuneiform bone",
+          "triangles": 430
+        },
+        {
+          "key": "FJ3372",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3372",
+          "fma": "FMA45097",
+          "name": "Sesamoid bone of right foot",
+          "triangles": 80
+        },
+        {
+          "key": "FJ3373",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3373",
+          "fma": "FMA24525",
+          "name": "Right lateral cuneiform bone",
+          "triangles": 600
+        },
+        {
+          "key": "FJ3374",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3374",
+          "fma": "FMA24437",
+          "name": "Right lunate",
+          "triangles": 324
+        },
+        {
+          "key": "FJ3376",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3376",
+          "fma": "FMA45097",
+          "name": "Sesamoid bone of right foot",
+          "triangles": 156
+        },
+        {
+          "key": "FJ3377",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3377",
+          "fma": "FMA24521",
+          "name": "Right medial cuneiform bone",
+          "triangles": 838
+        },
+        {
+          "key": "FJ3381",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3381",
+          "fma": "FMA24486",
+          "name": "Right patella",
+          "triangles": 304
+        },
+        {
+          "key": "FJ3382",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3382",
+          "fma": "FMA24441",
+          "name": "Right pisiform",
+          "triangles": 190
+        },
+        {
+          "key": "FJ3383",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3383",
+          "fma": "FMA24435",
+          "name": "Right scaphoid",
+          "triangles": 302
+        },
+        {
+          "key": "FJ3384",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3384",
+          "fma": "FMA13395",
+          "name": "Right scapula",
+          "triangles": 5756
+        },
+        {
+          "key": "FJ3385",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3385",
+          "fma": "FMA24482",
+          "name": "Right talus",
+          "triangles": 1184
+        },
+        {
+          "key": "FJ3387",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3387",
+          "fma": "FMA24477",
+          "name": "Right tibia",
+          "triangles": 634
+        },
+        {
+          "key": "FJ3388",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3388",
+          "fma": "FMA24443",
+          "name": "Right trapezium",
+          "triangles": 424
+        },
+        {
+          "key": "FJ3389",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3389",
+          "fma": "FMA23725",
+          "name": "Right trapezoid",
+          "triangles": 354
+        },
+        {
+          "key": "FJ3390",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3390",
+          "fma": "FMA24439",
+          "name": "Right triquetral",
+          "triangles": 170
+        },
+        {
+          "key": "FJ3391",
+          "layer": "bone",
+          "zone": "body",
+          "source": "FJ3391",
+          "fma": "FMA23467",
+          "name": "Right ulna",
+          "triangles": 482
+        }
+      ]
+    },
+    {
+      "asset": "skin.glb.gz",
+      "bytes": 438730,
+      "unpacked": 544152,
+      "sha256": "3ffd681b58689b322055449eec60dc1743cd9b38e76e90a7fddb3a18d0f0ec1b",
+      "parts": [
+        {
+          "key": "FJ2810",
+          "layer": "skin",
+          "zone": "skin",
+          "source": "FJ2810",
+          "fma": "FMA7163",
+          "name": "Skin",
+          "triangles": 44744
+        }
+      ]
+    },
+    {
+      "asset": "pelvis.glb.gz",
+      "bytes": 83801,
+      "unpacked": 112124,
+      "sha256": "4cd55b31bdd731a7d8203abf7d73a56950037de0b9fa1d647d260b45b2809727",
+      "parts": [
+        {
+          "key": "FJ3152",
+          "layer": "bone",
+          "zone": "pelvis",
+          "source": "FJ3152",
+          "fma": "FMA16586",
+          "name": "Right hip bone",
+          "triangles": 1898
+        },
+        {
+          "key": "FJ3288",
+          "layer": "bone",
+          "zone": "pelvis",
+          "source": "FJ3288",
+          "fma": "FMA16587",
+          "name": "Left hip bone",
+          "triangles": 1808
+        },
+        {
+          "key": "FJ3393",
+          "layer": "bone",
+          "zone": "pelvis",
+          "source": "FJ3393",
+          "fma": "FMA16202",
+          "name": "Sacrum",
+          "triangles": 5058
+        }
+      ]
+    },
+    {
+      "asset": "ribs.glb.gz",
+      "bytes": 501076,
+      "unpacked": 685724,
+      "sha256": "4df1007468390dc7d31a5b5cb9dd63ce44e032abb2e1d5f6644dcb2325ad72c3",
+      "parts": [
+        {
+          "key": "FJ3153",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3153",
+          "fma": "FMA7488",
+          "name": "Xiphoid process",
+          "triangles": 864
+        },
+        {
+          "key": "FJ3178",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3178",
+          "fma": "FMA7487",
+          "name": "Body of sternum",
+          "triangles": 2810
+        },
+        {
+          "key": "FJ3225",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3225",
+          "fma": "FMA8472",
+          "name": "Left tenth rib",
+          "triangles": 1500
+        },
+        {
+          "key": "FJ3226",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3226",
+          "fma": "FMA8532",
+          "name": "Left eleventh rib",
+          "triangles": 1070
+        },
+        {
+          "key": "FJ3227",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3227",
+          "fma": "FMA8534",
+          "name": "Left twelfth rib",
+          "triangles": 730
+        },
+        {
+          "key": "FJ3228",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3228",
+          "fma": "FMA7987",
+          "name": "Left first rib",
+          "triangles": 1010
+        },
+        {
+          "key": "FJ3229",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3229",
+          "fma": "FMA8012",
+          "name": "Left second rib",
+          "triangles": 1230
+        },
+        {
+          "key": "FJ3230",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3230",
+          "fma": "FMA8039",
+          "name": "Left third rib",
+          "triangles": 1594
+        },
+        {
+          "key": "FJ3231",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3231",
+          "fma": "FMA8148",
+          "name": "Left fourth rib",
+          "triangles": 1946
+        },
+        {
+          "key": "FJ3232",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3232",
+          "fma": "FMA8093",
+          "name": "Left fifth rib",
+          "triangles": 2136
+        },
+        {
+          "key": "FJ3233",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3233",
+          "fma": "FMA8202",
+          "name": "Left sixth rib",
+          "triangles": 2258
+        },
+        {
+          "key": "FJ3234",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3234",
+          "fma": "FMA8256",
+          "name": "Left seventh rib",
+          "triangles": 2206
+        },
+        {
+          "key": "FJ3235",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3235",
+          "fma": "FMA8310",
+          "name": "Left eighth rib",
+          "triangles": 1832
+        },
+        {
+          "key": "FJ3236",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3236",
+          "fma": "FMA8391",
+          "name": "Left ninth rib",
+          "triangles": 1666
+        },
+        {
+          "key": "FJ3239",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3239",
+          "fma": "FMA8005",
+          "name": "Left first costal cartilage",
+          "triangles": 594
+        },
+        {
+          "key": "FJ3242",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3242",
+          "fma": "FMA8031",
+          "name": "Left second costal cartilage",
+          "triangles": 546
+        },
+        {
+          "key": "FJ3245",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3245",
+          "fma": "FMA8058",
+          "name": "Left third costal cartilage",
+          "triangles": 560
+        },
+        {
+          "key": "FJ3248",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3248",
+          "fma": "FMA8167",
+          "name": "Left fourth costal cartilage",
+          "triangles": 564
+        },
+        {
+          "key": "FJ3251",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3251",
+          "fma": "FMA8112",
+          "name": "Left fifth costal cartilage",
+          "triangles": 642
+        },
+        {
+          "key": "FJ3254",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3254",
+          "fma": "FMA8221",
+          "name": "Left sixth costal cartilage",
+          "triangles": 616
+        },
+        {
+          "key": "FJ3255",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3255",
+          "fma": "FMA8275",
+          "name": "Left seventh costal cartilage",
+          "triangles": 768
+        },
+        {
+          "key": "FJ3290",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3290",
+          "fma": "FMA7486",
+          "name": "Manubrium",
+          "triangles": 1892
+        },
+        {
+          "key": "FJ3330",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3330",
+          "fma": "FMA8445",
+          "name": "Right tenth rib",
+          "triangles": 1500
+        },
+        {
+          "key": "FJ3331",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3331",
+          "fma": "FMA8531",
+          "name": "Right eleventh rib",
+          "triangles": 1070
+        },
+        {
+          "key": "FJ3332",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3332",
+          "fma": "FMA8533",
+          "name": "Right twelfth rib",
+          "triangles": 740
+        },
+        {
+          "key": "FJ3333",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3333",
+          "fma": "FMA7875",
+          "name": "Right first costal cartilage",
+          "triangles": 616
+        },
+        {
+          "key": "FJ3334",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3334",
+          "fma": "FMA7857",
+          "name": "Right first rib",
+          "triangles": 1032
+        },
+        {
+          "key": "FJ3335",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3335",
+          "fma": "FMA7886",
+          "name": "Right second costal cartilage",
+          "triangles": 596
+        },
+        {
+          "key": "FJ3336",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3336",
+          "fma": "FMA7882",
+          "name": "Right second rib",
+          "triangles": 1230
+        },
+        {
+          "key": "FJ3337",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3337",
+          "fma": "FMA7913",
+          "name": "Right third costal cartilage",
+          "triangles": 590
+        },
+        {
+          "key": "FJ3338",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3338",
+          "fma": "FMA7909",
+          "name": "Right third rib",
+          "triangles": 1594
+        },
+        {
+          "key": "FJ3339",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3339",
+          "fma": "FMA7976",
+          "name": "Right fourth costal cartilage",
+          "triangles": 580
+        },
+        {
+          "key": "FJ3340",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3340",
+          "fma": "FMA7957",
+          "name": "Right fourth rib",
+          "triangles": 1942
+        },
+        {
+          "key": "FJ3341",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3341",
+          "fma": "FMA8070",
+          "name": "Right fifth costal cartilage",
+          "triangles": 596
+        },
+        {
+          "key": "FJ3342",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3342",
+          "fma": "FMA8066",
+          "name": "Right fifth rib",
+          "triangles": 2136
+        },
+        {
+          "key": "FJ3343",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3343",
+          "fma": "FMA8194",
+          "name": "Right sixth costal cartilage",
+          "triangles": 642
+        },
+        {
+          "key": "FJ3344",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3344",
+          "fma": "FMA8175",
+          "name": "Right sixth rib",
+          "triangles": 2254
+        },
+        {
+          "key": "FJ3345",
+          "layer": "cartilage",
+          "zone": "ribs",
+          "source": "FJ3345",
+          "fma": "FMA8248",
+          "name": "Right seventh costal cartilage",
+          "triangles": 618
+        },
+        {
+          "key": "FJ3346",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3346",
+          "fma": "FMA8229",
+          "name": "Right seventh rib",
+          "triangles": 2206
+        },
+        {
+          "key": "FJ3347",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3347",
+          "fma": "FMA8283",
+          "name": "Right eighth rib",
+          "triangles": 1832
+        },
+        {
+          "key": "FJ3348",
+          "layer": "bone",
+          "zone": "ribs",
+          "source": "FJ3348",
+          "fma": "FMA8364",
+          "name": "Right ninth rib",
+          "triangles": 1666
+        }
+      ]
+    },
+    {
+      "asset": "spine0.glb.gz",
+      "bytes": 461323,
+      "unpacked": 736192,
+      "sha256": "683905a228966d3305d1ad862a0f88ff34e372645b7b48d9d71a90bffa8bc340",
+      "parts": [
+        {
+          "key": "T10",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3154",
+          "fma": "FMA10037",
+          "name": "Tenth thoracic vertebra",
+          "triangles": 2160
+        },
+        {
+          "key": "T12",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3156",
+          "fma": "FMA10081",
+          "name": "Twelfth thoracic vertebra",
+          "triangles": 2062
+        },
+        {
+          "key": "T1",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3158",
+          "fma": "FMA9165",
+          "name": "First thoracic vertebra",
+          "triangles": 1398
+        },
+        {
+          "key": "T2",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3160",
+          "fma": "FMA9187",
+          "name": "Second thoracic vertebra",
+          "triangles": 1570
+        },
+        {
+          "key": "L3",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3162",
+          "fma": "FMA13074",
+          "name": "Third lumbar vertebra",
+          "triangles": 2454
+        },
+        {
+          "key": "C4",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3164",
+          "fma": "FMA12522",
+          "name": "Fourth cervical vertebra",
+          "triangles": 2062
+        },
+        {
+          "key": "T4",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3166",
+          "fma": "FMA9248",
+          "name": "Fourth thoracic vertebra",
+          "triangles": 1684
+        },
+        {
+          "key": "L5",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3168",
+          "fma": "FMA13076",
+          "name": "Fifth lumbar vertebra",
+          "triangles": 2640
+        },
+        {
+          "key": "C6",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3170",
+          "fma": "FMA12524",
+          "name": "Sixth cervical vertebra",
+          "triangles": 1928
+        },
+        {
+          "key": "C7",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3172",
+          "fma": "FMA12525",
+          "name": "Seventh cervical vertebra",
+          "triangles": 1520
+        },
+        {
+          "key": "T8",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3174",
+          "fma": "FMA9991",
+          "name": "Eighth thoracic vertebra",
+          "triangles": 2048
+        },
+        {
+          "key": "C1",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3176",
+          "fma": "FMA12519",
+          "name": "Atlas",
+          "triangles": 1514
+        },
+        {
+          "key": "FJ3202",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3202",
+          "fma": "FMA25058",
+          "name": "Intervertebral disk of axis",
+          "triangles": 1872
+        },
+        {
+          "key": "FJ3204",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3204",
+          "fma": "FMA13502",
+          "name": "Intervertebral disk of fifth thoracic vertebra",
+          "triangles": 1530
+        },
+        {
+          "key": "FJ3206",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3206",
+          "fma": "FMA13504",
+          "name": "Intervertebral disk of seventh thoracic vertebra",
+          "triangles": 2146
+        },
+        {
+          "key": "FJ3208",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3208",
+          "fma": "FMA13506",
+          "name": "Intervertebral disk of ninth thoracic vertebra",
+          "triangles": 2420
+        },
+        {
+          "key": "FJ3210",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3210",
+          "fma": "FMA13508",
+          "name": "Intervertebral disk of eleventh thoracic vertebra",
+          "triangles": 2648
+        },
+        {
+          "key": "FJ3212",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3212",
+          "fma": "FMA16033",
+          "name": "Intervertebral disk of first lumbar vertebra",
+          "triangles": 2882
+        },
+        {
+          "key": "FJ3214",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3214",
+          "fma": "FMA16034",
+          "name": "Intervertebral disk of second lumbar vertebra",
+          "triangles": 2604
+        },
+        {
+          "key": "FJ3216",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3216",
+          "fma": "FMA16036",
+          "name": "Intervertebral disk of fourth lumbar vertebra",
+          "triangles": 2710
+        },
+        {
+          "key": "FJ3218",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3218",
+          "fma": "FMA13897",
+          "name": "Intervertebral disk of fourth cervical vertebra",
+          "triangles": 840
+        },
+        {
+          "key": "FJ3220",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3220",
+          "fma": "FMA13899",
+          "name": "Intervertebral disk of sixth cervical vertebra",
+          "triangles": 834
+        },
+        {
+          "key": "FJ3222",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3222",
+          "fma": "FMA10458",
+          "name": "Intervertebral disk of first thoracic vertebra",
+          "triangles": 1062
+        },
+        {
+          "key": "FJ3224",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3224",
+          "fma": "FMA13500",
+          "name": "Intervertebral disk of third thoracic vertebra",
+          "triangles": 1388
+        }
+      ]
+    },
+    {
+      "asset": "spine1.glb.gz",
+      "bytes": 449659,
+      "unpacked": 709472,
+      "sha256": "d10d44e6fb97c120fa65c77702b59c8b4330402d444103240daa3b99e7718ecb",
+      "parts": [
+        {
+          "key": "T11",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3155",
+          "fma": "FMA10059",
+          "name": "Eleventh thoracic vertebra",
+          "triangles": 2006
+        },
+        {
+          "key": "L1",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3157",
+          "fma": "FMA13072",
+          "name": "First lumbar vertebra",
+          "triangles": 2404
+        },
+        {
+          "key": "L2",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3159",
+          "fma": "FMA13073",
+          "name": "Second lumbar vertebra",
+          "triangles": 2492
+        },
+        {
+          "key": "C3",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3161",
+          "fma": "FMA12521",
+          "name": "Third cervical vertebra",
+          "triangles": 1766
+        },
+        {
+          "key": "T3",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3163",
+          "fma": "FMA9209",
+          "name": "Third thoracic vertebra",
+          "triangles": 1696
+        },
+        {
+          "key": "L4",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3165",
+          "fma": "FMA13075",
+          "name": "Fourth lumbar vertebra",
+          "triangles": 2630
+        },
+        {
+          "key": "C5",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3167",
+          "fma": "FMA12523",
+          "name": "Fifth cervical vertebra",
+          "triangles": 1934
+        },
+        {
+          "key": "T5",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3169",
+          "fma": "FMA9922",
+          "name": "Fifth thoracic vertebra",
+          "triangles": 1832
+        },
+        {
+          "key": "T6",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3171",
+          "fma": "FMA9945",
+          "name": "Sixth thoracic vertebra",
+          "triangles": 1830
+        },
+        {
+          "key": "T7",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3173",
+          "fma": "FMA9968",
+          "name": "Seventh thoracic vertebra",
+          "triangles": 2094
+        },
+        {
+          "key": "T9",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3175",
+          "fma": "FMA10014",
+          "name": "Ninth thoracic vertebra",
+          "triangles": 2040
+        },
+        {
+          "key": "C2",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3177",
+          "fma": "FMA12520",
+          "name": "Axis",
+          "triangles": 2028
+        },
+        {
+          "key": "FJ3203",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3203",
+          "fma": "FMA13501",
+          "name": "Intervertebral disk of fourth thoracic vertebra",
+          "triangles": 1310
+        },
+        {
+          "key": "FJ3205",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3205",
+          "fma": "FMA13503",
+          "name": "Intervertebral disk of sixth thoracic vertebra",
+          "triangles": 2104
+        },
+        {
+          "key": "FJ3207",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3207",
+          "fma": "FMA13505",
+          "name": "Intervertebral disk of eighth thoracic vertebra",
+          "triangles": 2548
+        },
+        {
+          "key": "FJ3209",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3209",
+          "fma": "FMA13507",
+          "name": "Intervertebral disk of tenth thoracic vertebra",
+          "triangles": 2456
+        },
+        {
+          "key": "FJ3211",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3211",
+          "fma": "FMA10446",
+          "name": "Intervertebral disk",
+          "triangles": 2852
+        },
+        {
+          "key": "FJ3213",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3213",
+          "fma": "FMA13896",
+          "name": "Intervertebral disk of third cervical vertebra",
+          "triangles": 728
+        },
+        {
+          "key": "FJ3215",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3215",
+          "fma": "FMA16035",
+          "name": "Intervertebral disk of third lumbar vertebra",
+          "triangles": 2922
+        },
+        {
+          "key": "FJ3217",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3217",
+          "fma": "FMA16037",
+          "name": "Intervertebral disk of fifth lumbar vertebra",
+          "triangles": 2048
+        },
+        {
+          "key": "FJ3219",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3219",
+          "fma": "FMA13898",
+          "name": "Intervertebral disk of fifth cervical vertebra",
+          "triangles": 864
+        },
+        {
+          "key": "FJ3221",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3221",
+          "fma": "FMA13900",
+          "name": "Intervertebral disk of seventh cervical vertebra",
+          "triangles": 956
+        },
+        {
+          "key": "FJ3223",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3223",
+          "fma": "FMA13495",
+          "name": "Intervertebral disk of second thoracic vertebra",
+          "triangles": 1230
+        }
+      ]
+    }
+  ],
+  "renderer": {
+    "source": "https://github.com/SovereignWebsite/AgileCell__Education__Knee-VR/tree/bf6a2ed3a754d828574bb7a4b42610ccbaf84797/site/explore/vendor",
+    "version": "Three.js 0.180.0",
+    "licence": "MIT, see three-LICENCE.txt beside viewer"
+  }
+}

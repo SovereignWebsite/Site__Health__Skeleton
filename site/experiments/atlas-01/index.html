@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeleton | Atlas 01</title>
+<meta name="description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skeleton | Atlas 01">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://skeleton.health.sovereignweb.site/experiments/atlas-01/">
+<meta property="og:title" content="Skeleton | Atlas 01">
+<meta property="og:description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
+<meta property="og:image" content="https://skeleton.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skeleton | Atlas 01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skeleton | Atlas 01">
+<meta name="twitter:description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
+<meta name="twitter:image" content="https://skeleton.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="stylesheet" href="atlas.css">
+</head><body>
+<header><b><i>✳</i> Sovereign Health</b><span>Skeleton &nbsp; / &nbsp; Atlas 01</span></header>
+<main><section id="stage">
+<canvas aria-label="3D adult anatomy. Use the structure list and view buttons for keyboard exploration."></canvas>
+<div class="caption"><small>BODY PARTS 3D &nbsp; / &nbsp; 4.0</small><h1 id="heading">Whole body</h1></div>
+<div class="camera"><button id="front">Front</button><button id="side">Side</button><button id="back">Back</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div>
+<div id="status" role="status">Loading anatomy…</div>
+</section><aside>
+<small>01 &nbsp; / &nbsp; VIEW</small>
+<select id="preset" aria-label="Gallery view"></select>
+<div id="regions"><button data-view="0">Body</button><button data-view="6">Spine</button><button data-view="9">Lumbar</button><button data-view="10">Pelvis</button></div>
+<hr><small>02 &nbsp; / &nbsp; STRUCTURE</small>
+<select id="pick" aria-label="Anatomical structure"></select>
+<div id="quick"></div><p id="info" aria-live="polite"></p>
+<div><button id="focus">Focus</button><button id="solo">Isolate</button><button id="hide">Hide</button><button id="restore">Restore</button></div>
+<hr><small>03 &nbsp; / &nbsp; LAYERS</small><div id="layers"></div>
+<label>Rib opacity <input type="range" id="ribs" value="100"></label>
+<hr><small>04 &nbsp; / &nbsp; MOTION<select id="motion" aria-label="Movement"><option>Forward bend</option><option>Side bend</option><option>Left knee flexion</option><option>Dance study</option></select></small>
+<div class="row"><button id="play">Play</button><input id="time" aria-label="Animation frame" type="range" max="240" value="0"><output id="frame" for="time">0</output></div>
+<div><button id="prev">−1</button><button id="next">+1</button><button id="slow">½ speed</button><button id="reset">Reset</button></div>
+<button id="ghost">Compare neutral</button><button id="save">Pin pose</button><button id="export">Export JSON</button><p>Illustrative motion only. One adult reference anatomy. Information, not medical advice.</p>
+</aside></main>
+<footer><a href="plan.html">Project plan &amp; debrief</a> · BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">Source</a> · Simplified, recoloured and posed. Three.js r160 (MIT).</footer>
+<script src="three.min.js"></script><script src="catalogue.js"></script>
+<script src="pack0.js"></script><script src="pack1.js"></script><script src="pack2.js"></script><script src="pack3.js"></script><script src="pack4.js"></script>
+<script src="atlas.js"></script></body></html>

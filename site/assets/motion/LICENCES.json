@@ -1,0 +1,16 @@
+{
+  "asset": "cycles.json",
+  "source": "Carnegie Mellon University Graphics Lab Motion Capture Database",
+  "credit": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.",
+  "terms": "http://mocap.cs.cmu.edu/faqs.php",
+  "permission": "The motion capture data may be copied, modified, or redistributed without permission.",
+  "catalogue": "http://mocap.cs.cmu.edu/search.php?subjectnumber=02",
+  "base": "http://mocap.cs.cmu.edu/subjects/02/",
+  "fps": 120,
+  "sha256": {
+    "02.asf": "c9f5ff45b4437b279f58b95dacf017afd3135373096274df69436a9354d796cf",
+    "02_01.amc": "1503c481f4726e640c77888f0c841dd3be0694684bcd32296cf53685c6fc1492",
+    "02_03.amc": "07df256876f0941ea464083162503790a05ffa021fd6d6d5b2c22ac98127762a"
+  },
+  "changes": "Single cycles from walk 02_01 and run/jog 02_03. Derived joint directions, recentered and looped. Reference skeleton, lumbar distribution and retargeting are illustrative. No individual lumbar measurements."
+}
