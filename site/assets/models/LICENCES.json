@@ -8,10 +8,10 @@
   "changes": "Upstream simplification and Y-up metres. Selected surfaces regrouped as GLB, 16-bit indices, normals rebuilt at runtime. Illustrative transforms and colours.",
   "files": [
     {
-      "asset": "head.glb.gz",
-      "bytes": 814084,
-      "unpacked": 1170068,
-      "sha256": "4d40dcedcf7539934881aedadb2ff8945110dc0b7a44e75fbb1608f5c5404955",
+      "asset": "head0.glb.gz",
+      "bytes": 424796,
+      "unpacked": 609696,
+      "sha256": "b3ead6f8ed14ae29b995c956a43a4cbe93f14c613ddc1b901c915eae7f0c401c",
       "parts": [
         {
           "key": "FJ1254",
@@ -23,15 +23,6 @@
           "triangles": 1606
         },
         {
-          "key": "FJ1255",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1255",
-          "fma": "FMA55693",
-          "name": "Left lower first secondary premolar tooth",
-          "triangles": 900
-        },
-        {
           "key": "FJ1256",
           "layer": "bone",
           "zone": "head",
@@ -39,15 +30,6 @@
           "fma": "FMA55703",
           "name": "Left lower second secondary molar tooth",
           "triangles": 1492
-        },
-        {
-          "key": "FJ1257",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1257",
-          "fma": "FMA55692",
-          "name": "Left lower second secondary premolar tooth",
-          "triangles": 890
         },
         {
           "key": "FJ1258",
@@ -59,15 +41,6 @@
           "triangles": 642
         },
         {
-          "key": "FJ1259",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1259",
-          "fma": "FMA57141",
-          "name": "Left lower lateral secondary incisor tooth",
-          "triangles": 640
-        },
-        {
           "key": "FJ1260",
           "layer": "bone",
           "zone": "head",
@@ -75,15 +48,6 @@
           "fma": "FMA55687",
           "name": "Left lower secondary canine tooth",
           "triangles": 720
-        },
-        {
-          "key": "FJ1261",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1261",
-          "fma": "FMA55699",
-          "name": "Left upper first secondary molar tooth",
-          "triangles": 1812
         },
         {
           "key": "FJ1262",
@@ -95,15 +59,6 @@
           "triangles": 1098
         },
         {
-          "key": "FJ1263",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1263",
-          "fma": "FMA55700",
-          "name": "Left upper second secondary molar tooth",
-          "triangles": 1598
-        },
-        {
           "key": "FJ1264",
           "layer": "bone",
           "zone": "head",
@@ -111,15 +66,6 @@
           "fma": "FMA55691",
           "name": "Left upper second secondary premolar tooth",
           "triangles": 1114
-        },
-        {
-          "key": "FJ1265",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1265",
-          "fma": "FMA55682",
-          "name": "Left upper central secondary incisor tooth",
-          "triangles": 792
         },
         {
           "key": "FJ1266",
@@ -131,15 +77,6 @@
           "triangles": 728
         },
         {
-          "key": "FJ1267",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1267",
-          "fma": "FMA55799",
-          "name": "Left upper secondary canine tooth",
-          "triangles": 770
-        },
-        {
           "key": "FJ1268",
           "layer": "bone",
           "zone": "head",
@@ -147,15 +84,6 @@
           "fma": "FMA55705",
           "name": "Right lower first secondary molar tooth",
           "triangles": 1594
-        },
-        {
-          "key": "FJ1269",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1269",
-          "fma": "FMA55694",
-          "name": "Right lower first secondary premolar tooth",
-          "triangles": 920
         },
         {
           "key": "FJ1270",
@@ -167,15 +95,6 @@
           "triangles": 1454
         },
         {
-          "key": "FJ1271",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1271",
-          "fma": "FMA55695",
-          "name": "Right lower second secondary premolar tooth",
-          "triangles": 908
-        },
-        {
           "key": "FJ1272",
           "layer": "bone",
           "zone": "head",
@@ -183,15 +102,6 @@
           "fma": "FMA57142",
           "name": "Right lower central secondary incisor tooth",
           "triangles": 648
-        },
-        {
-          "key": "FJ1273",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1273",
-          "fma": "FMA57140",
-          "name": "Right lower lateral secondary incisor tooth",
-          "triangles": 614
         },
         {
           "key": "FJ1274",
@@ -203,15 +113,6 @@
           "triangles": 722
         },
         {
-          "key": "FJ1275",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1275",
-          "fma": "FMA55697",
-          "name": "Right upper second secondary molar tooth",
-          "triangles": 1628
-        },
-        {
           "key": "FJ1276",
           "layer": "bone",
           "zone": "head",
@@ -219,15 +120,6 @@
           "fma": "FMA55698",
           "name": "Right upper first secondary molar tooth",
           "triangles": 1792
-        },
-        {
-          "key": "FJ1277",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1277",
-          "fma": "FMA55689",
-          "name": "Right upper first secondary premolar tooth",
-          "triangles": 1096
         },
         {
           "key": "FJ1278",
@@ -239,15 +131,6 @@
           "triangles": 1122
         },
         {
-          "key": "FJ1279",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1279",
-          "fma": "FMA55681",
-          "name": "Right upper central secondary incisor tooth",
-          "triangles": 792
-        },
-        {
           "key": "FJ1280",
           "layer": "bone",
           "zone": "head",
@@ -255,15 +138,6 @@
           "fma": "FMA55680",
           "name": "Right upper lateral secondary incisor tooth",
           "triangles": 706
-        },
-        {
-          "key": "FJ1281",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ1281",
-          "fma": "FMA55798",
-          "name": "Right upper secondary canine tooth",
-          "triangles": 760
         },
         {
           "key": "FJ2554",
@@ -275,15 +149,6 @@
           "triangles": 350
         },
         {
-          "key": "FJ2555",
-          "layer": "cartilage",
-          "zone": "head",
-          "source": "FJ2555",
-          "fma": "FMA59506",
-          "name": "Left major alar cartilage",
-          "triangles": 388
-        },
-        {
           "key": "FJ2772",
           "layer": "bone",
           "zone": "head",
@@ -291,15 +156,6 @@
           "fma": "FMA52749",
           "name": "Hyoid bone",
           "triangles": 1036
-        },
-        {
-          "key": "FJ2773",
-          "layer": "cartilage",
-          "zone": "head",
-          "source": "FJ2773",
-          "fma": "FMA55118",
-          "name": "Left cuneiform cartilage",
-          "triangles": 174
         },
         {
           "key": "FJ2795",
@@ -311,15 +167,6 @@
           "triangles": 170
         },
         {
-          "key": "FJ3199",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ3199",
-          "fma": "FMA52740",
-          "name": "Ethmoid",
-          "triangles": 8618
-        },
-        {
           "key": "FJ3200",
           "layer": "bone",
           "zone": "head",
@@ -327,15 +174,6 @@
           "fma": "FMA52734",
           "name": "Frontal bone",
           "triangles": 5112
-        },
-        {
-          "key": "FJ3201",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ3201",
-          "fma": "FMA52749",
-          "name": "Hyoid bone",
-          "triangles": 1036
         },
         {
           "key": "FJ3269",
@@ -347,15 +185,6 @@
           "triangles": 3598
         },
         {
-          "key": "FJ3272",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ3272",
-          "fma": "FMA53648",
-          "name": "Left nasal bone",
-          "triangles": 388
-        },
-        {
           "key": "FJ3273",
           "layer": "bone",
           "zone": "head",
@@ -363,15 +192,6 @@
           "fma": "FMA53656",
           "name": "Left palatine bone",
           "triangles": 1606
-        },
-        {
-          "key": "FJ3274",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ3274",
-          "fma": "FMA52789",
-          "name": "Left parietal bone",
-          "triangles": 3732
         },
         {
           "key": "FJ3281",
@@ -383,15 +203,6 @@
           "triangles": 2828
         },
         {
-          "key": "FJ3287",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ3287",
-          "fma": "FMA52893",
-          "name": "Left zygomatic bone",
-          "triangles": 1056
-        },
-        {
           "key": "FJ3289",
           "layer": "bone",
           "zone": "head",
@@ -399,15 +210,6 @@
           "fma": "FMA52748",
           "name": "Mandible",
           "triangles": 2348
-        },
-        {
-          "key": "FJ3309",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ3309",
-          "fma": "FMA52735",
-          "name": "Occipital bone",
-          "triangles": 4912
         },
         {
           "key": "FJ3375",
@@ -419,15 +221,6 @@
           "triangles": 3660
         },
         {
-          "key": "FJ3378",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ3378",
-          "fma": "FMA53647",
-          "name": "Right nasal bone",
-          "triangles": 392
-        },
-        {
           "key": "FJ3379",
           "layer": "bone",
           "zone": "head",
@@ -435,15 +228,6 @@
           "fma": "FMA53655",
           "name": "Right palatine bone",
           "triangles": 1486
-        },
-        {
-          "key": "FJ3380",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ3380",
-          "fma": "FMA52788",
-          "name": "Right parietal bone",
-          "triangles": 3694
         },
         {
           "key": "FJ3386",
@@ -455,15 +239,6 @@
           "triangles": 2906
         },
         {
-          "key": "FJ3392",
-          "layer": "bone",
-          "zone": "head",
-          "source": "FJ3392",
-          "fma": "FMA52892",
-          "name": "Right zygomatic bone",
-          "triangles": 1146
-        },
-        {
           "key": "FJ3394",
           "layer": "bone",
           "zone": "head",
@@ -471,6 +246,239 @@
           "fma": "FMA52736",
           "name": "Sphenoid bone",
           "triangles": 4238
+        }
+      ]
+    },
+    {
+      "asset": "head1.glb.gz",
+      "bytes": 391212,
+      "unpacked": 560588,
+      "sha256": "142a41fe3309f67f19d43c1c375451a4a644a9430da0f6e49676d5ac76f75eb6",
+      "parts": [
+        {
+          "key": "FJ1255",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1255",
+          "fma": "FMA55693",
+          "name": "Left lower first secondary premolar tooth",
+          "triangles": 900
+        },
+        {
+          "key": "FJ1257",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1257",
+          "fma": "FMA55692",
+          "name": "Left lower second secondary premolar tooth",
+          "triangles": 890
+        },
+        {
+          "key": "FJ1259",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1259",
+          "fma": "FMA57141",
+          "name": "Left lower lateral secondary incisor tooth",
+          "triangles": 640
+        },
+        {
+          "key": "FJ1261",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1261",
+          "fma": "FMA55699",
+          "name": "Left upper first secondary molar tooth",
+          "triangles": 1812
+        },
+        {
+          "key": "FJ1263",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1263",
+          "fma": "FMA55700",
+          "name": "Left upper second secondary molar tooth",
+          "triangles": 1598
+        },
+        {
+          "key": "FJ1265",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1265",
+          "fma": "FMA55682",
+          "name": "Left upper central secondary incisor tooth",
+          "triangles": 792
+        },
+        {
+          "key": "FJ1267",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1267",
+          "fma": "FMA55799",
+          "name": "Left upper secondary canine tooth",
+          "triangles": 770
+        },
+        {
+          "key": "FJ1269",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1269",
+          "fma": "FMA55694",
+          "name": "Right lower first secondary premolar tooth",
+          "triangles": 920
+        },
+        {
+          "key": "FJ1271",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1271",
+          "fma": "FMA55695",
+          "name": "Right lower second secondary premolar tooth",
+          "triangles": 908
+        },
+        {
+          "key": "FJ1273",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1273",
+          "fma": "FMA57140",
+          "name": "Right lower lateral secondary incisor tooth",
+          "triangles": 614
+        },
+        {
+          "key": "FJ1275",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1275",
+          "fma": "FMA55697",
+          "name": "Right upper second secondary molar tooth",
+          "triangles": 1628
+        },
+        {
+          "key": "FJ1277",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1277",
+          "fma": "FMA55689",
+          "name": "Right upper first secondary premolar tooth",
+          "triangles": 1096
+        },
+        {
+          "key": "FJ1279",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1279",
+          "fma": "FMA55681",
+          "name": "Right upper central secondary incisor tooth",
+          "triangles": 792
+        },
+        {
+          "key": "FJ1281",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ1281",
+          "fma": "FMA55798",
+          "name": "Right upper secondary canine tooth",
+          "triangles": 760
+        },
+        {
+          "key": "FJ2555",
+          "layer": "cartilage",
+          "zone": "head",
+          "source": "FJ2555",
+          "fma": "FMA59506",
+          "name": "Left major alar cartilage",
+          "triangles": 388
+        },
+        {
+          "key": "FJ2773",
+          "layer": "cartilage",
+          "zone": "head",
+          "source": "FJ2773",
+          "fma": "FMA55118",
+          "name": "Left cuneiform cartilage",
+          "triangles": 174
+        },
+        {
+          "key": "FJ3199",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3199",
+          "fma": "FMA52740",
+          "name": "Ethmoid",
+          "triangles": 8618
+        },
+        {
+          "key": "FJ3201",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3201",
+          "fma": "FMA52749",
+          "name": "Hyoid bone",
+          "triangles": 1036
+        },
+        {
+          "key": "FJ3272",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3272",
+          "fma": "FMA53648",
+          "name": "Left nasal bone",
+          "triangles": 388
+        },
+        {
+          "key": "FJ3274",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3274",
+          "fma": "FMA52789",
+          "name": "Left parietal bone",
+          "triangles": 3732
+        },
+        {
+          "key": "FJ3287",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3287",
+          "fma": "FMA52893",
+          "name": "Left zygomatic bone",
+          "triangles": 1056
+        },
+        {
+          "key": "FJ3309",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3309",
+          "fma": "FMA52735",
+          "name": "Occipital bone",
+          "triangles": 4912
+        },
+        {
+          "key": "FJ3378",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3378",
+          "fma": "FMA53647",
+          "name": "Right nasal bone",
+          "triangles": 392
+        },
+        {
+          "key": "FJ3380",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3380",
+          "fma": "FMA52788",
+          "name": "Right parietal bone",
+          "triangles": 3694
+        },
+        {
+          "key": "FJ3392",
+          "layer": "bone",
+          "zone": "head",
+          "source": "FJ3392",
+          "fma": "FMA52892",
+          "name": "Right zygomatic bone",
+          "triangles": 1146
         },
         {
           "key": "FJ3395",
@@ -2136,10 +2144,10 @@
       ]
     },
     {
-      "asset": "spine.glb.gz",
-      "bytes": 909432,
-      "unpacked": 1445452,
-      "sha256": "b9d4293ab6447d86843a5f04b82587ed56e1f6550662cfb07d3c2774afc124a5",
+      "asset": "spine0.glb.gz",
+      "bytes": 461323,
+      "unpacked": 736192,
+      "sha256": "683905a228966d3305d1ad862a0f88ff34e372645b7b48d9d71a90bffa8bc340",
       "parts": [
         {
           "key": "T10",
@@ -2151,15 +2159,6 @@
           "triangles": 2160
         },
         {
-          "key": "T11",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3155",
-          "fma": "FMA10059",
-          "name": "Eleventh thoracic vertebra",
-          "triangles": 2006
-        },
-        {
           "key": "T12",
           "layer": "bone",
           "zone": "spine",
@@ -2167,15 +2166,6 @@
           "fma": "FMA10081",
           "name": "Twelfth thoracic vertebra",
           "triangles": 2062
-        },
-        {
-          "key": "L1",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3157",
-          "fma": "FMA13072",
-          "name": "First lumbar vertebra",
-          "triangles": 2404
         },
         {
           "key": "T1",
@@ -2187,15 +2177,6 @@
           "triangles": 1398
         },
         {
-          "key": "L2",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3159",
-          "fma": "FMA13073",
-          "name": "Second lumbar vertebra",
-          "triangles": 2492
-        },
-        {
           "key": "T2",
           "layer": "bone",
           "zone": "spine",
@@ -2203,15 +2184,6 @@
           "fma": "FMA9187",
           "name": "Second thoracic vertebra",
           "triangles": 1570
-        },
-        {
-          "key": "C3",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3161",
-          "fma": "FMA12521",
-          "name": "Third cervical vertebra",
-          "triangles": 1766
         },
         {
           "key": "L3",
@@ -2223,15 +2195,6 @@
           "triangles": 2454
         },
         {
-          "key": "T3",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3163",
-          "fma": "FMA9209",
-          "name": "Third thoracic vertebra",
-          "triangles": 1696
-        },
-        {
           "key": "C4",
           "layer": "bone",
           "zone": "spine",
@@ -2239,15 +2202,6 @@
           "fma": "FMA12522",
           "name": "Fourth cervical vertebra",
           "triangles": 2062
-        },
-        {
-          "key": "L4",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3165",
-          "fma": "FMA13075",
-          "name": "Fourth lumbar vertebra",
-          "triangles": 2630
         },
         {
           "key": "T4",
@@ -2259,15 +2213,6 @@
           "triangles": 1684
         },
         {
-          "key": "C5",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3167",
-          "fma": "FMA12523",
-          "name": "Fifth cervical vertebra",
-          "triangles": 1934
-        },
-        {
           "key": "L5",
           "layer": "bone",
           "zone": "spine",
@@ -2275,15 +2220,6 @@
           "fma": "FMA13076",
           "name": "Fifth lumbar vertebra",
           "triangles": 2640
-        },
-        {
-          "key": "T5",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3169",
-          "fma": "FMA9922",
-          "name": "Fifth thoracic vertebra",
-          "triangles": 1832
         },
         {
           "key": "C6",
@@ -2295,15 +2231,6 @@
           "triangles": 1928
         },
         {
-          "key": "T6",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3171",
-          "fma": "FMA9945",
-          "name": "Sixth thoracic vertebra",
-          "triangles": 1830
-        },
-        {
           "key": "C7",
           "layer": "bone",
           "zone": "spine",
@@ -2311,15 +2238,6 @@
           "fma": "FMA12525",
           "name": "Seventh cervical vertebra",
           "triangles": 1520
-        },
-        {
-          "key": "T7",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3173",
-          "fma": "FMA9968",
-          "name": "Seventh thoracic vertebra",
-          "triangles": 2094
         },
         {
           "key": "T8",
@@ -2331,15 +2249,6 @@
           "triangles": 2048
         },
         {
-          "key": "T9",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3175",
-          "fma": "FMA10014",
-          "name": "Ninth thoracic vertebra",
-          "triangles": 2040
-        },
-        {
           "key": "C1",
           "layer": "bone",
           "zone": "spine",
@@ -2347,15 +2256,6 @@
           "fma": "FMA12519",
           "name": "Atlas",
           "triangles": 1514
-        },
-        {
-          "key": "C2",
-          "layer": "bone",
-          "zone": "spine",
-          "source": "FJ3177",
-          "fma": "FMA12520",
-          "name": "Axis",
-          "triangles": 2028
         },
         {
           "key": "FJ3202",
@@ -2367,15 +2267,6 @@
           "triangles": 1872
         },
         {
-          "key": "FJ3203",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3203",
-          "fma": "FMA13501",
-          "name": "Intervertebral disk of fourth thoracic vertebra",
-          "triangles": 1310
-        },
-        {
           "key": "FJ3204",
           "layer": "disc",
           "zone": "spine",
@@ -2383,15 +2274,6 @@
           "fma": "FMA13502",
           "name": "Intervertebral disk of fifth thoracic vertebra",
           "triangles": 1530
-        },
-        {
-          "key": "FJ3205",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3205",
-          "fma": "FMA13503",
-          "name": "Intervertebral disk of sixth thoracic vertebra",
-          "triangles": 2104
         },
         {
           "key": "FJ3206",
@@ -2403,15 +2285,6 @@
           "triangles": 2146
         },
         {
-          "key": "FJ3207",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3207",
-          "fma": "FMA13505",
-          "name": "Intervertebral disk of eighth thoracic vertebra",
-          "triangles": 2548
-        },
-        {
           "key": "FJ3208",
           "layer": "disc",
           "zone": "spine",
@@ -2419,15 +2292,6 @@
           "fma": "FMA13506",
           "name": "Intervertebral disk of ninth thoracic vertebra",
           "triangles": 2420
-        },
-        {
-          "key": "FJ3209",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3209",
-          "fma": "FMA13507",
-          "name": "Intervertebral disk of tenth thoracic vertebra",
-          "triangles": 2456
         },
         {
           "key": "FJ3210",
@@ -2439,15 +2303,6 @@
           "triangles": 2648
         },
         {
-          "key": "FJ3211",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3211",
-          "fma": "FMA10446",
-          "name": "Intervertebral disk",
-          "triangles": 2852
-        },
-        {
           "key": "FJ3212",
           "layer": "disc",
           "zone": "spine",
@@ -2455,15 +2310,6 @@
           "fma": "FMA16033",
           "name": "Intervertebral disk of first lumbar vertebra",
           "triangles": 2882
-        },
-        {
-          "key": "FJ3213",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3213",
-          "fma": "FMA13896",
-          "name": "Intervertebral disk of third cervical vertebra",
-          "triangles": 728
         },
         {
           "key": "FJ3214",
@@ -2475,15 +2321,6 @@
           "triangles": 2604
         },
         {
-          "key": "FJ3215",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3215",
-          "fma": "FMA16035",
-          "name": "Intervertebral disk of third lumbar vertebra",
-          "triangles": 2922
-        },
-        {
           "key": "FJ3216",
           "layer": "disc",
           "zone": "spine",
@@ -2491,15 +2328,6 @@
           "fma": "FMA16036",
           "name": "Intervertebral disk of fourth lumbar vertebra",
           "triangles": 2710
-        },
-        {
-          "key": "FJ3217",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3217",
-          "fma": "FMA16037",
-          "name": "Intervertebral disk of fifth lumbar vertebra",
-          "triangles": 2048
         },
         {
           "key": "FJ3218",
@@ -2511,15 +2339,6 @@
           "triangles": 840
         },
         {
-          "key": "FJ3219",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3219",
-          "fma": "FMA13898",
-          "name": "Intervertebral disk of fifth cervical vertebra",
-          "triangles": 864
-        },
-        {
           "key": "FJ3220",
           "layer": "disc",
           "zone": "spine",
@@ -2527,15 +2346,6 @@
           "fma": "FMA13899",
           "name": "Intervertebral disk of sixth cervical vertebra",
           "triangles": 834
-        },
-        {
-          "key": "FJ3221",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3221",
-          "fma": "FMA13900",
-          "name": "Intervertebral disk of seventh cervical vertebra",
-          "triangles": 956
         },
         {
           "key": "FJ3222",
@@ -2547,15 +2357,6 @@
           "triangles": 1062
         },
         {
-          "key": "FJ3223",
-          "layer": "disc",
-          "zone": "spine",
-          "source": "FJ3223",
-          "fma": "FMA13495",
-          "name": "Intervertebral disk of second thoracic vertebra",
-          "triangles": 1230
-        },
-        {
           "key": "FJ3224",
           "layer": "disc",
           "zone": "spine",
@@ -2563,6 +2364,221 @@
           "fma": "FMA13500",
           "name": "Intervertebral disk of third thoracic vertebra",
           "triangles": 1388
+        }
+      ]
+    },
+    {
+      "asset": "spine1.glb.gz",
+      "bytes": 449659,
+      "unpacked": 709472,
+      "sha256": "d10d44e6fb97c120fa65c77702b59c8b4330402d444103240daa3b99e7718ecb",
+      "parts": [
+        {
+          "key": "T11",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3155",
+          "fma": "FMA10059",
+          "name": "Eleventh thoracic vertebra",
+          "triangles": 2006
+        },
+        {
+          "key": "L1",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3157",
+          "fma": "FMA13072",
+          "name": "First lumbar vertebra",
+          "triangles": 2404
+        },
+        {
+          "key": "L2",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3159",
+          "fma": "FMA13073",
+          "name": "Second lumbar vertebra",
+          "triangles": 2492
+        },
+        {
+          "key": "C3",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3161",
+          "fma": "FMA12521",
+          "name": "Third cervical vertebra",
+          "triangles": 1766
+        },
+        {
+          "key": "T3",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3163",
+          "fma": "FMA9209",
+          "name": "Third thoracic vertebra",
+          "triangles": 1696
+        },
+        {
+          "key": "L4",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3165",
+          "fma": "FMA13075",
+          "name": "Fourth lumbar vertebra",
+          "triangles": 2630
+        },
+        {
+          "key": "C5",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3167",
+          "fma": "FMA12523",
+          "name": "Fifth cervical vertebra",
+          "triangles": 1934
+        },
+        {
+          "key": "T5",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3169",
+          "fma": "FMA9922",
+          "name": "Fifth thoracic vertebra",
+          "triangles": 1832
+        },
+        {
+          "key": "T6",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3171",
+          "fma": "FMA9945",
+          "name": "Sixth thoracic vertebra",
+          "triangles": 1830
+        },
+        {
+          "key": "T7",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3173",
+          "fma": "FMA9968",
+          "name": "Seventh thoracic vertebra",
+          "triangles": 2094
+        },
+        {
+          "key": "T9",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3175",
+          "fma": "FMA10014",
+          "name": "Ninth thoracic vertebra",
+          "triangles": 2040
+        },
+        {
+          "key": "C2",
+          "layer": "bone",
+          "zone": "spine",
+          "source": "FJ3177",
+          "fma": "FMA12520",
+          "name": "Axis",
+          "triangles": 2028
+        },
+        {
+          "key": "FJ3203",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3203",
+          "fma": "FMA13501",
+          "name": "Intervertebral disk of fourth thoracic vertebra",
+          "triangles": 1310
+        },
+        {
+          "key": "FJ3205",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3205",
+          "fma": "FMA13503",
+          "name": "Intervertebral disk of sixth thoracic vertebra",
+          "triangles": 2104
+        },
+        {
+          "key": "FJ3207",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3207",
+          "fma": "FMA13505",
+          "name": "Intervertebral disk of eighth thoracic vertebra",
+          "triangles": 2548
+        },
+        {
+          "key": "FJ3209",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3209",
+          "fma": "FMA13507",
+          "name": "Intervertebral disk of tenth thoracic vertebra",
+          "triangles": 2456
+        },
+        {
+          "key": "FJ3211",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3211",
+          "fma": "FMA10446",
+          "name": "Intervertebral disk",
+          "triangles": 2852
+        },
+        {
+          "key": "FJ3213",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3213",
+          "fma": "FMA13896",
+          "name": "Intervertebral disk of third cervical vertebra",
+          "triangles": 728
+        },
+        {
+          "key": "FJ3215",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3215",
+          "fma": "FMA16035",
+          "name": "Intervertebral disk of third lumbar vertebra",
+          "triangles": 2922
+        },
+        {
+          "key": "FJ3217",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3217",
+          "fma": "FMA16037",
+          "name": "Intervertebral disk of fifth lumbar vertebra",
+          "triangles": 2048
+        },
+        {
+          "key": "FJ3219",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3219",
+          "fma": "FMA13898",
+          "name": "Intervertebral disk of fifth cervical vertebra",
+          "triangles": 864
+        },
+        {
+          "key": "FJ3221",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3221",
+          "fma": "FMA13900",
+          "name": "Intervertebral disk of seventh cervical vertebra",
+          "triangles": 956
+        },
+        {
+          "key": "FJ3223",
+          "layer": "disc",
+          "zone": "spine",
+          "source": "FJ3223",
+          "fma": "FMA13495",
+          "name": "Intervertebral disk of second thoracic vertebra",
+          "triangles": 1230
         }
       ]
     }
