@@ -236,3 +236,23 @@
         }
       }
     
+
+#panels {display:none}
+.compare #panels {position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;text-align:center;color:#c7d8e6;font:600 12px monospace;letter-spacing:1px}
+#panels span {padding-top:72px}
+#affected {border-left:1px solid #526b7b;color:#ffb67e}
+.compare #panels span {text-shadow:0 1px 4px #101e2b}
+.compare #style,.compare aside>strong:first-child,.compare aside>h1,.compare aside>hr:first-of-type {display:none}
+#lab {border-top:1px solid #344656;margin-top:12px;padding-top:6px}
+#lab dl {display:grid;grid-template-columns:1fr auto;font-size:13px;gap:7px}
+#lab dd {margin:0;text-align:right;font-variant-numeric:tabular-nums;color:#80e0cf}
+#lab #side {width:54%}
+#limit {float:right;color:#ffb67e}
+#status {color:#ffb67e;font-size:13px}
+.compare section {background:radial-gradient(ellipse at 25% 50%,#213848,transparent 46%),radial-gradient(ellipse at 75% 50%,#243b4b,transparent 46%),#0a1521}
+@media(max-width:760px){.compare #panels span{padding-top:52px;font-size:10px}.compare #caption{font-size:10px}.compare section{height:53svh}}
+#track {display:none;position:absolute;inset:0;pointer-events:none}
+.compare #track {display:block}
+#status {margin-top:10px}
+#panels span {padding-top:57px}
+@media(max-width:760px){.compare #panels span{padding-top:55px}.compare header b{font-size:14px}}
