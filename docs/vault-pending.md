@@ -19,11 +19,15 @@ Uploaded by cl-1.health.conductor@dinis on 15 Dec 2026 to `health-skeleton-asset
 
 The artwork in these files was generated with OpenAI image generation for the design study (PR #6 and #8 say so); the figures are fictional, not portraits of any real person. The two standalone HTML files embed DM Sans and Barlow Condensed subsets with their SIL Open Font Licence notices.
 
-## Held: not to upload as it is
+## Archived studies (not served)
 
-| File | From | Commit | Bytes | sha256 | Why |
-|---|---|---|---:|---|---|
-| `docs/hero-review/Digital-Me.html` | PR #8 | 84a1668 | 1317790 | `c5e589c9dcb0bbdfb4672f68114e895c8430890bc5e85c802e64122d841c7244` | Bundles three.js r160, not the official r180 files this site ships (SK-3, SK-4); fetches GLBs and motion from skeleton.health.sovereignweb.site and Knee VR's `knee.glb` from raw.githubusercontent.com at run time (cross-origin). Upload only after a rework that uses r180 and copied, recorded files, without the Knee VR model. |
+Uploaded by cl-1.health.conductor@dinis on 15 Dec 2026 to `health-skeleton-assets`, vault commit `obj-cas-imm-c56e45734312`, as archived design studies. They are not served by the site: Digital-Me.html bundles three.js r160 and both HTML studies fetch models from other origins (skeleton.health.sovereignweb.site, raw.githubusercontent.com for Knee VR's knee.glb), which no served page may do. Before any of this reaches a served page it is ported to the official three.js r180 files, same-origin assets and the family CSP.
+
+| Vault path | From | Commit | Bytes | sha256 |
+|---|---|---|---:|---|
+| `hero-review/Digital-Me.html` | PR #8 `docs/hero-review/Digital-Me.html` | 84a1668 | 1317790 | `c5e589c9dcb0bbdfb4672f68114e895c8430890bc5e85c802e64122d841c7244` |
+| `model-family/Health-in-Motion.html` | PR #9 `docs/model-family/Health-in-Motion.html` | 0cb810d | 780357 | `21fed602ae003b4cfc91c119c5a883feaf0962e2d3f430ba6a3482cf41e41b1e` |
+| `model-family/Cast.gif` | PR #9 `docs/model-family/Cast.gif` | 0cb810d | 1033323 | `74d6a2f56383df461484431428ffd4623ca8262b4bbc6d8b538db78336b9bec5` |
 
 ## Removed, nothing to upload
 
