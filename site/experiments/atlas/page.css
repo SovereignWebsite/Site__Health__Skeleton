@@ -256,3 +256,18 @@
 #status {margin-top:10px}
 #panels span {padding-top:57px}
 @media(max-width:760px){.compare #panels span{padding-top:55px}.compare header b{font-size:14px}}
+#gaits,#values,#timing,.paired #lab dl,.paired #motion {display:none}
+.paired #timing {display:block}
+.paired #values {display:table;width:100%;font-size:13px;font-variant-numeric:tabular-nums;border-collapse:collapse;margin-top:8px}
+#values th,#values td {text-align:right;padding:5px 0;border-bottom:1px solid #2c4152}
+#values th:first-child {text-align:left;font-weight:400}
+#values td {color:#8be2d1}
+.paired #gaits {display:grid;grid-template-rows:1fr 1fr;position:absolute;inset:0;pointer-events:none}
+#gaits span {display:flex;align-items:center;padding-left:12px;color:#d6e6f0;font-size:14px}
+#gaits span+span {border-top:1px solid #40576a}
+.paired #panels span {padding-top:12px}
+.paired #tools {top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;flex-wrap:nowrap}
+.paired #tools button {min-height:32px;padding:6px 9px}
+.paired #caption {bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px}
+@media(max-width:980px){#gaits span{font-size:11px;padding-left:3px;writing-mode:vertical-rl;justify-content:center;align-items:flex-end}.paired #caption{display:none}}
+@media(max-width:760px){.paired section{height:62svh;min-height:480px}.paired #panels span{padding-top:4px}.paired #tools button{min-height:28px;font-size:11px}}
