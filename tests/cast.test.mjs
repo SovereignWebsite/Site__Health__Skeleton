@@ -2,6 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 
 const cast = JSON.parse(readFileSync('site/cast/cast.json', 'utf8'))
 // The family's body-map ids: Site__Template__Health-Check site/api/v0/v0.9/data/body-map.json at 181f636.
@@ -57,4 +58,18 @@ test('a one-sided character lists one side only (the other is mirrored)', () => 
 test('every lower-limb and arm joint name has a side', () => {
   for (const c of cast.characters) for (const j of c.joints)
     if (/^(hip|knee|ankle|subtalar|mtp|arm|elbow|pro|wrist)_/.test(j)) assert.match(j, /_[lr]$/, j)
+})
+
+test('every shared part served here matches its pinned sha256 and size', () => {
+  for (const part of cast.parts) {
+    assert.match(part.url, /^https:\/\/skeleton\.health\.sovereignweb\.site\/cast\/parts\//)
+    const dir = 'site' + new URL(part.url).pathname
+    for (const f of part.files) {
+      const b = readFileSync(dir + f.name)
+      assert.equal(createHash('sha256').update(b).digest('hex'), f.sha256, f.name)
+      assert.equal(b.length, f.bytes, f.name)
+    }
+    assert.ok(part.licence && part.attribution, 'licence and attribution')
+    for (const u of part.used_by) assert.ok(cast.characters.some((c) => c.id === u), u)
+  }
 })

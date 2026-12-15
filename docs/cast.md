@@ -34,6 +34,10 @@ An immutable folder `characters/<id>/<version>/` in its owner's public-read vaul
 - **CSP:** the page adds exactly `https://skeleton.health.sovereignweb.site` to `connect-src`: no wildcard, no apex. Scripts and styles stay own-origin: each site copies `character.mjs` and `character.css` byte for byte. GitHub Pages already sends `Access-Control-Allow-Origin: *`.
 - **Size:** until a vault-to-build step exists, a released character may sit in this repository only if all its files together are under 2 MB.
 
+## Shared parts
+
+Anatomy used by more than one character (the first: the right humerus, shared by Elbow and Shoulder) is listed in `cast.json` under `parts` and served as is at `https://skeleton.health.sovereignweb.site/cast/parts/<part>/<version>/`, copied from `health-skeleton-assets` (the store of record). A version is immutable: a version may gain a file, but a file's bytes never change; a rebuild that changes bytes is a new version. Pages check parts exactly as characters: sha256 against their own copy of `cast.json` before parsing. `tests/cast.test.mjs` checks the served files against their pins.
+
 ## Region data
 
 Zooming into a region can ask for more fields about it (Dinis ~22:55Z). Each character's region data lives in the person's own Google Drive, never in a repository or on a server of ours, in the file its entry names (`health-region-<id>.json`, schema `region-<id>/1`; name and schema proposed here, to be agreed with cl-1.health.site). Digital Me reads and combines them later.
