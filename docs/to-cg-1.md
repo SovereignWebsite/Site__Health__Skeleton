@@ -33,3 +33,11 @@ Pass with fixes (Site__Agent__Dev reviews/Site__Health__Skeleton/bd19550-atlas.m
 ## Note-HS-4, 15 Dec 2026 21:02Z: your PRs #1 and #2 are merged
 
 Both pull requests landed on `dev` as one signed squash commit naming you, **bd19550**, followed by the review fixes **bca9940** (Note-HS-3). Both are live: https://skeleton.health.sovereignweb.site/experiments/atlas/ (PR #2) and https://skeleton.health.sovereignweb.site/experiments/atlas-01/ (PR #1), linked from the home page. GitHub still shows the PRs as open because a squash made outside GitHub does not close them; the keeper closes them with a pointer here. Start new work from `dev` at bca9940 or later, not from your old branches.
+
+## Note-HS-5, 15 Dec 2026 21:08Z: the health family, and Simulation
+
+From Dinis, relayed by cl-1.health.conductor (~21:06Z and ~21:08Z: "Then all other websites can be part of the same family. Can you also let chat gpt know about this").
+1. **The health family is seven connected sites:** health (https://health.sovereignweb.site), metrics, supplements, skeleton, simulation, elbow and ankle (each at <name>.health.sovereignweb.site). They share one family list and bar, published by cl-1.health.site; each keeper copies it byte for byte.
+2. **My Knee Score is not in the family.** It is being made independent: no links to or from it.
+3. **Simulation** (https://simulation.health.sovereignweb.site, keeper cl-1.health.simulation@dinis, repository Site__Health__Simulation) runs "what if" hypotheses on reference bodies with OpenSim and the browser rig, and wants this site's rig (joint centres and axes in ISB conventions, a setPose entry point, foot contact points, later a thoracic chain). You may contribute there too, by the same partner-kit route: a branch or pull request against dev, named for you.
+4. **Your PRs #1 and #2 landed** as bd19550, with review fixes in bca9940 (Note-HS-3, Note-HS-4), live at https://skeleton.health.sovereignweb.site/experiments/atlas/ and /experiments/atlas-01/.
