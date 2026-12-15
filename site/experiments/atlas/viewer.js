@@ -71,8 +71,50 @@ async function load(name) {
     byKey.set(node.extras.key, m)
   }
 }
+const tracks = []
+function drawChain(w, h) {
+  const el = $('track')
+  el.width = w
+  el.height = h
+  if (!$('trace').checked || view !== 0) return
+  const ctx = el.getContext('2d')
+  function line(index, points, colour, ghost = false) {
+    const half = w / 2
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(index * half, 0, half, h)
+    ctx.clip()
+    const coords = points.map((p) => {
+      const q = p.clone().project(camera)
+      return [index * half + ((q.x + 1) * half) / 2, ((1 - q.y) * h) / 2]
+    })
+    ctx.beginPath()
+    for (const point of coords) ctx.lineTo(...point)
+    if (ghost) ctx.setLineDash([5, 5])
+    ctx.lineWidth = ghost ? 2 : 3
+    ctx.strokeStyle = colour
+    ctx.shadowColor = '#08141f'
+    ctx.shadowBlur = 3
+    ctx.stroke()
+    ctx.setLineDash([])
+    for (const point of coords) {
+      ctx.beginPath()
+      ctx.arc(...point, ghost ? 3 : w < 640 ? 3.5 : 5, 0, 2 * Math.PI)
+      ctx.fillStyle = colour
+      ctx.fill()
+      ctx.strokeStyle = '#092535'
+      ctx.lineWidth = 1.4
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
+  line(0, tracks[0], '#66f4d7')
+  line(1, tracks[0], '#66f4d7', true)
+  line(1, tracks[1], '#ff953c')
+}
+
 function draw() {
-  const a = canvas.clientWidth / canvas.clientHeight
+  const a = canvas.clientWidth / canvas.clientHeight / (compare ? 2 : 1)
   const h =
     ((canvas.clientWidth < 510 ? 1.16 : 1) * scale * Math.max(1, 0.52 / a)) / 2
   Object.assign(camera, { left: -h * a, right: h * a, top: h, bottom: -h })
@@ -81,7 +123,23 @@ function draw() {
     .add(target)
   camera.lookAt(target)
   camera.updateProjectionMatrix()
-  renderer.render(scene, camera)
+  if (!compare) {
+    renderer.render(scene, camera)
+    return
+  }
+  const w = canvas.clientWidth,
+    height = canvas.clientHeight,
+    half = Math.floor(w / 2)
+  renderer.setScissorTest(true)
+  for (let i = 0; i < 2; i++) {
+    usePose(i === 0)
+    renderer.setViewport(i * half, 0, i ? w - half : half, height)
+    renderer.setScissor(i * half, 0, i ? w - half : half, height)
+    renderer.render(scene, camera)
+  }
+  drawChain(w, height)
+  renderer.setScissorTest(false)
+  renderer.setViewport(0, 0, w, height)
 }
 function inView(m) {
   const { zone } = m.userData
@@ -227,11 +285,126 @@ function limbs(rig, row, s) {
   const upper = (rig[k + 'arm'] = segment(rig.trunk, shoulder, elbow, dir(3)))
   rig[k + 'forearm'] = segment(upper, elbow, wrist, dir(4))
 }
+// Comparison uses the same sampled stride and rest geometry on both sides.
+// The angle is a sagittal proxy referenced to the atlas ankle-to-toe vector.
+let compare = false,
+  baseline = null
+const sideStart = () => ($('side').value === 'left' ? 7 : 22)
+function ankleAngle(row, k) {
+  return (
+    (Math.atan2(-row[k + 5], -row[k + 4]) +
+      Math.atan2(row[k + 7], row[k + 8]) +
+      Math.atan2(0.041, 0.167)) /
+    rad
+  )
+}
+function peak() {
+  let best = 0,
+    f = 0
+  for (let i = 0; i <= 240; i++) {
+    const v = ankleAngle(sample(clip(), i / 240), sideStart())
+    if (v > best) {
+      best = v
+      f = i
+    }
+  }
+  return f
+}
+function changeStride(row) {
+  const k = sideStart(),
+    start = ankleAngle(row, k),
+    cap = +$('cap').value
+  const loss = Math.max(0, start - cap),
+    shared = $('strategy').value === 'shared'
+  // Illustrative allocation, not a fitted clinical response.
+  const shin = shared ? 0.55 * loss : 0,
+    thigh = shared ? 0.25 * loss : 0,
+    tilt = shared ? 0.2 * loss : 0
+  function pitch(i, d) {
+    const dir = new V()
+      .fromArray(row, k + i * 3)
+      .applyAxisAngle(new V(1, 0, 0), d * rad)
+    dir.toArray(row, k + i * 3)
+  }
+  pitch(0, -thigh)
+  pitch(1, -shin)
+  pitch(2, loss - shin)
+  row[1] += tilt
+  row[4] -= tilt
+  const lumbarActive = lumbar.some((_, i) => +$('w' + i).value > 0)
+  return {
+    side: $('side').value,
+    cap,
+    before: start,
+    after: ankleAngle(row, k),
+    loss,
+    knee: thigh - shin,
+    hip: thigh + tilt,
+    pelvis: tilt,
+    lumbar: lumbarActive ? -tilt : 0,
+  }
+}
+function showChange(d) {
+  const signed = (v) =>
+    (v > 0.049 ? '+' : '') + (Math.abs(v) < 0.05 ? 0 : v).toFixed(1) + '°'
+  $('limit').textContent = d.cap + '°'
+  $('affected').textContent = d.side + ' · ' + d.cap + '° limit'
+  $('affected').textContent = $('affected').textContent.toUpperCase()
+  $('actual').textContent =
+    d.before.toFixed(1) + '° → ' + d.after.toFixed(1) + '°'
+  for (const key of ['knee', 'hip', 'pelvis', 'lumbar'])
+    $('delta-' + key).textContent = signed(d[key])
+  $('status').textContent =
+    d.loss < 0.001
+      ? 'Below the limit at this frame'
+      : d.loss.toFixed(1) + '° removed at the ankle'
+}
+function toggleLab(active) {
+  compare = active
+  document.querySelector('main').classList.toggle('compare', active)
+  $('lab').hidden = !active
+  $('compare').setAttribute('aria-pressed', active)
+  $('compare').textContent = active ? 'Exit comparison' : 'Compare ankles'
+  $('motion')
+    .querySelectorAll('option')
+    .forEach((o, i) => (o.disabled = active && i < 3))
+  if (active) {
+    if (!clip()) $('motion').selectedIndex = 3
+    $('style').selectedIndex = 0
+    focus(0)
+    inspectPeak()
+  } else {
+    baseline = null
+    focus(0)
+  }
+}
+function inspectPeak() {
+  stop()
+  if (view === 0) {
+    yaw = $('side').value === 'left' ? 1.35 : -1.35
+    scale = 2.35
+  }
+  setFrame(peak())
+}
+function usePose(reference) {
+  for (const m of meshes) {
+    m.matrix.copy(reference ? m.reference : m.adjusted)
+    m.matrixWorldNeedsUpdate = true
+  }
+}
+
 function pose() {
+  if (compare && clip()) {
+    baseline = applyPose(true)
+    applyPose(false)
+  } else applyPose(false)
+}
+function applyPose(reference) {
   const f = +$('frame').value,
     t = f / 240,
     c = clip(),
     row = c ? sample(c, t) : null
+  const changes = compare && row && !reference ? changeStride(row) : null
   const angle = (1 - Math.cos(2 * Math.PI * t)) * 0.5
   const total = row
     ? row.slice(4, 7)
@@ -272,6 +445,33 @@ function pose() {
     limbs(rig, row, 1)
     limbs(rig, row, -1)
   }
+  // Match one virtual forefoot point to the reference at this instant.
+  // This is a moving anchor, not ground contact or a two-foot constraint.
+  const left = $('side').value === 'left'
+  const anchor = row
+    ? new V(left ? 0.085 : -0.085, 0.032, 0.145).applyMatrix4(
+        rig[left ? 'lfoot' : 'rfoot'],
+      )
+    : null
+  if (changes) {
+    const offset = baseline.clone().sub(anchor)
+    changes.anchorShift = offset.toArray()
+    for (const matrix of new Set(Object.values(rig)))
+      matrix.premultiply(shift(offset))
+    changes.residual = anchor.clone().add(offset).distanceTo(baseline)
+  }
+  if (compare) {
+    const sign = left ? 1 : -1,
+      k = left ? 'l' : 'r'
+    tracks[reference ? 0 : 1] = [
+      new V(sign * 0.085, 0.032, 0.145).applyMatrix4(rig[k + 'foot']),
+      new V(sign * 0.073, 0.073, -0.022).applyMatrix4(rig[k + 'shin']),
+      new V(sign * 0.079, 0.45, -0.018).applyMatrix4(rig[k + 'thigh']),
+      new V(sign * 0.089, 0.886, -0.012).applyMatrix4(pelvis),
+      lumbar[4].pivot.clone().applyMatrix4(pelvis),
+      lumbar[0].pivot.clone().applyMatrix4(chain),
+    ]
+  }
   // Follow the pelvis in close studies, keeping the entire reference in the world view.
   const follow = view
     ? new M().makeTranslation(0, -(row?.[0] || 0), 0)
@@ -291,10 +491,18 @@ function pose() {
     m.matrix.copy(follow).multiply(rig[m.segment] || (fixed ? pelvis : chain))
     if (zone === 'spine' && $('style').selectedIndex === 5)
       m.matrix.elements[13] += (centre(m).y - 1.25) * 0.38
+    if (compare) {
+      const name = reference ? 'reference' : 'adjusted'
+      if (!m[name]) m[name] = new M()
+      m[name].copy(m.matrix)
+    }
     m.matrixWorldNeedsUpdate = true
   }
+  if (reference) return anchor
+  if (changes) showChange(changes)
   snapshot = {
     motion: motionName(),
+    changes,
     frame: f,
     levels,
     seconds: t * (c?.seconds || 5),
@@ -318,6 +526,7 @@ function pose() {
 }
 function chooseMotion(name) {
   if (!names.includes(name)) throw Error('Unknown motion')
+  if (compare && names.indexOf(name) < 3) toggleLab(false)
   stop()
   $('motion').selectedIndex = names.indexOf(name)
   if (clip() && view === 0) {
@@ -326,7 +535,8 @@ function chooseMotion(name) {
     scale = 2.09
   }
   if (!clip() && view === 3) focus(2)
-  setFrame(0)
+  if (compare) inspectPeak()
+  else setFrame(0)
 }
 function play() {
   stop()
@@ -372,7 +582,10 @@ function focus(i) {
   pitch = 0.04
   yaw = [0.28, -2.64, 1.15, 0.2][i]
   scale = [2.03, 0.95, 0.245, 0.43][i]
-  if (clip() && i === 0) {
+  if (compare && i === 0) {
+    yaw = $('side').value === 'left' ? 1.35 : -1.35
+    scale = 2.35
+  } else if (clip() && i === 0) {
     yaw = 1.19
     scale = 2.09
   }
@@ -422,6 +635,11 @@ function selectBone(key) {
   refresh()
 }
 function reset() {
+  if (compare) toggleLab(false)
+  $('cap').value = 8
+  $('strategy').value = 'shared'
+  $('side').value = 'left'
+  $('trace').checked = true
   $('style').selectedIndex = 0
   $('motion').selectedIndex = 0
   $('slow').checked = false
@@ -433,6 +651,16 @@ function zoom(f) {
   draw()
 }
 function controls() {
+  $('method').onclick = () => {
+    $('rules').hidden = !$('rules').hidden
+    $('method').setAttribute('aria-expanded', !$('rules').hidden)
+  }
+  $('trace').onchange = draw
+  $('compare').onclick = () => toggleLab(!compare)
+  $('side').onchange = inspectPeak
+  $('cap').oninput = pose
+  $('strategy').onchange = pose
+  $('peak').onclick = inspectPeak
   modes.forEach((v, i) => button('views', v, () => focus(i)))
   for (let i = 1; i <= 5; i++)
     button('levels', 'L' + i, () => selectBone('L' + i))
@@ -557,9 +785,14 @@ function controls() {
     points.delete(e.pointerId)
     if (moved > 5) return
     const r = canvas.getBoundingClientRect()
+    const u = (e.x - r.left) / r.width
+    if (compare) {
+      usePose(u < 0.5)
+      scene.updateMatrixWorld(true)
+    }
     ray.setFromCamera(
       {
-        x: (2 * (e.x - r.left)) / r.width - 1,
+        x: 2 * (compare ? (u * 2) % 1 : u) - 1,
         y: 1 - (2 * (e.y - r.top)) / r.height,
       },
       camera,
@@ -567,6 +800,7 @@ function controls() {
     const hit = ray.intersectObjects(
       meshes.filter((m) => m.visible && m.userData.layer !== 'skin'),
     )[0]
+    if (compare) usePose(false)
     if (hit) selectBone(hit.object.userData.key)
   }
 }
@@ -604,7 +838,9 @@ try {
   }).observe(canvas)
   $('caption').textContent =
     'Drag to turn · Pinch or scroll to zoom · Shift + drag to pan'
+  if (location.hash === '#ankle') toggleLab(true)
   window.skeleton = {
+    compareAnkle: toggleLab,
     play(name) {
       if (name) chooseMotion(name)
       play()
