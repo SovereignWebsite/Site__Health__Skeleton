@@ -225,7 +225,7 @@ footer a {white-space: nowrap}
 /* The health family bar spans the page above the preview; the preview keeps its own width below it.
    Fonts: system fonts, since the family CSP allows no font files (review of PR #7). */
 body {width: auto; margin: 0}
-body > header, body > main, body > footer, body > .note {width: min(89%, 1420px); margin-inline: auto}
-@media(max-width:1150px) {body > header, body > main, body > footer, body > .note {width: 93%}}
-@media(max-width:740px) {body > header, body > main, body > footer, body > .note {width: 89%}}
-.note {color: var(--copy); font-size: 12px; line-height: 1.5; margin-top: 0; margin-bottom: 22px}
+body > header, body > main, body > footer {width: min(89%, 1420px); margin-inline: auto}
+@media(max-width:1150px) {body > header, body > main, body > footer {width: 93%}}
+@media(max-width:740px) {body > header, body > main, body > footer {width: 89%}}
+.note {color: var(--copy); font-size: 12px; line-height: 1.5; margin: 0 0 22px}
