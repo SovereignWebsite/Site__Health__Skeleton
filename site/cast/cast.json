@@ -287,16 +287,20 @@
    },
    "release": null,
    "model": {
-    "source": "BodyParts3D 4.0, right humerus, radius and ulna (per its keeper)",
+    "source": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99): right humerus (shared part humerus-right v1), radius, ulna and hand, per its keeper",
     "licence": "CC-BY-4.0"
    },
    "joints": [
     "elbow_flex_r",
-    "pro_sup_r"
+    "pro_sup_r",
+    "wrist_flex_r",
+    "wrist_dev_r"
    ],
    "regions": [
     "left_elbow",
-    "right_elbow"
+    "right_elbow",
+    "left_wrist_hand",
+    "right_wrist_hand"
    ],
    "region_data": {
     "where": "the person's own Google Drive, never a repository or a server of ours",
@@ -305,7 +309,17 @@
     "status": "planned",
     "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
    },
-   "status": "planned"
+   "status": "draft",
+   "bodies": [
+    "humerus_r",
+    "ulna_r",
+    "radius_r",
+    "hand_r"
+   ],
+   "shared": {
+    "humerus_right": "parts: humerus-right v1 (in use)"
+   },
+   "open": "Ranges and signs as its keeper stated (~23:33Z): elbow_flex_r 0 to 130 (zero from these bones); pro_sup_r 0 = full supination (its viewer shows Holzbaur's zero, thumb up, which is pro_sup_r - 90; a released rig.json uses pro_sup_r); wrist_flex_r positive flexion, -70 to 70; wrist_dev_r positive ulnar, -25 to 35; the wrist is a universal joint (flexion, then deviation about the moved axis). The hand is one rigid body (8 carpals, 5 metacarpals, 14 phalanges). model.glb and rig.json not built yet; its site serves its own JSON."
   },
   {
    "id": "shoulder",

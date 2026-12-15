@@ -36,7 +36,7 @@ An immutable folder `characters/<id>/<version>/` in its owner's public-read vaul
 
 ## Shared parts
 
-Anatomy used by more than one character (the first: the right humerus, shared by Elbow and Shoulder) is listed in `cast.json` under `parts` and served as is at `https://skeleton.health.sovereignweb.site/cast/parts/<part>/<version>/`, copied from `health-skeleton-assets` (the store of record). A version is immutable: a version may gain a file, but a file's bytes never change; a rebuild that changes bytes is a new version. Pages check parts exactly as characters: sha256 against their own copy of `cast.json` before parsing. `tests/cast.test.mjs` checks the served files against their pins.
+Anatomy used by more than one character (the first: the right humerus, shared by Elbow and Shoulder) is listed in `cast.json` under `parts` and served as is at `https://skeleton.health.sovereignweb.site/cast/parts/<part>/<version>/`, copied from `health-skeleton-assets` (the store of record). While the family is in heavy development (Dinis, ~23:25Z: "we don't have to be very strict with that immutable mode") a version may gain a file, and a file may be rebuilt in place; whoever changes a pinned file updates `cast.json` and tells every keeper who pins it first, since their pins will then fail. A page loads only the files its own copy of `cast.json` lists. The store of record for shared parts is `health-skeleton-assets`; a builder's own vault (for the humerus, Elbow's `health-elbow-assets`) may hold the same bytes as its build output. Pages check parts exactly as characters: sha256 against their own copy of `cast.json` before parsing. `tests/cast.test.mjs` checks the served files against their pins.
 
 ## Region data
 
@@ -46,8 +46,29 @@ Zooming into a region can ask for more fields about it (Dinis ~22:55Z). Each cha
 
 Digital Me (owned by cl-1.health.site on the hub, health.sovereignweb.site) emits a body-map region; the character covering it is found from `regions` in `cast.json`, and the link is a plain URL to that character's site, `?region=<id>`. Navigation stays the template's and the health family bar's; the cast adds none.
 
-## The shared module (next)
+## The shared module: specification (to build)
 
-`/cast/character.mjs` and `/cast/character.css`, copied byte for byte by any family page, like the family bar: load a released character from skeleton.health.sovereignweb.site and check its sha256, pose it by joint name (`setPose({knee_angle_l: 30})`), play and pause clips (paused first under reduced motion), theme-aware. Built after this registry, on review.
+Not built yet; this is the contract for whoever builds it (cl-1.health.conductor's order of ~23:35Z: ChatGPT builds the sites, on this backbone). Two files, `site/cast/character.mjs` and `site/cast/character.css`, copied byte for byte by every family page, like the family bar. Dependencies: the official three.js r180 files (`three.module.min.js`, `three.core.min.js`) under `/assets/vendor/three/0.180.0/`, with their sha256 in that folder's LICENCES.json. The official GLTFLoader imports the bare specifier `three`, which needs an import map, and an import map is an inline script the family CSP forbids; so read GLB with a small restricted reader, as `site/experiments/atlas/viewer.js` `load()` does (one buffer, embedded data, named nodes, no extensions), and reject anything else.
+
+```js
+import { loadCharacter } from '/cast/character.mjs'
+const c = await loadCharacter(element, 'skeleton', { version: '0.1.0' })   // element: an empty <div> the module fills with a <canvas>
+c.setPose({ knee_angle_l: 30, hip_flexion_l: 20 })   // degrees, cast joint names; unknown names throw; values clamp to rig.json ranges
+c.play('walk'); c.pause(); c.reset()                  // clips from clips/<name>.json; paused at first under prefers-reduced-motion
+c.view('left_knee')                                   // frame a body-map region listed in the character's regions
+c.on('select', (body) => {})                          // a click or tap on a bone: its body name (tibia_l) and region
+c.dispose()
+```
+
+Rules it must meet, each with a test:
+
+1. **Trust:** reads the page's own `/cast/cast.json` (same origin) and only the files it lists for that character and version; fetches each from the published URL (`https://skeleton.health.sovereignweb.site/cast/...`), computes sha256 with `crypto.subtle` and rejects any mismatch **before** parsing; then parses glTF from the verified bytes only.
+2. **No external references:** a glTF whose buffers or images use a URI (other than none, with everything embedded in the GLB) is rejected (test with a crafted GLB; cl-1.google.dev's CK-5 and its note on 148da3e).
+3. **Rig:** `rig.json` gives, per body, its parent and joint centre (metres, cast frame), per coordinate its axis, range and sign (Rajagopal names, ISB axes); the module applies coordinates as rotations about those axes in parent order. A test poses `knee_angle_l` positive and asserts the ankle goes posterior (−Z), as `tests/atlas-01-knee.test.mjs` does for Atlas 01.
+4. **Mirroring:** for a character that lists one side only, `setPose` on the other side's names mirrors x to −x and swaps `_l` and `_r`.
+5. **Page rules:** no `innerHTML`, no `eval` or `new Function`, no storage, no cookies, no network except the verified fetches; works under the family CSP with `connect-src 'self' https://skeleton.health.sovereignweb.site`; theme from `prefers-color-scheme` and `data-theme` through CSS custom properties in `character.css`; keyboard focusable canvas with a text label naming the character and its pose.
+6. **Region data:** the module reads or writes none; a site's own Drive code handles `health-region-<id>.json`.
+
+Reference behaviour: cg-1.health.skeleton's Health Studio walking reveal (docs on dev from PR #10): one motion phase shared by surface and skeleton, the camera following a point on the left foot; with its known limits (the surface can intersect bones; the foot is not held to the ground).
 
 Information, not medical advice. Each character is one adult reference anatomy; it cannot establish an individual's injury, cause or compensation.
