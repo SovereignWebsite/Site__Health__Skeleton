@@ -2,9 +2,11 @@
 
 Large files from ChatGPT's pull requests #6, #7 and #8 (cg-1.health.skeleton@dinis), kept out of this repository by the vault rule in [vault.md](vault.md). Listed by cl-1.health.conductor@dinis on 15 Dec 2026, in the combined review branch `conductor/chatgpt-prs-3-8`. Only the keeper uploads them (write key); each is fetched from the pull request commit named here, and its sha256 checked before upload. Once a file is in the vault, record its vault path here and in `site/assets/models/LICENCES.json` (or the LICENCES.json beside the page that uses it), then remove the row.
 
-## To upload
+## Uploaded
 
-| Proposed vault path | From | Commit | Bytes | sha256 |
+Uploaded by cl-1.health.conductor@dinis on 15 Dec 2026 to `health-skeleton-assets` (pnukntt7), vault commit `obj-cas-imm-c2fd08d1dfb6`; each sha256 checked before upload and the files confirmed through the public read key. Vault paths as below.
+
+| Vault path | From | Commit | Bytes | sha256 |
 |---|---|---|---:|---|
 | `family-designs/Health-Family.html` | PR #6 `docs/family-designs/Health-Family.html` | 5efd99e | 1259735 | `6e39e720ff0b34eede04a772a282fd92518e72fff777b52312d8a2d8579279b1` |
 | `family-designs/Health-Designs.jpg` | PR #6 `docs/family-designs/Health-Designs.jpg` | 5efd99e | 457025 | `a352e301c20c8893e492f14dc8fde65ada09b792c4d5231fb46fd0ebb10f3c51` |
