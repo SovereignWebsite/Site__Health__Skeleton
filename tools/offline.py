@@ -18,6 +18,8 @@ def digest(text):
     return base64.b64encode(hashlib.sha256(text.encode()).digest()).decode()
 
 css=(a/'page.css').read_text()
+# data: in script-src and connect-src is needed: three.js and the models are inlined as data: URLs
+# in this single offline file; the file takes no input, so there is no injection sink (SK-2, SK3-2).
 policy=(f"default-src 'none'; script-src 'sha256-{digest(j)}' data:; "
         f"style-src 'sha256-{digest(css)}'; img-src data:; connect-src data:; "
         "base-uri 'none'; form-action 'none'; object-src 'none'")

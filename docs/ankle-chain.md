@@ -13,7 +13,7 @@ A turquoise trace joins the virtual forefoot, ankle, knee, hip and L5 and L1 piv
 | Walking 02_01 | 139 | 18.0° to 8° | −3.0° | +4.5° | +2.0° | −2.0° |
 | Running 02_03 | 115 | 25.8° to 8° | −5.3° | +8.0° | +3.6° | −3.6° |
 
-These are constructed side-plane changes, not measured compensations. The comparison uses the same unmodified original motion for both inputs. Neither recording is a trial with a restricted ankle. A [study comparing walking and jogging](https://pubmed.ncbi.nlm.nih.gov/PMC10867967/) reports different associations between groups by task. It does not supply these coefficients or a lumbar response.
+These are constructed side-plane changes, not measured compensations. The comparison uses the same unmodified original motion for both inputs. Neither recording is a trial with a restricted ankle. A [study comparing walking and jogging](https://pmc.ncbi.nlm.nih.gov/articles/PMC10867967/) reports different associations between groups by task. It does not supply these coefficients or a lumbar response.
 
 ## Reproducible assumptions
 

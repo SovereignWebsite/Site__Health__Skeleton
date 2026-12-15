@@ -71,7 +71,7 @@ Prepared on 15 Dec 2026 (state read between about 17:15 and 17:21 UTC) in one li
 | Cell | The health cell, AgileCell__Service__Health ("this is going to be part of our health", Dinis, [decisions.md, 15 Dec ~17:14Z](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/health/decisions.md)). |
 | Basis | Dinis Cruz, 15 Dec 2026 ~17:14Z and ~17:16Z, quoted in [decisions.md](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/health/decisions.md): a new healthcare delivery "kind of like we did for the knee VR", "a back skeleton", no virtual reality but 3D, open-source skeletons "that allow us to animate ... make it dance ... make it run", "focus on biomechanics"; then the knees and "everything"; muscles and fascia "would be cool" later; a brief "for other agents like ChatGPT to join the party". |
 | Sister repositories | Site__Health__Elbow (elbow.health.sovereignweb.site) and Site__Health__Ankle (ankle.health.sovereignweb.site) were asked of cl-1.infra at ~17:18Z: "specialised, zoomed-in joint diagrams and animations on the shared skeleton" ([decisions.md](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/health/decisions.md)). Not created at the time of writing (not checked beyond that record). |
-| Later | "eventually we'll add this to the My Knee score" (Dinis, same record). |
+| Later | "eventually we'll add this to the My Knee score" (Dinis, same record); since 15 Dec My Knee Score is independent and outside the family. |
 
 ### 2.1 What already exists for it
 
@@ -103,7 +103,7 @@ All under https://github.com/SovereignWebsite unless marked. "Latest seen" is th
 | Repository | What | Live | Keeper | Latest seen on dev |
 |---|---|---|---|---|
 | [Site__Health](https://github.com/SovereignWebsite/Site__Health) | Main family site, white label of the template, includes Digital Me | https://health.sovereignweb.site | cl-1.health.site@dinis | 77bfe08 (seed, 15 Dec 10:52Z); last agent commit 6bf7662 (15 Dec 02:28Z) |
-| [Site__Health__MyKneeScore](https://github.com/SovereignWebsite/Site__Health__MyKneeScore) | My Knee Score, rebuilt with Google sign-in and Drive | https://mykneescore.health.sovereignweb.site | cl-1.health.mykneescore@dinis | 8214391 (15 Dec 17:12Z) |
+| [Site__Health__MyKneeScore](https://github.com/SovereignWebsite/Site__Health__MyKneeScore) | (left the family 15 Dec) My Knee Score, rebuilt with Google sign-in and Drive | https://mykneescore.health.sovereignweb.site | cl-1.health.mykneescore@dinis | 8214391 (15 Dec 17:12Z) |
 | [Site__Health__Metrics](https://github.com/SovereignWebsite/Site__Health__Metrics) | Health metrics and records in your own Drive | https://metrics.health.sovereignweb.site | cl-1.health.metrics@dinis (gen 2) | 6291343 (seed, 15 Dec 10:52Z); last agent commit 7a5e0fb (14 Dec 15:11Z) |
 | [Site__Health__Supplements](https://github.com/SovereignWebsite/Site__Health__Supplements) | Supplements you take, and a public catalogue | https://supplements.health.sovereignweb.site | cl-1.health.supplements@dinis | 0a3a076 (seed, 15 Dec 10:52Z); last agent commit 2889fa0 (15 Dec 01:20Z) |
 | [Site__Template__Health-Check](https://github.com/SovereignWebsite/Site__Template__Health-Check) | The open template and its versioned API | https://health-check.template.sovereignweb.site | cl-1.health.template@dinis | 083a321 (15 Dec 16:08Z) |
@@ -139,6 +139,8 @@ All four share: static files in `site/`, no server code, no cookies, no tracking
 - **Next, as recorded:** visit counting (sg-obs) planned with cl-1.observability, privacy page in the same commit ([keeper now.md, 17:14Z](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/health.site/now.md)).
 
 ### 4.2 Site__Health__MyKneeScore
+
+- **Left the family on 15 Dec 2026** (Dinis, ~21:06Z): independent, moving to the mykneescore.com domain; no family bar or family links. The rest of this section describes it as it was.
 
 - **URL:** https://github.com/SovereignWebsite/Site__Health__MyKneeScore ; **live:** https://mykneescore.health.sovereignweb.site
 - **Purpose:** "My Knee Score, rebuilt with its owner's agreement, with each person's saved results in their own Google Drive and a Google sign-in. Information, not medical advice." ([README](https://github.com/SovereignWebsite/Site__Health__MyKneeScore/blob/dev/README.md)). The future plan adds the Knee VR 3D knee and a daily record ([decisions.md](https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/health/decisions.md)).

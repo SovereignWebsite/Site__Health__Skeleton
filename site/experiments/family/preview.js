@@ -13,6 +13,8 @@ const family = document.getElementById('family')
 const heading = document.getElementById('title')
 const related = document.querySelector('.collection')
 const root = 'health.sovereignweb.site'
+// Sites marked live: false in site/family/family.json: shown, never linked, until they serve HTTPS.
+const notLive = new Set(['simulation'])
 const pages = sites.map(([name, category, title, ending, copy, action, path, alternative, second, summary, others]) => ({
   name, slug: name.toLowerCase(), category, title, ending, copy, action, path, alternative, second, summary, others,
   origin: 'https://' + (name === 'Health' ? '' : name.toLowerCase() + '.') + root + '/'
@@ -79,6 +81,13 @@ function renderPage() {
   const help = document.querySelector('footer a')
   help.href = site.origin + (personal ? 'privacy/' : 'start/')
   help.textContent = personal ? 'Privacy ↗' : 'Getting started ↗'
+  if (notLive.has(site.slug)) {
+    for (const link of [document.querySelector('.primary'), minor, help]) {
+      if (link !== minor || site.second !== '@3') link.removeAttribute('href')
+    }
+    document.querySelector('.primary span').textContent = site.action + ' (not live yet)'
+    help.textContent = 'Not live yet'
+  }
 }
 
 window.addEventListener('hashchange', () => {
