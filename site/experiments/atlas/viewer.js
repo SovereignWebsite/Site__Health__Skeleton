@@ -149,58 +149,195 @@ function refresh() {
   for (const id of ['solo', 'hide']) $(id).disabled = !selected
   pose()
 }
-// Compose five rigid rotations in caudal-to-cranial order from the rest pose.
-function pose() {
-  const frame = Number($('frame').value),
-    kind = $('motion').selectedIndex
-  const angle =
-    (1 - Math.cos((frame * Math.PI) / 120)) * 0.5 * [0.48, 0.32, 0.4][kind]
-  const chain = new M(),
-    steps = []
-  for (let i = 5; i >= 1; i--) {
-    const p = centre(byKey.get('L' + i))
-    p.y -= 0.012
-    p.z += 0.019
-    chain
-      .multiply(new M().makeTranslation(p.x, p.y, p.z))
-      .multiply(
-        new M().makeRotationAxis(
-          [new V(1, 0, 0), new V(0, 0, 1), new V(0, 1, 0)][kind],
-          angle / 5,
-        ),
-      )
-      .multiply(new M().makeTranslation(-p.x, -p.y, -p.z))
-    steps.push([p.y, chain.clone()])
-  }
+// Local axes follow the reference GLBs. Captured directions are world-space.
+const cycles = await (await fetch('../../assets/motion/cycles.json')).json()
+const rad = Math.PI / 180
+const names = ['bend', 'side', 'turn', 'walking', 'running']
+const motionName = () => names[$('motion').selectedIndex]
+const clip = () => cycles[motionName()]
+const shift = (p) => new M().makeTranslation(p.x, p.y, p.z)
+const rotation = (angles) =>
+  new M().makeRotationFromEuler(
+    new T.Euler(...angles.map((a) => a * rad), 'ZYX'),
+  )
+const pivot = (p, r) => shift(p).multiply(r).multiply(shift(p.clone().negate()))
+let lumbar, snapshot
+function prepareRig() {
+  const ord = ['first', 'second', 'third', 'fourth', 'fifth']
+  lumbar = ord.map((word, i) => {
+    const disc = meshes.find(
+      (m) => m.name === 'Intervertebral disk of ' + word + ' lumbar vertebra',
+    )
+    return { pivot: centre(disc), disc, bone: byKey.get('L' + (i + 1)) }
+  })
   for (const m of meshes) {
-    const c = centre(m),
-      { zone } = m.userData
-    m.matrix.identity()
+    const n = m.name.toLowerCase()
+    m.segment = 'trunk'
+    const sign = n.includes('left') ? 'l' : n.includes('right') ? 'r' : ''
+    if (m.userData.zone === 'pelvis') m.segment = 'pelvis'
+    if (sign && m.userData.zone === 'body') {
+      if (/femur|patella/.test(n)) m.segment = sign + 'thigh'
+      else if (/tibia|fibula/.test(n)) m.segment = sign + 'shin'
+      else if (/toe|foot|tarsal|talus|calcaneus|cuboid|cuneiform/.test(n))
+        m.segment = sign + 'foot'
+      else if (/humerus/.test(n)) m.segment = sign + 'arm'
+      else if (
+        /radius|ulna|finger|thumb|metacarpal|trapez|pisiform|capitate|scaphoid|triquetral|lunate|hamate/.test(
+          n,
+        )
+      )
+        m.segment = sign + 'forearm'
+    }
+  }
+  lumbar.forEach(({ disc, bone }, i) => {
+    disc.segment = 'disc' + i
+    bone.segment = 'L' + (i + 1)
+  })
+}
+function sample(c, t) {
+  const f = t * (c.samples.length - 1),
+    i = Math.floor(f),
+    a = c.samples[i],
+    b = c.samples[Math.min(i + 1, c.samples.length - 1)]
+  return a.map((v, k) => v + (b[k] - v) * (f - i))
+}
+function limbs(rig, row, s) {
+  const k = s === 1 ? 'l' : 'r',
+    start = s === 1 ? 7 : 22
+  const dir = (i) => new V().fromArray(row, start + 3 * i).normalize()
+  const pt = (x, y, z) => new V(s * x, y, z)
+  const hip = pt(0.089, 0.886, -0.012),
+    knee = pt(0.079, 0.45, -0.018),
+    ankle = pt(0.073, 0.073, -0.022)
+  const shoulder = pt(0.165, 1.39, -0.023),
+    elbow = pt(0.217, 1.119, -0.034),
+    wrist = pt(0.245, 0.901, 0.004)
+  function segment(parent, a, b, d) {
+    const q = new T.Quaternion().setFromUnitVectors(
+      b.clone().sub(a).normalize(),
+      d,
+    )
+    return shift(a.clone().applyMatrix4(parent))
+      .multiply(new M().makeRotationFromQuaternion(q))
+      .multiply(shift(a.clone().negate()))
+  }
+  const thigh = (rig[k + 'thigh'] = segment(rig.pelvis, hip, knee, dir(0)))
+  const shin = (rig[k + 'shin'] = segment(thigh, knee, ankle, dir(1)))
+  rig[k + 'foot'] = segment(shin, ankle, pt(0.085, 0.032, 0.145), dir(2))
+  const upper = (rig[k + 'arm'] = segment(rig.trunk, shoulder, elbow, dir(3)))
+  rig[k + 'forearm'] = segment(upper, elbow, wrist, dir(4))
+}
+function pose() {
+  const f = +$('frame').value,
+    t = f / 240,
+    c = clip(),
+    row = c ? sample(c, t) : null
+  const angle = (1 - Math.cos(2 * Math.PI * t)) * 0.5
+  const total = row
+    ? row.slice(4, 7)
+    : [28, 22, 18].map(
+        (a, i) =>
+          a * angle * Number([0, 2, 1][i] === $('motion').selectedIndex),
+      )
+  const pelvis = row
+    ? new M()
+        .makeTranslation(0, row[0], 0)
+        .multiply(pivot(new V(0, 0.9, -0.01), rotation(row.slice(1, 4))))
+    : new M()
+  const rig = { pelvis }
+  let chain = pelvis.clone()
+  const weights = lumbar.map((_, i) => +$('w' + i).value),
+    sum = weights.reduce((a, b) => a + b, 0) || 1
+  const levels = {}
+  for (let i = 4; i >= 0; i--) {
+    const local = total.map((a) => (a * weights[i]) / sum),
+      p = lumbar[i].pivot
+    levels['L' + (i + 1)] = local
+    rig['disc' + i] = chain
+      .clone()
+      .multiply(pivot(p, rotation(local.map((a) => a / 2))))
+    chain = chain.clone().multiply(pivot(p, rotation(local)))
+    rig['L' + (i + 1)] = chain
+    $('a' + i).textContent =
+      local[
+        $('motion').selectedIndex === 1
+          ? 2
+          : $('motion').selectedIndex === 2
+            ? 1
+            : 0
+      ].toFixed(1) + '°'
+  }
+  rig.trunk = chain
+  if (row) {
+    limbs(rig, row, 1)
+    limbs(rig, row, -1)
+  }
+  // Follow the pelvis in close studies, keeping the entire reference in the world view.
+  const follow = view
+    ? new M().makeTranslation(0, -(row?.[0] || 0), 0)
+    : new M()
+  for (const m of meshes) {
+    const { zone } = m.userData
     if (zone === 'skin')
       m.visible =
         layers.skin.checked &&
         view === 0 &&
-        !frame &&
+        !row &&
+        !f &&
         !only &&
         !hidden.has(m) &&
         $('style').selectedIndex !== 5
-    else if (zone === 'spine') {
-      for (const [y, transform] of steps) if (c.y >= y) m.matrix.copy(transform)
-      if ($('style').selectedIndex === 5)
-        m.matrix.elements[13] += (c.y - 1.25) * 0.38
-    } else if (
-      zone !== 'pelvis' &&
-      (m.geometry.boundingBox.max.y > 1.0 ||
-        /hand|finger|thumb|metacarpal|trapez|pisiform|capitate|scaphoid|triquetral|lunate|hamate/i.test(
-          m.name,
-        ))
-    )
-      m.matrix.copy(chain)
+    const fixed = /^(l|r)(thigh|shin|foot)$/.test(m.segment)
+    m.matrix.copy(follow).multiply(rig[m.segment] || (fixed ? pelvis : chain))
+    if (zone === 'spine' && $('style').selectedIndex === 5)
+      m.matrix.elements[13] += (centre(m).y - 1.25) * 0.38
     m.matrixWorldNeedsUpdate = true
   }
-  $('count').textContent = frame + ' / 240'
+  snapshot = {
+    motion: motionName(),
+    frame: f,
+    levels,
+    seconds: t * (c?.seconds || 5),
+  }
+  $('count').textContent = f + ' / 240'
+  $('source').textContent = c
+    ? 'CMU ' +
+      c.source.slice(0, 5) +
+      ' · ' +
+      c.seconds.toFixed(2) +
+      ' s per stride'
+    : 'Illustrative · 5 s per cycle'
+  $('axis').textContent = [
+    'Flexion',
+    'Side bend',
+    'Turn',
+    'Flexion',
+    'Flexion',
+  ][$('motion').selectedIndex]
   draw()
 }
+function chooseMotion(name) {
+  if (!names.includes(name)) throw Error('Unknown motion')
+  stop()
+  $('motion').selectedIndex = names.indexOf(name)
+  if (clip() && view === 0) {
+    yaw = 1.19
+    pitch = 0.02
+    scale = 2.09
+  }
+  if (!clip() && view === 3) focus(2)
+  setFrame(0)
+}
+function play() {
+  stop()
+  if (view === 3 && !clip()) focus(2)
+  playing = true
+  $('play').textContent = 'Pause'
+  time = performance.now()
+  cursor = +$('frame').value
+  animation = requestAnimationFrame(tick)
+}
+let cursor = 0
 let animation
 function stop() {
   cancelAnimationFrame(animation)
@@ -213,11 +350,13 @@ function setFrame(f) {
 }
 function tick(now) {
   if (!playing) return
-  const elapsed = (now - time) * ($('slow').checked ? 0.012 : 0.048)
-  if (elapsed >= 1) {
-    time = now
-    setFrame((+$('frame').value + Math.floor(elapsed)) % 241)
-  }
+  cursor =
+    (cursor +
+      (((now - time) * 0.24) / (clip()?.seconds || 5)) *
+        ($('slow').checked ? 0.25 : 1)) %
+    240
+  time = now
+  if (Math.floor(cursor) !== +$('frame').value) setFrame(Math.floor(cursor))
   animation = requestAnimationFrame(tick)
 }
 function focus(i) {
@@ -229,10 +368,14 @@ function focus(i) {
   only = null
   hidden.clear()
   $('title').textContent = modes[i]
-  $('frame').value = 0
+  if (!clip()) $('frame').value = 0
   pitch = 0.04
   yaw = [0.28, -2.64, 1.15, 0.2][i]
   scale = [2.03, 0.95, 0.245, 0.43][i]
+  if (clip() && i === 0) {
+    yaw = 1.19
+    scale = 2.09
+  }
   target = new V(0, [0.86, 1.21, 1.05, 0.93][i], i === 0 ? 0 : -0.03)
   $('opacity').value = i === 1 ? 16 : 100
   for (const [name, input] of Object.entries(layers))
@@ -282,6 +425,7 @@ function reset() {
   $('style').selectedIndex = 0
   $('motion').selectedIndex = 0
   $('slow').checked = false
+  for (let i = 0; i < 5; i++) $('w' + i).value = 1
   focus(0)
 }
 function zoom(f) {
@@ -345,19 +489,17 @@ function controls() {
     stop()
     pose()
   }
-  $('motion').onchange = pose
+  $('motion').onchange = () => chooseMotion(motionName())
   for (const id of ['next', 'prev'])
     $(id).onclick = () => {
       stop()
       setFrame(+$('frame').value + (id === 'next' ? 1 : -1))
     }
-  $('play').onclick = () => {
-    if (view === 3) focus(1)
-    if (playing) return stop()
-    playing = true
-    $('play').textContent = 'Pause'
-    time = performance.now()
-    animation = requestAnimationFrame(tick)
+  $('play').onclick = () => (playing ? stop() : play())
+  for (let i = 0; i < 5; i++) $('w' + i).oninput = pose
+  $('equal').onclick = () => {
+    for (let i = 0; i < 5; i++) $('w' + i).value = 1
+    pose()
   }
   Array.from($('tools').children).forEach(
     (b, i) =>
@@ -453,6 +595,7 @@ try {
       'skin',
     ].map(load),
   )
+  prepareRig()
   controls()
   reset()
   new ResizeObserver(() => {
@@ -462,6 +605,13 @@ try {
   $('caption').textContent =
     'Drag to turn · Pinch or scroll to zoom · Shift + drag to pan'
   window.skeleton = {
+    play(name) {
+      if (name) chooseMotion(name)
+      play()
+    },
+    pause: stop,
+    chooseMotion,
+    state: () => structuredClone(snapshot),
     regionFor: (key) => {
       const m = byKey.get(key)
       if (!m) return null
