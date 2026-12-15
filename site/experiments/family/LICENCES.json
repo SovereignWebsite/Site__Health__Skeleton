@@ -1,0 +1,16 @@
+[
+  {
+    "files": ["A.webp", "B.webp", "J.webp"],
+    "source": "https://github.com/SovereignWebsite/Site__Health__Skeleton/pull/6",
+    "origin": "Original OpenAI image generation for the Sovereign Health design study, 15 December 2026",
+    "rights": "Project-generated editorial artwork, subject to OpenAI terms",
+    "changes": "WebP encoding and CSS crops. Light uses Field Guide and dark uses Motion Lab. Illustrations are conceptual."
+  },
+  {
+    "files": ["DMSans_400Regular.woff", "DMSans_700Bold.woff"],
+    "source": "https://github.com/googlefonts/dm-fonts",
+    "licence": "SIL OFL 1.1",
+    "notice": "OFL.txt",
+    "changes": "Subset and WOFF encoding"
+  }
+]
