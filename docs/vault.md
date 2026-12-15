@@ -11,6 +11,8 @@ Large files for this site (3D models, images, archives, Blender files) live in a
 
 ## Read key (public)
 
+**The vault is public-read:** anyone with the key below can read everything in it. Nothing private, personal or unreleased ever goes in it: no person's health data, no credentials, no draft or unlicensed asset. Only files we would publish on the site anyway.
+
 Anyone may read the vault with this read-only key, as with every public vault of ours: it cannot commit or push. Clone it with `sgit clone --base-url https://dev.send.sgraph.ai - <folder>` and paste the line below on standard input.
 
 ```
