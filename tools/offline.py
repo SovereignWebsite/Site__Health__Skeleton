@@ -29,5 +29,13 @@ style='<link rel="stylesheet" href="page.css">'
 script='<script type="module" src="viewer.js"></script>'
 assert style in html and script in html
 html=html.replace(style,'<style>'+css+'</style>').replace(script,'<script type="module">'+j+'</script>')
+# The family bar loads /family/ from the live site, which a standalone file cannot
+# reach and its CSP refuses: leave it out of the offline artefact only.
+family=['<link rel="stylesheet" href="/family/health-family.css">',
+        '<script type="module" src="/family/health-family.mjs"></script>',
+        '<nav class="health-sites" aria-label="Health family" data-health-family></nav>']
+for tag in family:
+    assert tag in html
+    html=html.replace(tag,'')
 html=html.replace('</body>','<!-- '+(v/'LICENSE.txt').read_text()+' --></body>')
 Path('Skeleton-Atlas.html').write_text(html)
