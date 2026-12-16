@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="/family/health-family.css">
 <script type="module" src="/family/health-family.mjs"></script>
 <link rel="stylesheet" href="/assets/surface.css">
+<link rel="stylesheet" href="/assets/guide.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
 <script type="module" src="/assets/mode.mjs"></script>
 <script type="module" src="/experiments/cast/walk.mjs"></script>
 </head>
@@ -49,7 +51,7 @@
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<header class="top">
+<header class="top guide-head">
   <a class="name" href="/">Skeleton</a>
   <nav class="own" aria-label="This site">
     <a href="/start/">Start here</a>
@@ -66,7 +68,11 @@
 <figure><div class="orbit"><canvas id="model" width="500" height="500" tabindex="0" role="img" aria-label="Walking figure. Drag or press the arrow keys to turn.">A walking adult reference model</canvas><span id="loading">Loading model…</span></div>
 <div class="tools"><button type="button" id="play" disabled>Play</button><input type="range" aria-label="Playback position" id="progress" min="0" max="100" step="0.1" disabled><output id="value" for="progress"></output></div>
 <figcaption id="caption">Walk through a stride.</figcaption></figure></div>
-<h2>Field notes</h2><p>In Reveal, the outer surface fades away and the camera follows the left foot. The highlighted talus sits between the lower leg and the heel. Pause and move the slider to compare points in the stride.</p>
+<section class="guide-notes" aria-labelledby="guide-title">
+<div><small>Field notes</small><h2 id="guide-title">Follow the stride</h2></div>
+<p>Choose <strong>Reveal</strong> to move from Digital Me through the skeleton to the left foot. Pause and drag the slider to revisit a moment.</p>
+<p>Select <strong>Spine</strong> and choose a lumbar vertebra. The walking model distributes trunk rotation by assumption. <a href="/experiments/atlas/">Explore the atlas</a>.</p>
+</section>
 <p><a href="/">Skeleton home</a> · <a href="/experiments/atlas/">Explore the atlas</a> · <a href="https://platform.health.sovereignweb.site/">Build your own</a></p>
 <p>BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Adapted and rigged for this viewer. <a href="/assets/models/LICENCES.json">Model credits</a></p><p>The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. <a href="/assets/motion/LICENCES.json">Motion credits</a></p><h2>First experiments</h2>
 <ul class="plain">
