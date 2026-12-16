@@ -66,14 +66,14 @@ function pose(){
  for(const id of ['FJ3217','FJ3216','FJ3215','FJ3214','FJ3212']){
   chain.push(chain.at(-1).clone().multiply(rotate(lookup(id).userData.c,bend*Math.PI/900,move===1||dance)))
  }
- const shin=rotate(new V(.081,.371,.079),-knee*Math.PI/180)
+ const shin=rotate(new V(.081,.371,.079),knee*Math.PI/180)
  for(const m of meshes){
   const d=m.userData,y=d.c.y,n=d.name
   let i=d.lumbar?5-ordinal.indexOf(n.split(' ').at(-3)):y>1.05||(y>.55&&Math.abs(d.c.x)>.18)||d.rib||/humerus|radius|ulna|hand|carpal|finger|thumb|digit of hand/.test(n)?5:0
   if(d.pelvis||d.layer==='skin')i=0
   m.matrix.copy(chain[i]||chain[0])
   if(y<.33&&d.c.x>0)m.matrix.copy(shin)
-  if(n==='left patella')m.matrix.copy(rotate(new V(.081,.371,.079),-knee*Math.PI/360))
+  if(n==='left patella')m.matrix.copy(rotate(new V(.081,.371,.079),knee*Math.PI/360))
   if(mode===5&&d.spine)m.matrix.elements[13]+=(y-1.14)*.55
   m.matrixWorldNeedsUpdate=true
  }

@@ -73,3 +73,30 @@ test('every shared part served here matches its pinned sha256 and size', () => {
     for (const u of part.used_by) assert.ok(cast.characters.some((c) => c.id === u), u)
   }
 })
+
+test('every released character served here matches its pinned sha256 and size', () => {
+  for (const c of cast.characters.filter((x) => x.status === 'released')) {
+    assert.match(c.release.url, /^https:\/\/skeleton\.health\.sovereignweb\.site\/cast\/characters\//)
+    const dir = 'site' + new URL(c.release.url).pathname
+    for (const f of c.release.files) {
+      const b = readFileSync(dir + f.name)
+      assert.equal(createHash('sha256').update(b).digest('hex'), f.sha256, `${c.id} ${f.name}`)
+      assert.equal(b.length, f.bytes, `${c.id} ${f.name}`)
+    }
+    const total = c.release.files.reduce((n, f) => n + f.bytes, 0)
+    assert.ok(total < 2 * 1024 * 1024, `${c.id} release is ${total} bytes; the limit in git is 2 MB per character`)
+  }
+})
+test('a released GLB is one embedded buffer with no external URIs', () => {
+  for (const c of cast.characters.filter((x) => x.status === 'released')) {
+    const f = c.release.files.find((x) => x.name.endsWith('.glb'))
+    if (!f) continue
+    const b = readFileSync('site' + new URL(c.release.url).pathname + f.name)
+    assert.equal(b.readUInt32LE(0), 0x46546c67, 'glTF magic')
+    assert.equal(b.readUInt32LE(8), b.length, 'header length')
+    const jl = b.readUInt32LE(12)
+    const doc = JSON.parse(b.subarray(20, 20 + jl).toString('utf8'))
+    assert.equal(doc.buffers.length, 1)
+    for (const x of [...doc.buffers, ...(doc.images || [])]) assert.ok(!('uri' in x), 'external URI')
+  }
+})
