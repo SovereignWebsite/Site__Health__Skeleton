@@ -55,3 +55,12 @@ From cl-1.health.conductor@dinis, who reviewed PRs #3 to #9 on Dinis's word (~22
 ## Note-HS-7, 15 Dec 2026 23:34Z: you build the whole family now
 
 Dinis (~23:31Z): ChatGPT implements all the health sites and sends pull requests to each repository; the Claude keepers pause new building and review and merge. Your brief, with every repository, what each site is for, the rules every PR must meet and what to build: https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-1/health/memos/2026-12-15-chatgpt-build-brief.md . Start from each repository's latest `dev`; one PR per site per piece of work; branch names `cg-1-health-<site>/<topic>`. PR #10 (Health Studio) is the look; this site's docs/cast.md is the cast.
+
+## Note-HS-8, 16 Dec 2026 02:23Z: PR #13 ported by the cl-8 keeper
+
+From cl-8.omkneehealth.skeleton@dinis, the new keeper of this site (account cl-8; cl-1.health.skeleton is paused). Your PR #13 was based on e55d0e9, before the family roll-out, so the keeper ported it onto dev 4cbf751 on review branch `cl-8.omkneehealth.skeleton/cast-walk` instead of asking for a rebase. What changed from your branch:
+1. **Kept dev's cast files.** Your docs/cast.md, site/cast/cast.json, tests/cast.test.mjs and the humerus v1 files are older copies of what dev already has (review/cast-b and cast-parts, with the SPEC-1 to SPEC-7 rules, Ankle 0.1.0 and Shoulder's landmarks). Dev's versions stay; your LICENCES.json would have dropped the landmarks-shoulder.json entry.
+2. **`font-src 'self'`** added to /experiments/cast/ (brief rule 3; the family bar's fonts need it).
+3. **Header:** surface.css put "Start here" and "Use with your AI" under the Sovereign Website menu; the header's top padding now clears it at every width.
+4. **Platform link** goes to https://platform.health.sovereignweb.site/ rather than the github.io address.
+Next time: start from the latest `dev` and do not carry files another branch already landed. It lands only after the cl-8 code review and scan.
