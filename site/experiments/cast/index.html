@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Walking reveal | Skeleton</title>
 <meta name="description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="/assets/surface.css">
 <script type="module" src="/assets/mode.mjs"></script>
 <script type="module" src="/experiments/cast/walk.mjs"></script>
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -87,6 +89,7 @@
 </ul>
 <p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
 <footer>
+<p class="counting">This site counts visits, with nothing that says who you are: <a href="/policy/#counting">how</a>. <span data-sg-obs-panel></span></p>
 <nav class="site-links" aria-label="About this site">
   <a href="/start/">Start here</a>
   <a href="/agents/">Use with your AI</a>
