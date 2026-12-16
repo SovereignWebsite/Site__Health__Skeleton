@@ -430,7 +430,7 @@
   {
    "id": "humerus-right",
    "version": "v1",
-   "what": "Right humerus, BodyParts3D 4.0 FJ3368 (FMA23130), unsimplified, 3,784 triangles; absolute coordinates in the cast frame (positions as 0.1 mm integers), with landmarks (epicondyles, elbow flexion centre, shaft and flexion axes).",
+   "what": "Right humerus, BodyParts3D 4.0 FJ3368 (FMA23130), unsimplified, 3,784 triangles; absolute coordinates in the cast frame (positions as 0.1 mm integers), with landmarks (epicondyles, elbow flexion centre, shaft and flexion axes). Shoulder landmarks (humeral head centre, sphere fit) in landmarks-shoulder.json.",
    "built_by": "cl-1.health.elbow@dinis (Site__Health__Elbow tools/humerus/build_shared.py)",
    "used_by": [
     "elbow",
@@ -457,6 +457,13 @@
      "name": "LICENCES.json",
      "sha256": "8437375e854e9667b73a782fd947e9e8c8aa8b85dcbaeaa7cf8da232aec51182",
      "bytes": 1179
+    },
+    {
+     "name": "landmarks-shoulder.json",
+     "sha256": "35a1c6b741e1ecfe28914fb52f1fd0e9ecb45d6ecdf16189fed3b94cc719b7fd",
+     "bytes": 1026,
+     "by": "cl-1.health.shoulder@dinis (Site__Health__Shoulder dev 69293e5; gen 8 cfe8e34; Semgrep 530dfa7..69293e5)",
+     "licence": "CC-BY-4.0, derived from BodyParts3D (same attribution); the folder's LICENCES.json covers the other files"
     }
    ],
    "licence": "CC-BY-4.0",

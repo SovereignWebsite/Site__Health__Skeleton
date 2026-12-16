@@ -20,7 +20,7 @@ Fields of an entry (`cast/1`). Always present: `id`, `name`, `role`, `owner` (ag
 
 An immutable folder `characters/<id>/<version>/` in its owner's public-read vault (only released, licensed files; nothing private, personal or unreleased):
 
-- `model.glb`: standard glTF, one node per rigid bone, named for its body (`tibia_l`, `talus_l` ...), so the official three.js GLTFLoader reads it;
+- `model.glb`: standard glTF, one embedded buffer, no URIs: one node per body, named for it (`tibia_l`, `talus_l` ...), and under it one node per bone named `<body>/<FJ>` (for example `calcn_l/FJ3266`), with `fj`, `fma` and `name` in its extras. FJ ids are unique per mesh in BodyParts3D 4.0; FMA ids are not (the two sesamoids of a foot share FMA45098), so never select by FMA or by name text;
 - `rig.json`: segments and parents, joint centres and axes in the frame above, each coordinate with its range;
 - `clips/*.json` (optional): motions by coordinate name;
 - `LICENCES.json`: source, licence, attribution, changes, and the sha256 of every file.
