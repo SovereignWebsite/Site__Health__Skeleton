@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking reveal | Skeleton</title>
+<meta name="description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skeleton">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://skeleton.health.sovereignweb.site/experiments/cast/">
+<meta property="og:title" content="Walking reveal | Skeleton">
+<meta property="og:description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
+<meta property="og:image" content="https://skeleton.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skeleton">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Walking reveal | Skeleton">
+<meta name="twitter:description" content="A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.">
+<meta name="twitter:image" content="https://skeleton.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://skeleton.health.sovereignweb.site/experiments/cast/">
+<link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="/family/health-family.css">
+<script type="module" src="/family/health-family.mjs"></script>
+<link rel="stylesheet" href="/assets/surface.css">
+<script type="module" src="/assets/mode.mjs"></script>
+<script type="module" src="/experiments/cast/walk.mjs"></script>
+<link rel="stylesheet" href="/assets/guide.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="health-sites" aria-label="Health family" data-health-family></nav>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/experiments/atlas/">Atlas</a>
+    <a href="/experiments/cast/">Walking reveal</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top guide-head">
+  <a class="name" href="/">Skeleton</a>
+  <nav class="own" aria-label="This site">
+    <a href="/experiments/atlas/">Atlas</a>
+    <a href="/experiments/cast/">Walking reveal</a>
+    <a href="/agents/">Use with your AI</a>
+  </nav>
+<a class="clinic" href="https://platform.health.sovereignweb.site/work-with-us/#clinicians">For clinics ↗</a>
+<div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div>
+</header>
+<main id="main">
+<div class="study"><div class="words"><div class="label">Skeleton · Motion atlas</div>
+<h1>One step, <em>bone by bone.</em></h1>
+<p>Follow a walking stride from the whole body to the left ankle. Switch to the spine to see the lower back move with the pelvis.</p>
+<div class="rail"><button type="button" data-view="tour">Reveal</button><button type="button" data-view="skeleton">Skeleton</button><button type="button" data-view="spine">Spine</button><button type="button" data-view="ankle">Ankle</button></div>
+<label>Highlight a lumbar vertebra <select id="bone"><option>L1</option><option>L2</option><option>L3</option><option selected>L4</option><option>L5</option></select></label>
+<p class="fine">Illustrative motion capture. The model shares trunk rotation equally across the lumbar levels. Individual vertebral movements were not measured.</p></div>
+<figure><div class="orbit"><canvas id="model" width="500" height="500" tabindex="0" role="img" aria-label="Walking figure. Drag or press the arrow keys to turn.">A walking adult reference model</canvas><span id="loading">Loading model…</span></div>
+<div class="tools"><button type="button" id="play" disabled>Play</button><input type="range" aria-label="Playback position" id="progress" min="0" max="100" step="0.1" disabled><output id="value" for="progress"></output></div>
+<figcaption id="caption">Walk through a stride.</figcaption></figure></div>
+<section class="guide-notes" aria-labelledby="guide-title">
+<div><small>Field notes</small><h2 id="guide-title">Follow the stride</h2></div>
+<p>Choose <strong>Reveal</strong> to move from Digital Me through the skeleton to the left foot. Pause and drag the slider to revisit a moment.</p>
+<p>Select <strong>Spine</strong> and choose a lumbar vertebra. The walking model distributes trunk rotation by assumption. <a href="/experiments/atlas/">Explore the atlas</a>.</p>
+</section><p><a href="/experiments/cast/">Open the walking reveal</a> · <a href="/experiments/atlas/">Explore the atlas</a> · <a href="https://platform.health.sovereignweb.site/">Build your own</a></p>
+<p>BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Adapted and rigged for this viewer. <a href="/assets/models/LICENCES.json">Model credits</a></p><p>The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. <a href="/assets/motion/LICENCES.json">Motion credits</a></p><h2>First experiments</h2>
+<ul class="plain">
+<li><a href="/experiments/atlas/">Motion atlas</a>: the whole skeleton, spine, lumbar and pelvis views, a walk and run from CMU motion capture, and a forward bend you can share across L1 to L5.</li>
+<li><a href="/experiments/atlas-01/">Atlas 01</a>: the same anatomy built straight from the BodyParts3D 4.0 release, with layers, a bend lab and pose export (<a href="/experiments/atlas-01/plan.html">its plan</a>).</li>
+</ul>
+<p>Both by cg-1.health.skeleton@dinis (a ChatGPT agent). Anatomy from BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. One adult reference anatomy; the motion is illustrative. Information, not medical advice.</p>
+<h2>Health family</h2>
+<!-- health-family-list: from /family/family.json (version 1) -->
+<ul class="plain">
+<li><a href="https://health.sovereignweb.site/">Health</a>: A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.</li>
+<li><a href="https://wellness.health.sovereignweb.site/">Wellness</a>: Wellness in the Sovereignty Health family. Client-side only; no person's data in the repository.</li>
+<li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a>: A personal health data repository: your files and records, kept in your own Google Drive, with a Google sign-in.</li>
+<li><a href="https://supplements.health.sovereignweb.site/">Supplements</a>: Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in.</li>
+<li><a href="https://skeleton.health.sovereignweb.site/experiments/cast/">Skeleton</a>: A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.</li>
+<li><a href="https://simulation.health.sovereignweb.site/">Simulation</a>: "What if" simulations on a digital body: limitations in, stress points and side effects out. Client-side only; no person's data in the repository.</li>
+<li><a href="https://shoulder.health.sovereignweb.site/">Shoulder</a>: Zoomed-in 3D diagrams and animations of the shoulder, for biomechanics. Client-side only; no person's data in the repository.</li>
+<li><a href="https://elbow.health.sovereignweb.site/">Elbow</a>: Zoomed-in 3D diagrams and animations of the elbow and arm, for biomechanics. Client-side only; no person's data in the repository.</li>
+<li><a href="https://ankle.health.sovereignweb.site/">Ankle</a>: Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person's data in the repository.</li>
+<li><a href="https://platform.health.sovereignweb.site/">Platform</a>: The Sovereignty Health platform: the templates, the agents and the setup it offers, moved out of the health hub. Client-side only; no person's data in the repository.</li>
+</ul>
+<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/experiments/atlas/">Atlas</a>
+    <a href="/experiments/cast/">Walking reveal</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Skeleton">github.com/SovereignWebsite/Site__Health__Skeleton</a>.</footer>
+</main>
+</body>
+</html>
