@@ -45,3 +45,6 @@ body:has(.family-credit) header:has(> nav.local-links) { padding-right:9.5rem }
   body header:has(> nav.local-links) nav.local-links a { min-height:2.75rem }
   body header:has(> nav.local-links) a.clinic { gap:.33rem; order:6 }
 }
+/* SKN-R1 (cl-8.programme.dev; as Ankle a02ad3a): below 1100px the Sovereign Website menu sits at the top right of pages
+   without the guide header, so give their header room under it. */
+@media (max-width:1099px){ body header:not(.guide-head):has(> nav.local-links){ padding-top:3.5rem } }
