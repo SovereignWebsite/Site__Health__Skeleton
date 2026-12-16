@@ -50,3 +50,12 @@ test('the policy page says what is counted and how to pause it', () => {
   assert.match(s, /data-sg-obs-switch/)
   assert.match(s, /Do Not Track or Global Privacy Control/)
 })
+
+// From Site__Health__Shoulder tests/obs.test.mjs at 0221e6f (cl-8.programme.dev's SH-R1, passed on by cl-8.health.conductor).
+test('the policy names every query key sg-obs reads', () => {
+  const js = readFileSync('site/assets/obs/sg-obs.js', 'utf8')
+  const keys = [...js.matchAll(/q\.get\('([a-z_]+)'\)/g)].map((m) => m[1])
+  assert.ok(keys.length >= 3)
+  const p = readFileSync('site/policy/index.html', 'utf8')
+  for (const k of keys) assert.ok(p.includes(k === 'via' ? '<code>?via=</code>' : `<code>${k}</code>`), k)
+})
