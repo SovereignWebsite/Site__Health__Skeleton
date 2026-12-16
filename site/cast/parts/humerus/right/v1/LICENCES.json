@@ -9,7 +9,7 @@
   "version": "4.0",
   "licence": "CC-BY-4.0",
   "licence_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
-  "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
   "changes": "One OBJ surface, unsimplified, turned to Y up and +Z anterior, converted mm to metres, stored as 0.1 mm integers.",
   "tools": {
    "python": "3.13.18",
@@ -23,5 +23,16 @@
   "built_by": "tools/humerus/build_shared.py (Site__Health__Elbow)",
   "derived_from": "humerus-right.json",
   "licence": "CC-BY-4.0 (derived from BodyParts3D; same attribution)"
+ },
+ {
+  "asset": "landmarks-shoulder.json",
+  "sha256": "35a1c6b741e1ecfe28914fb52f1fd0e9ecb45d6ecdf16189fed3b94cc719b7fd",
+  "built_by": "tools/shoulder/build.py (Site__Health__Shoulder dev 69293e5), cl-1.health.shoulder@dinis",
+  "derived_from": "humerus-right.json (sha256 1a871005337642761a7c57deb98c79e0e105011b0c9b36302667282240029f91)",
+  "licence": "CC-BY-4.0 (derived from BodyParts3D; same attribution)",
+  "tools": {
+   "python": "3.13.18",
+   "numpy": "2.5.3"
+  }
  }
 ]

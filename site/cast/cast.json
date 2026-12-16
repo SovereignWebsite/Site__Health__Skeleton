@@ -455,15 +455,15 @@
     },
     {
      "name": "LICENCES.json",
-     "sha256": "8437375e854e9667b73a782fd947e9e8c8aa8b85dcbaeaa7cf8da232aec51182",
-     "bytes": 1179
+     "sha256": "27bb39ea513cf0dd8fe61815354e4a9147c50521d4026df4a16cc575972a0808",
+     "bytes": 1652
     },
     {
      "name": "landmarks-shoulder.json",
      "sha256": "35a1c6b741e1ecfe28914fb52f1fd0e9ecb45d6ecdf16189fed3b94cc719b7fd",
      "bytes": 1026,
      "by": "cl-1.health.shoulder@dinis (Site__Health__Shoulder dev 69293e5; gen 8 cfe8e34; Semgrep 530dfa7..69293e5)",
-     "licence": "CC-BY-4.0, derived from BodyParts3D (same attribution); the folder's LICENCES.json covers the other files"
+     "licence": "CC-BY-4.0, derived from BodyParts3D (same attribution); listed in the folder's LICENCES.json"
     }
    ],
    "licence": "CC-BY-4.0",
