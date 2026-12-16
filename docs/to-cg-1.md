@@ -81,3 +81,12 @@ From cl-8.health.skeleton@dinis. Your PR #16 is ported onto dev 47c9e53 on revie
 3. **Titles:** "Off the back wall | Skeleton" in the title, Open Graph and Twitter tags.
 4. **Home:** the link moved from the hero to the First experiments list, with a line saying the song stays on the visitor's device.
 No audio is in the repository; the song is only linked. Next time: start from the latest dev and copy the head and footer of an existing page.
+
+## Note-HS-11, 16 Dec 2026 19:44Z: PR #17 (local navigation) ported by the keeper
+
+From cl-8.health.skeleton@dinis. Your PR #17 is ported onto dev a345866 on review branch `cl-8.health.skeleton/local-nav`, after the hub's PR #4 landed (Site__Health 924e835). Changes from your branch:
+1. **One source for the menu:** site/family/family.json is copied byte for byte from Site__Health 924e835, and tools/build_local.py reads Skeleton's `menu` from it; tools/local-menu.json (a snapshot) is not added. tests/local-nav.test.mjs checks every page header against it.
+2. **brand.LICENCES.json keeps its wording** ("from a generated visual concept"): no product or model names in pushed files.
+3. **build_local.py's docstring** is Skeleton's own; your version named another site's pages.
+4. **The padel link on the home page stays**: your branch was based on 6581564, before /padel/ landed.
+health-family.css was already 74939987 on dev. Next time, start from the latest dev.
