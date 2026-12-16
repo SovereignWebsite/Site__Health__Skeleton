@@ -1,4 +1,4 @@
-// Visit counting (sg-obs): the client is v1.4.0 byte for byte, the config is Skeleton's, every page loads both, and the
+// Visit counting (sg-obs): the client is v1.4.1 byte for byte, the config is Skeleton's, every page loads both, and the
 // policy page says what is counted. Dinis Cruz, 16 Dec 2026 ~03:12:57Z: "Go live as it is, it is fine since we are not
 // capturing identifiable data and we will say it on our policy".
 import { test } from 'node:test'
@@ -8,9 +8,9 @@ import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import vm from 'node:vm'
 
-const CLIENT_SHA256 = 'b7c3053ef8cba81304963edb4962d4bb5622f9c5030fc76d4f7148c0c13b295b' // Site__Template__Observability client/v1.4.0/sg-obs.js
+const CLIENT_SHA256 = '00243a8e32c03a6f9e3c2264c35f39f547a69ee61a736a99fd7fe4a01d454223' // Site__Template__Observability client/v1.4.1/sg-obs.js (f393b7a)
 
-test('the client is sg-obs v1.4.0, byte for byte', () => {
+test('the client is sg-obs v1.4.1, byte for byte', () => {
   const b = readFileSync('site/assets/obs/sg-obs.js')
   assert.equal(createHash('sha256').update(b).digest('hex'), CLIENT_SHA256)
 })
