@@ -6,6 +6,11 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+// Named exceptions, each one directive added to the family CSP and nothing else:
+// /padel/ plays a song the visitor chooses from their own device, through a local blob: URL (nothing is uploaded).
+const EXCEPTIONS = {
+  'site/padel/index.html': CSP.replace("default-src 'none'; ", "default-src 'none'; media-src blob:; "),
+}
 const pages = []
 const walk = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) { const p = join(d, x.name); if (x.isDirectory()) walk(p); else if (x.name.endsWith('.html')) pages.push(p) } }
 walk('site')
@@ -16,7 +21,7 @@ for (const p of pages) {
     const s = readFileSync(p, 'utf8')
     const m = s.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/)
     assert.ok(m, 'no CSP meta')
-    assert.equal(m[1], CSP)
+    assert.equal(m[1], EXCEPTIONS[p.split('\\').join('/')] || CSP)
     assert.ok(!/<style[\s>]/i.test(s), 'inline <style>')
     assert.ok(!/\sstyle=/i.test(s), 'style attribute')
     assert.ok(!/\son[a-z]+=/i.test(s), 'inline event handler')
