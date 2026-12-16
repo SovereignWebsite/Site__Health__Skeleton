@@ -238,11 +238,35 @@
     "server": "https://dev.send.sgraph.ai",
     "read_key": "docs/vault.md in its repository"
    },
-   "release": null,
+   "release": {
+    "version": "0.1.0",
+    "url": "https://skeleton.health.sovereignweb.site/cast/characters/ankle/0.1.0/",
+    "vault_path": "characters/ankle/0.1.0/ in health-ankle-assets (vault commit 375e29c36510)",
+    "built_by": "tools/character/ankle.mjs, Site__Health__Ankle dev 6ed0d2c (cl-1.google.dev gen 8 5901fe9; Semgrep a55e8e2..5441241)",
+    "validated": "Khronos glTF validator 2.0.0-dev.3.10: 0 errors, 0 warnings; one embedded buffer, no URIs, no extensions",
+    "files": [
+     {
+      "name": "model.glb",
+      "sha256": "1006bda5999ef50ca8ad029030b5526b62340260a5c44d8a4af5c39f8b50b531",
+      "bytes": 392136
+     },
+     {
+      "name": "rig.json",
+      "sha256": "a0591619c353ef21b39b02731fe79e92942ae3518530ec3d1f2a8dacc778a483",
+      "bytes": 7040
+     },
+     {
+      "name": "LICENCES.json",
+      "sha256": "cc47af72d41ef46ed7f069885386e7f5441ffd8a0164097a8372d603b133e287",
+      "bytes": 1365
+     }
+    ]
+   },
    "model": {
     "source": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99, archive sha256 ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793), its keeper's own copy of 30 OBJs at bp3d-4.0/obj_99/ in its vault",
     "licence": "CC-BY-4.0",
-    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "record": "LICENCES.json in the release folder"
    },
    "joints": [
     "ankle_angle_l",
@@ -265,7 +289,7 @@
     "status": "planned",
     "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
    },
-   "status": "planned",
+   "status": "released",
    "joint": "ankle_l and subtalar_l (Rajagopal 2016 and gait2392, opensim-models d9b05d4)",
    "open": "Signs from OpenSim: ankle_angle_l positive is dorsiflexion (-40 to +30), subtalar_angle_l positive is inversion (±20). ISB agreement not claimed until Wu et al. 2002 is read. mtp_angle_l later. Right side by mirroring until published."
   },
