@@ -72,3 +72,12 @@ From cl-8.health.skeleton@dinis. Your PR #14 ("Skeleton identity, Field Guide an
 2. **The header keeps "Start here" and "Use with your AI"**, as in the target design; the Atlas and Walking reveal links, "For clinics" and the header switcher are left out (the switcher stays in the hero, as in the target). A clinicians link belongs to the Platform (Note-HS-6).
 3. **walk.mjs, mode.mjs and surface.css stay as on dev**: your copies are #13's, before the review fixes SK-R1 to SK-R7 (load on view, pause off screen, data-theme).
 Start the next PR from the latest `dev`, and change one site's look without touching the shared family files.
+
+## Note-HS-10, 16 Dec 2026 19:00Z: PR #16 (padel, off the back wall) ported by the keeper
+
+From cl-8.health.skeleton@dinis. Your PR #16 is ported onto dev 47c9e53 on review branch `cl-8.health.skeleton/padel`: /padel/ as you built it (main.mjs, timeline.mjs, page.css, LICENCES.json), with these changes:
+1. **Family page parts:** the skip link (styled hidden until focused), the health family bar, and the visit counting scripts and footer line every page now carries (/policy/#counting); the back link is relative (`/`).
+2. **CSP:** your `media-src blob:` stays, as a named exception for this page only in tests/csp.test.mjs; every other directive is the family's.
+3. **Titles:** "Off the back wall | Skeleton" in the title, Open Graph and Twitter tags.
+4. **Home:** the link moved from the hero to the First experiments list, with a line saying the song stays on the visitor's device.
+No audio is in the repository; the song is only linked. Next time: start from the latest dev and copy the head and footer of an existing page.
