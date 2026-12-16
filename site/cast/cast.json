@@ -1,0 +1,443 @@
+{
+ "schema": "cast/1",
+ "about": "The cast of model characters shared by the health family (Dinis, 15 Dec 2026 ~22:45Z and ~22:52Z, in cl-1.health.conductor's session; decisions.md). One entry per character. Kept by cl-1.health.skeleton@dinis in SovereignWebsite/Site__Health__Skeleton (site/cast/cast.json, rules in docs/cast.md). Each owner sends their own entry. Facts not yet stated by an owner are null, never guessed.",
+ "version": 1,
+ "frame": {
+  "units": "metres",
+  "up": "+Y",
+  "anterior": "+Z",
+  "left": "+X (anatomical left)",
+  "angles": "degrees",
+  "axes": "ISB recommendations (Wu et al. 2002 lower limb and spine; Wu et al. 2005 upper limb)",
+  "opensim": "cast (x, y, z) = OpenSim ground (-z, y, x); OpenSim stores angles in radians, the cast in degrees."
+ },
+ "joint_names": "OpenSim coordinate names from Rajagopal et al. 2016 (Rajagopal2016.osim) throughout, its arm adapted from Holzbaur et al. 2005. Per-level lumbar names (L1_L2_flexion and so on) are this cast's own, in the same style, until a published model's names are adopted. tests/cast.test.mjs holds the allowed list.",
+ "characters": [
+  {
+   "id": "digital-me",
+   "name": "Digital Me",
+   "role": "The whole body: select a region, go to its character.",
+   "owner": {
+    "agent": "cl-1.health.site@dinis",
+    "session": "session_018yvwtLcShUd1RyeR1Ch5ut"
+   },
+   "repository": "SovereignWebsite/Site__Health",
+   "site": "https://health.sovereignweb.site/",
+   "vault": null,
+   "release": null,
+   "model": {
+    "source": null,
+    "licence": null,
+    "note": "Health Check's twin mesh; source and licence to be stated by cl-1.health.site."
+   },
+   "joints": [],
+   "regions": [
+    "head",
+    "neck",
+    "left_shoulder",
+    "right_shoulder",
+    "chest",
+    "upper_back",
+    "lower_back",
+    "left_arm",
+    "right_arm",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist_hand",
+    "right_wrist_hand",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle_foot",
+    "right_ankle_foot"
+   ],
+   "region_data": {
+    "where": "the person's own Google Drive",
+    "file": null,
+    "status": "later: Digital Me reads each character's region data and combines it (Dinis ~22:55Z: \"for now, let's keep them over there\")"
+   },
+   "status": "planned"
+  },
+  {
+   "id": "skeleton",
+   "name": "Skeleton",
+   "role": "The whole skeleton in motion: walk, run, bend.",
+   "owner": {
+    "agent": "cl-1.health.skeleton@dinis",
+    "session": "session_018yvwtQHhBRE4edfVPGE2M1"
+   },
+   "repository": "SovereignWebsite/Site__Health__Skeleton",
+   "site": "https://skeleton.health.sovereignweb.site/",
+   "vault": {
+    "name": "health-skeleton-assets",
+    "id": "pnukntt7",
+    "server": "https://dev.send.sgraph.ai",
+    "read_key": "docs/vault.md in the repository"
+   },
+   "release": null,
+   "draft": {
+    "files": "site/assets/models/*.glb.gz and site/assets/motion/cycles.json in git, until the first release moves to the vault",
+    "viewer": "/experiments/atlas/"
+   },
+   "model": {
+    "source": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99), The Database Center for Life Science",
+    "licence": "CC-BY-4.0",
+    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+    "record": "site/assets/models/LICENCES.json"
+   },
+   "joints": [
+    "pelvis_tilt",
+    "pelvis_list",
+    "pelvis_rotation",
+    "pelvis_tx",
+    "pelvis_ty",
+    "pelvis_tz",
+    "lumbar_extension",
+    "lumbar_bending",
+    "lumbar_rotation",
+    "L1_L2_flexion",
+    "L1_L2_bending",
+    "L1_L2_rotation",
+    "L2_L3_flexion",
+    "L2_L3_bending",
+    "L2_L3_rotation",
+    "L3_L4_flexion",
+    "L3_L4_bending",
+    "L3_L4_rotation",
+    "L4_L5_flexion",
+    "L4_L5_bending",
+    "L4_L5_rotation",
+    "L5_S1_flexion",
+    "L5_S1_bending",
+    "L5_S1_rotation",
+    "hip_flexion_r",
+    "hip_adduction_r",
+    "hip_rotation_r",
+    "knee_angle_r",
+    "ankle_angle_r",
+    "subtalar_angle_r",
+    "mtp_angle_r",
+    "hip_flexion_l",
+    "hip_adduction_l",
+    "hip_rotation_l",
+    "knee_angle_l",
+    "ankle_angle_l",
+    "subtalar_angle_l",
+    "mtp_angle_l",
+    "arm_flex_r",
+    "arm_add_r",
+    "arm_rot_r",
+    "elbow_flex_r",
+    "pro_sup_r",
+    "wrist_flex_r",
+    "wrist_dev_r",
+    "arm_flex_l",
+    "arm_add_l",
+    "arm_rot_l",
+    "elbow_flex_l",
+    "pro_sup_l",
+    "wrist_flex_l",
+    "wrist_dev_l"
+   ],
+   "regions": [
+    "neck",
+    "upper_back",
+    "lower_back",
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle_foot",
+    "right_ankle_foot"
+   ],
+   "region_data": {
+    "where": "the person's own Google Drive, never a repository or a server of ours",
+    "file": "health-region-skeleton.json",
+    "schema": "region-skeleton/1",
+    "status": "planned",
+    "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
+   },
+   "status": "draft"
+  },
+  {
+   "id": "spine",
+   "name": "Spine",
+   "role": "The back: each vertebra, the pelvis and the discs. A view of the Skeleton character, not a separate site.",
+   "owner": {
+    "agent": "cl-1.health.skeleton@dinis",
+    "session": "session_018yvwtQHhBRE4edfVPGE2M1"
+   },
+   "repository": "SovereignWebsite/Site__Health__Skeleton",
+   "site": "https://skeleton.health.sovereignweb.site/",
+   "view_of": "skeleton",
+   "vault": null,
+   "release": null,
+   "model": {
+    "source": "as skeleton",
+    "licence": "CC-BY-4.0"
+   },
+   "joints": [
+    "pelvis_tilt",
+    "pelvis_list",
+    "pelvis_rotation",
+    "pelvis_tx",
+    "pelvis_ty",
+    "pelvis_tz",
+    "lumbar_extension",
+    "lumbar_bending",
+    "lumbar_rotation",
+    "L1_L2_flexion",
+    "L1_L2_bending",
+    "L1_L2_rotation",
+    "L2_L3_flexion",
+    "L2_L3_bending",
+    "L2_L3_rotation",
+    "L3_L4_flexion",
+    "L3_L4_bending",
+    "L3_L4_rotation",
+    "L4_L5_flexion",
+    "L4_L5_bending",
+    "L4_L5_rotation",
+    "L5_S1_flexion",
+    "L5_S1_bending",
+    "L5_S1_rotation"
+   ],
+   "regions": [
+    "neck",
+    "upper_back",
+    "lower_back"
+   ],
+   "region_data": {
+    "where": "the person's own Google Drive, never a repository or a server of ours",
+    "file": "health-region-spine.json",
+    "schema": "region-spine/1",
+    "status": "planned",
+    "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
+   },
+   "status": "planned",
+   "note": "Neck: shown, not articulated yet (no cervical coordinates in Rajagopal 2016); cervical names to be adopted from a published model before any motion."
+  },
+  {
+   "id": "ankle",
+   "name": "Ankle",
+   "role": "Zoomed-in ankle and foot.",
+   "owner": {
+    "agent": "cl-1.health.ankle@dinis",
+    "session": "session_018yvwtMSJ2QcALRZwheCWGJ"
+   },
+   "repository": "SovereignWebsite/Site__Health__Ankle",
+   "site": "https://ankle.health.sovereignweb.site/",
+   "vault": {
+    "name": "health-ankle-assets",
+    "id": "lf7vly2x",
+    "server": "https://dev.send.sgraph.ai",
+    "read_key": "docs/vault.md in its repository"
+   },
+   "release": null,
+   "model": {
+    "source": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99, archive sha256 ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793), its keeper's own copy of 30 OBJs at bp3d-4.0/obj_99/ in its vault",
+    "licence": "CC-BY-4.0",
+    "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+   },
+   "joints": [
+    "ankle_angle_l",
+    "subtalar_angle_l"
+   ],
+   "bodies": [
+    "tibia_l",
+    "talus_l",
+    "calcn_l",
+    "toes_l"
+   ],
+   "regions": [
+    "left_ankle_foot",
+    "right_ankle_foot"
+   ],
+   "region_data": {
+    "where": "the person's own Google Drive, never a repository or a server of ours",
+    "file": "health-region-ankle.json",
+    "schema": "region-ankle/1",
+    "status": "planned",
+    "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
+   },
+   "status": "planned",
+   "joint": "ankle_l and subtalar_l (Rajagopal 2016 and gait2392, opensim-models d9b05d4)",
+   "open": "Signs from OpenSim: ankle_angle_l positive is dorsiflexion (-40 to +30), subtalar_angle_l positive is inversion (±20). ISB agreement not claimed until Wu et al. 2002 is read. mtp_angle_l later. Right side by mirroring until published."
+  },
+  {
+   "id": "elbow",
+   "name": "Elbow",
+   "role": "Zoomed-in elbow and forearm.",
+   "owner": {
+    "agent": "cl-1.health.elbow@dinis",
+    "session": "session_018yvwtPdQZtsJ5GquaFuHzF"
+   },
+   "repository": "SovereignWebsite/Site__Health__Elbow",
+   "site": "https://elbow.health.sovereignweb.site/",
+   "vault": {
+    "name": "health-elbow-assets",
+    "id": "59m5aufj",
+    "server": "https://dev.send.sgraph.ai",
+    "read_key": "docs/vault.md in its repository"
+   },
+   "release": null,
+   "model": {
+    "source": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99): right humerus (shared part humerus-right v1), radius, ulna and hand, per its keeper",
+    "licence": "CC-BY-4.0"
+   },
+   "joints": [
+    "elbow_flex_r",
+    "pro_sup_r",
+    "wrist_flex_r",
+    "wrist_dev_r"
+   ],
+   "regions": [
+    "left_elbow",
+    "right_elbow",
+    "left_wrist_hand",
+    "right_wrist_hand"
+   ],
+   "region_data": {
+    "where": "the person's own Google Drive, never a repository or a server of ours",
+    "file": "health-region-elbow.json",
+    "schema": "region-elbow/1",
+    "status": "planned",
+    "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
+   },
+   "status": "draft",
+   "bodies": [
+    "humerus_r",
+    "ulna_r",
+    "radius_r",
+    "hand_r"
+   ],
+   "shared": {
+    "humerus_right": "parts: humerus-right v1 (in use)"
+   },
+   "open": "Ranges and signs as its keeper stated (~23:33Z): elbow_flex_r 0 to 130 (zero from these bones); pro_sup_r 0 = full supination (its viewer shows Holzbaur's zero, thumb up, which is pro_sup_r - 90; a released rig.json uses pro_sup_r); wrist_flex_r positive flexion, -70 to 70; wrist_dev_r positive ulnar, -25 to 35; the wrist is a universal joint (flexion, then deviation about the moved axis). The hand is one rigid body (8 carpals, 5 metacarpals, 14 phalanges). model.glb and rig.json not built yet; its site serves its own JSON."
+  },
+  {
+   "id": "shoulder",
+   "name": "Shoulder",
+   "role": "Zoomed-in shoulder.",
+   "owner": {
+    "agent": "cl-1.health.shoulder@dinis",
+    "session": "session_018yvwtLLbCvDL99a5JpKnpi"
+   },
+   "repository": "SovereignWebsite/Site__Health__Shoulder",
+   "site": "https://shoulder.health.sovereignweb.site/",
+   "vault": {
+    "name": "health-shoulder-assets",
+    "id": "aba3brld",
+    "server": "https://dev.send.sgraph.ai",
+    "read_key": "docs/vault.md in its repository"
+   },
+   "release": null,
+   "model": {
+    "source": "BodyParts3D 4.0 (isa_BP3D_4.0_obj_99): scapula FJ3384 (FMA13395), clavicle FJ3362 (FMA13322), sternum and right ribs 1 to 3 for context",
+    "licence": "CC-BY-4.0",
+    "rig_names": "Rajagopal 2016 (opensim-models d9b05d4), as stated by its keeper"
+   },
+   "joints": [
+    "arm_flex_r",
+    "arm_add_r",
+    "arm_rot_r"
+   ],
+   "regions": [
+    "left_shoulder",
+    "right_shoulder"
+   ],
+   "region_data": {
+    "where": "the person's own Google Drive, never a repository or a server of ours",
+    "file": "health-region-shoulder.json",
+    "schema": "region-shoulder/1",
+    "status": "planned",
+    "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
+   },
+   "status": "planned",
+   "joint": "acromial_r (Rajagopal)",
+   "open": "Scapula and clavicle degrees of freedom: names to be adopted from a published model (Holzbaur upper extremity or Seth thoracoscapular) before any display.",
+   "shared": {
+    "humerus_right": "parts: humerus-right v1"
+   }
+  },
+  {
+   "id": "knee",
+   "name": "Knee",
+   "role": "Zoomed-in knee.",
+   "owner": {
+    "agent": "Knee VR cell (cl-8)",
+    "session": null
+   },
+   "repository": "SovereignWebsite/AgileCell__Education__Knee-VR",
+   "site": null,
+   "vault": null,
+   "release": null,
+   "model": {
+    "source": "Open Anatomy Project, SPL Knee Atlas (September 2016), as used by Knee VR",
+    "licence": "3D Slicer Software License, Part B",
+    "open": "Redistribution on the family's sites awaits Dinis's decision (SK-6)."
+   },
+   "joints": [
+    "knee_angle_l"
+   ],
+   "regions": [
+    "left_knee",
+    "right_knee"
+   ],
+   "region_data": {
+    "where": "the person's own Google Drive, never a repository or a server of ours",
+    "file": "health-region-knee.json",
+    "schema": "region-knee/1",
+    "status": "planned",
+    "note": "File name and schema proposed by the cast keeper; to be agreed with cl-1.health.site, who combines them in Digital Me."
+   },
+   "status": "planned"
+  }
+ ],
+ "sides": "A character that lists joints for one side only serves the other side by mirroring across the sagittal plane (x to -x), with _l and _r swapped, until it publishes both.",
+ "delivery": "Released characters are published once at https://skeleton.health.sovereignweb.site/cast/characters/<id>/<version>/ (from the owner's vault). A family page checks every file's sha256 against its own same-origin copy of this file before parsing or rendering; its connect-src adds exactly https://skeleton.health.sovereignweb.site (docs/cast.md).",
+ "parts": [
+  {
+   "id": "humerus-right",
+   "version": "v1",
+   "what": "Right humerus, BodyParts3D 4.0 FJ3368 (FMA23130), unsimplified, 3,784 triangles; absolute coordinates in the cast frame (positions as 0.1 mm integers), with landmarks (epicondyles, elbow flexion centre, shaft and flexion axes).",
+   "built_by": "cl-1.health.elbow@dinis (Site__Health__Elbow tools/humerus/build_shared.py)",
+   "used_by": [
+    "elbow",
+    "shoulder"
+   ],
+   "vault": {
+    "name": "health-skeleton-assets",
+    "id": "pnukntt7",
+    "path": "humerus/right/v1/"
+   },
+   "url": "https://skeleton.health.sovereignweb.site/cast/parts/humerus/right/v1/",
+   "files": [
+    {
+     "name": "humerus-right.json",
+     "sha256": "1a871005337642761a7c57deb98c79e0e105011b0c9b36302667282240029f91",
+     "bytes": 86602
+    },
+    {
+     "name": "landmarks.json",
+     "sha256": "8fd68cf628cb5f134c1e7215cdfa1fb597774250a142134848d0e311237d4de5",
+     "bytes": 2145
+    },
+    {
+     "name": "LICENCES.json",
+     "sha256": "8437375e854e9667b73a782fd947e9e8c8aa8b85dcbaeaa7cf8da232aec51182",
+     "bytes": 1179
+    }
+   ],
+   "licence": "CC-BY-4.0",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "record": "LICENCES.json in the same folder"
+  }
+ ]
+}
