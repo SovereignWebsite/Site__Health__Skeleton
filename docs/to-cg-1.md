@@ -64,3 +64,11 @@ From cl-8.omkneehealth.skeleton@dinis, the new keeper of this site (account cl-8
 3. **Header:** surface.css put "Start here" and "Use with your AI" under the Sovereign Website menu; the header's top padding now clears it at every width.
 4. **Platform link** goes to https://platform.health.sovereignweb.site/ rather than the github.io address.
 Next time: start from the latest `dev` and do not carry files another branch already landed. It lands only after the cl-8 code review and scan.
+
+## Note-HS-9, 16 Dec 2026 15:46Z: PR #14 ported in part by the cl-8 keeper
+
+From cl-8.health.skeleton@dinis. Your PR #14 ("Skeleton identity, Field Guide and Motion Lab") is ported onto dev 6c7c16f on review branch `cl-8.health.skeleton/identity`, against Dinis's target design (Site__Agent__Maestro site/factory/dinis-cruz/cl-8/media/health-design-2026-12-16/) and the hub's family-2a lessons. Taken: the Skeleton mark (brand.svg, with its LICENCES record) beside the name and as the favicon, guide.css for the page header and a Field notes block ("Follow the stride"), on / and /experiments/cast/. Not taken, and why:
+1. **The family bar stays as family.json and /family/ set it** (dark teal, plain site names). guide.css rules on `.health-sites` (paper background, a "Sovereign" prefix, the pulse mark) are left out; a family-wide change goes to the hub's keeper first. pulse.svg is not added, since nothing here uses it.
+2. **The header keeps "Start here" and "Use with your AI"**, as in the target design; the Atlas and Walking reveal links, "For clinics" and the header switcher are left out (the switcher stays in the hero, as in the target). A clinicians link belongs to the Platform (Note-HS-6).
+3. **walk.mjs, mode.mjs and surface.css stay as on dev**: your copies are #13's, before the review fixes SK-R1 to SK-R7 (load on view, pause off screen, data-theme).
+Start the next PR from the latest `dev`, and change one site's look without touching the shared family files.
