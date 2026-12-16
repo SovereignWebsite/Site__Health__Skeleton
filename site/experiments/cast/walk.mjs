@@ -91,7 +91,7 @@ const rotation = (angles) =>
     new T.Euler(...angles.map((a) => a * rad), 'ZYX'),
   )
 const pivot = (p, r) => shift(p).multiply(r).multiply(shift(p.clone().negate()))
-let lumbar, snapshot
+let lumbar
 function prepareRig() {
   const ord = ['first', 'second', 'third', 'fourth', 'fifth']
   lumbar = ord.map((word, i) => {
@@ -162,8 +162,8 @@ const T = THREE, M = T.Matrix4, V = T.Vector3
 const centre = mesh => mesh.geometry.boundingBox.getCenter(new V())
 const meshes = [], byKey = new Map()
 const scene = new T.Scene(), camera = new T.OrthographicCamera(-1,1,1,-1,.01,1000)
-const skeleton = new T.Group(), joint = new T.Group()
-scene.add(skeleton, joint, new T.HemisphereLight(0xfff6ec,0x8da8be,1.5))
+const skeleton = new T.Group()
+scene.add(skeleton, new T.HemisphereLight(0xfff6ec,0x8da8be,1.5))
 for (const [x,y,z,colour,power] of [[3,5,4,0xfff4de,2.1],[-4,2,-3,0x80dfff,2.5],[-3,0,3,0xe0edff,.8]]) {
   const light = new T.DirectionalLight(colour,power)
   light.position.set(x,y,z)
@@ -175,7 +175,7 @@ function loadAsset(name){
 const skeletonFiles = ['spine0','spine1','pelvis','ribs','head0','head1','body']
 let clipsByName, rigPose, renderer, cycle, yaw, phase, current, ready, requestId, lastTime, loadingId = 0
 const cache = {}
-async function getModel(url,isJoint) {
+async function getModel(url) {
   const response = await loadAsset(url)
   if (!response.ok) throw Error('Missing model')
   let data = await response.arrayBuffer()
@@ -196,21 +196,19 @@ async function getModel(url,isJoint) {
     const geometry = new T.BufferGeometry()
     geometry.setAttribute('position',attribute(part.attributes.POSITION))
     geometry.setIndex(attribute(part.indices))
-    if (isJoint) geometry.scale(1000,1000,1000)
     geometry.computeVertexNormals()
     geometry.computeBoundingBox()
     const m = new T.Mesh(geometry,new T.MeshStandardMaterial({roughness:.63,side:T.DoubleSide}))
     m.name = node.name
     m.userData = node.extras || {}
-    if (isJoint) m.userData.original = geometry.attributes.position.array.slice()
-    else m.matrixAutoUpdate = false
+    m.matrixAutoUpdate = false
     return m
   })
 }
-async function loadScene(which) {
+async function loadScene() {
   const [clips,...groups] = await Promise.all([
     loadAsset('cycles.json').then(r=>r.json()),
-    ...skeletonFiles.map(name=>getModel(name+'.glb.gz',false))
+    ...skeletonFiles.map(name=>getModel(name+'.glb.gz'))
   ])
   clipsByName = clips
   for (const m of groups.flat()) {
@@ -248,12 +246,8 @@ function paintMaterials(){
   const warm = dark ? 0xbdff68 : 0xcc542b
   const tissue = dark ? 0x2bbbc0 : 0x42908c
   for (const m of meshes) {
-    const focus = ['ankle','tour'].includes(current) && /talus/i.test(m.name) || current==='elbow' && m.segment==='lforearm'
+    const focus = ['ankle','tour'].includes(current) && /talus/i.test(m.name)
     m.material.color.set(focus || m.userData.key===el('bone').value ? warm : m.userData.layer==='bone' ? bone : tissue)
-  }
-  for (const m of joint.children) {
-    m.material.color.set(['tibia','patella','femur','fibula'].includes(m.name)?bone:
-      ['acl','pcl','mcl','lcl','patellar','biceps','popliteus'].includes(m.name)?warm:tissue)
   }
 }
 function drawModel(){
@@ -307,7 +301,7 @@ async function activateModel(which,token) {
       renderer = new T.WebGLRenderer({canvas:el('model'),alpha:true,antialias:true})
       renderer.setPixelRatio(Math.min(devicePixelRatio,2))
     }
-    cache[which] ??= loadScene(which).catch(error=>{delete cache[which];throw error})
+    cache[which] ??= loadScene().catch(error=>{delete cache[which];throw error})
     await cache[which]
     if (token!==loadingId) return
     if (which==='walk') {
@@ -419,8 +413,10 @@ function play(){
  el('play').textContent='Pause'
  requestId=requestAnimationFrame(tick)
 }
+let started=false, resume=false
 const views={tour:'Digital Me',skeleton:'Full skeleton',spine:'Spine and pelvis',ankle:'Left ankle'}
 function view(name){
+ started=true
  current=name
  time=phase=0
  yaw=name==='spine'?Math.PI:name==='ankle'?1.45:0
@@ -438,10 +434,9 @@ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);x=e.clientX}
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){yaw+=(e.clientX-x)*.012;x=e.clientX;drawModel()}}
 canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();yaw+=e.key==='ArrowLeft'?-.2:.2;drawModel()}}
 // Load the models only when the figure is on screen, and pause the motion while it is off screen.
-let started=false, resume=false
 new IntersectionObserver(([entry])=>{
  if(entry.isIntersecting){
-  if(!started){started=true;view(location.hash==='#spine'?'spine':location.pathname.includes('/cast/')?'tour':'skeleton')}
+  if(!started){view(location.hash==='#spine'?'spine':location.pathname.includes('/cast/')?'tour':'skeleton')}
   else if(resume){resume=false;play()}
  }else if(started && wantsMotion){resume=true;pause()}
 }).observe(canvas)
