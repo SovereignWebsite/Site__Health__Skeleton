@@ -1,7 +1,7 @@
 /* Field Guide and Motion Lab. Keep the family component and its pinned files separate. */
 :root{--paper:#faf7ed;--text:#193e32;--quiet:#35554d;--signal:#8c401e;--edge:#bac8bb;--action:#174a39;--on:#fff;--sheet:#fffef8;--face:Georgia,serif;--mist:#cddfd2}
-@media(prefers-color-scheme:dark){:root:not([data-appearance=light]){--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}}
-:root[data-appearance=dark]{--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}}
+:root[data-theme=dark]{--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}
 body .study,body .study *{box-sizing:border-box}
 body .study{color:var(--text);background:var(--paper);padding:clamp(24px,4vw,66px) max(5%,(100% - 76rem)/2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,4vw,4rem);align-items:center;font:17px/1.55 system-ui,sans-serif;text-align:left;max-width:none;width:100%;margin:0 auto}
 .study .intro,.study .words{min-width:0;max-width:none}

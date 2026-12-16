@@ -1,12 +1,7 @@
 // Procedural Digital Me from Health Check, fitted to the Motion Atlas rig.
 import * as THREE from '/assets/vendor/three/0.180.0/three.module.min.js'
 const el=id=>document.getElementById(id)
-const createTwin = (()=>{
-// Orthographic adult illustration. The preset is a display preference only.
-// The horizontal rings also drive the anchors, so a report keeps its area ID.
-const turn = degrees => degrees*Math.PI/180;
-const shapes={neutral:'Neutral',female:'Female',male:'Male'};
-const sizes={smaller:'Smaller',regular:'Regular',larger:'Larger'};
+// The neutral Digital Me surface rings from Health Check (procedural, fictional adult), fitted below to the Motion Atlas rig.
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 
 // Corner cutting preserves positive radii and the order of the horizontal slices.
@@ -85,215 +80,9 @@ function build(shape,size){
     }
   }
   for(const point of Object.values(points))point[1]=yAt(point[1]);
-  return {parts,points,profiles:parts.map(p=>surface(p,parts,yAt))};
+  return {parts,points};
 }
-
-// Blend the normals near joins so the lighting rolls across the shoulder and
-// neck. The triangle vertices stay on horizontal rings for span rasterisation.
-function surface({name,controls,n},parts,yAt){
-  let rings=controls.map(([y,w,d,x,z],i)=>{
-    const a=controls[Math.max(0,i-1)],b=controls[Math.min(i+1,controls.length-1)];
-    const dy=yAt(b[0])-yAt(a[0]);
-    const joins=[];
-    for(const other of parts){
-      if(other.name===name||!['torso','head','arm','leg','ear','nose'].includes(other.name))continue;
-      if(other.name!=='torso' && name!=='torso' && name!=='head' && other.name!=='head')continue;
-      const q=section(other.controls,y),lo=section(other.controls,y-.1),hi=section(other.controls,y+.1);
-      if(q&&lo&&hi&&Math.abs(q[3]-x)<q[1]+w+5)joins.push({q,lo,hi});
-    }
-    const ring=[];
-    for(let j=0;j<n;j++){
-      const theta=j*2*Math.PI/n,c=Math.cos(theta),s=Math.sin(theta);
-      const X=x+c*w,Z=z+s*d;
-      const dx=b[3]-a[3]+c*(b[1]-a[1]),dz=b[4]-a[4]+s*(b[2]-a[2]);
-      let u=d*c,t=w*s,v=-(u*dx+t*dz)/dy,len=Math.hypot(u,v,t)||1;
-      u/=len;v/=len;t/=len;
-      for(const {q,lo,hi} of joins){
-        const px=(X-q[3])/q[1],pz=(Z-q[4])/q[2],r=Math.hypot(px,pz);
-        const span=y<67?3:9;
-        const k=1-Math.abs(r-1)*Math.min(q[1],q[2])/span;
-        if(k<=0||r<.1)continue;
-        const U=px/q[1],T=pz/q[2];
-        const V=-(U*(hi[3]-lo[3]+px/r*(hi[1]-lo[1]))+T*(hi[4]-lo[4]+pz/r*(hi[2]-lo[2])))/(yAt(hi[0])-yAt(lo[0]));
-        const L=Math.hypot(U,V,T)||1;
-        const affinity=Math.min(1,Math.max(0,(U*u+V*v+T*t)/L+1));
-        const f=k*k*(3-2*k)*affinity/L;
-        u+=U*f;v+=V*f;t+=T*f;
-        len=Math.hypot(u,v,t)||1;u/=len;v/=len;t/=len;
-      }
-      ring.push([X,yAt(y),Z,u,v,t]);
-    }
-    return ring;
-  });
-  // Average adjacent normals only, leaving positions and hit targets intact.
-  if(['head','arm','torso','leg'].includes(name)){
-    for(let pass=0;pass<2;pass++)rings=rings.map((ring,i)=>ring.map((p,j)=>{
-      if(!i||i===rings.length-1)return p;
-      const l=ring[(j+n-1)%n],r=ring[(j+1)%n],a=rings[i-1][j],b=rings[i+1][j];
-      const avg=k=>p[k]*4+l[k]+r[k]+a[k]+b[k];
-      const u=avg(3),v=avg(4),t=avg(5),len=Math.hypot(u,v,t)||1;
-      return [p[0],p[1],p[2],u/len,v/len,t/len];
-    }));
-  }
-  return rings;
-}
-let cached;
-function model(shape,size){
-  if(!cached||cached.shape!==shape||cached.size!==size)cached={shape,size,...build(shape,size)};
-  return cached;
-}
-function camera(deg) {
-  const c=Math.cos(turn(deg)), s=Math.sin(turn(deg));
-  return ([x,y,z,nx=0,ny=0,nz=0])=>[150+x*c+z*s,y,z*c-x*s,nx*c+nz*s,ny,nz*c-nx*s];
-}
-// When two projected joints overlap, keep the selected one as the tap target.
-function project(deg,inside=false,shape='neutral',size='regular',selected=null){
-  const {points}=model(shape,size);
-  const proj=camera(deg),front=Math.cos(turn(deg))>=0;
-  return Object.entries(points).filter(([id])=>inside ? ['brain','heart','lungs','liver','stomach','kidneys'].includes(id) :
-    id.includes('_back') ? !front : id==='chest'?front : ['head','neck'].includes(id)||/^(left|right)_/.test(id))
-    .map(([id,p])=>({id,p:proj(p)})).sort((a,b)=>Number(b.id===selected)-Number(a.id===selected)||b.p[2]-a.p[2])
-    .filter(({p},i,arr)=>!arr.slice(0,i).some(a=>Math.hypot(a.p[0]-p[0],a.p[1]-p[1])<20));
-}
-function pick(projected,x,y){
-  let dist=22, result=null;
-  for(const item of projected){
-    const d=Math.hypot(x-item.p[0],y-item.p[1]);
-    if(d<dist){dist=d;result=item.id;}
-  }
-  return result;
-}
-// Resolve four subpixels per canvas pixel. Retain only the depth and colour
-// working buffers between frames. Each returned image owns its pixels.
-let buffers;
-function frame(deg,scale=2,shape='neutral',size='regular'){
-  const {profiles}=model(shape,size);
-  const width=300*scale,height=470*scale,w=width*2,h=height*2;
-  if(buffers?.width!==width)buffers={width,depth:new Float32Array(w*h),rgb:new Uint32Array(w*h)};
-  const {depth,rgb}=buffers;
-  depth.fill(-Infinity);rgb.fill(0);
-  const projectVertex=camera(deg%360);
-  function vertex(p){
-    const [x,y,z,X,Y,Z]=projectVertex(p);
-    const light=Math.max(0,-.65*X-.38*Y+.61*Z);
-    const rim=(1-Math.abs(Z))**2,shine=Math.max(0,-.38*X-.24*Y+.89*Z)**19;
-    const edge=rim*60+shine*54;
-    // Sample at pixel centres. Keep the rim blue even at grazing angles.
-    return [x*scale*2-.5,y*scale*2-.5,z,29+light*88+edge*.65,
-      Math.min(255,74+light*121+edge*.84),Math.min(255,117+light*108+edge)];
-  }
-  function triangle(a,b,c){
-    const ax=a[0],ay=a[1],bx=b[0]-ax,by=b[1]-ay,cx=c[0]-ax,cy=c[1]-ay;
-    const det=bx*cy-by*cx;
-    if(det<.0001)return;
-    // Profile rings are horizontal. Each triangle joins one horizontal
-    // edge to an apex, so interpolate the two ends of each covered span.
-    const left=cy===0?a:b,right=c,tip=cy===0?b:a;
-    const y0=left[1],height=tip[1]-y0;
-    const first=Math.ceil(Math.min(y0,tip[1])),last=Math.floor(Math.max(y0,tip[1]));
-    const inv=1/(right[0]-left[0]);
-    const dz=(right[2]-left[2])*inv,dr=(right[3]-left[3])*inv;
-    const dg=(right[4]-left[4])*inv,db=(right[5]-left[5])*inv;
-    for(let y=first;y<=last;y++){
-      const t=(y-y0)/height,u=1-t;
-      const x0=left[0]*u+tip[0]*t,x1=right[0]*u+tip[0]*t;
-      const start=Math.ceil(Math.min(x0,x1)-1e-6),end=Math.floor(Math.max(x0,x1)+1e-6);
-      const offset=start-x0;
-      let z=u*left[2]+t*tip[2]+offset*dz,R=u*left[3]+t*tip[3]+offset*dr;
-      let G=u*left[4]+t*tip[4]+offset*dg,B=u*left[5]+t*tip[5]+offset*db;
-      for(let i=y*w+start,stop=y*w+end;i<=stop;i++,z+=dz,R+=dr,G+=dg,B+=db){
-        if(depth[i]>=z)continue;
-        depth[i]=z;
-        rgb[i]=(R<<16)|(G<<8)|(B|0);
-      }
-    }
-  }
-  for(const rings of profiles){
-    let old=null;
-    for(const ring of rings){
-      const row=ring.map(vertex);
-      if(old)for(let i=0;i<row.length;i++){
-        const j=(i+1)%row.length;
-        triangle(old[i],row[i],old[j]);triangle(old[j],row[i],row[j]);
-      }
-      old=row;
-    }
-  }
-  // Empty samples reduce opacity only. Including them in RGB would add a dark fringe.
-  const rgba=new Uint8ClampedArray(width*height*4);
-  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-    const j=2*(y*w+x),a=rgb[j],b=rgb[j+1],c=rgb[j+w],d=rgb[j+w+1];
-    if(!(a|b|c|d))continue;
-    const n=(a?1:0)+(b?1:0)+(c?1:0)+(d?1:0),i=4*(y*width+x);
-    rgba[i]=((a>>16)+(b>>16)+(c>>16)+(d>>16))/n;
-    rgba[i+1]=((a>>8&255)+(b>>8&255)+(c>>8&255)+(d>>8&255))/n;
-    rgba[i+2]=((a&255)+(b&255)+(c&255)+(d&255))/n;
-    rgba[i+3]=255*n/4;
-  }
-  return rgba;
-}
-
-function twinSurface(canvas,choose,rotate,markers){
-  const ctx=canvas.getContext?.('2d');
-  if(!ctx)return null;
-  let drag,cache,oldAngle,oldShape,oldSize,points=[],angle=0,inside=false,raf;
-  function ring(x,y,r,fill,stroke,w=1){
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-    if(fill){ctx.fillStyle=fill;ctx.fill();}
-    if(stroke){ctx.lineWidth=w;ctx.strokeStyle=stroke;ctx.stroke();}
-  }
-  function draw(state){
-    const {selected,shape,size}=state;
-    angle=state.angle;inside=state.inside;
-    const scale=2;
-    if(!cache){
-      cache=(canvas.ownerDocument||document).createElement('canvas');cache.width=300*scale;cache.height=470*scale;
-    }
-    if(oldAngle!==angle||oldShape!==shape||oldSize!==size){
-      cache.getContext('2d').putImageData(new ImageData(frame(angle,scale,shape,size),cache.width,cache.height),0,0);
-      oldAngle=angle;oldShape=shape;oldSize=size;
-    }
-    ctx.setTransform(2,0,0,2,0,0);
-    ctx.clearRect(0,0,300,470);
-    ctx.strokeStyle='#548fb055';ctx.lineWidth=.8;
-    for(const radius of [48,77,110]){
-      ctx.beginPath();ctx.ellipse(150,441,radius,radius*.18,0,0,Math.PI*2);ctx.stroke();
-    }
-    ctx.globalAlpha=inside?.52:.97;
-    ctx.drawImage(cache,0,0,300,470);ctx.globalAlpha=1;
-    points=project(angle,inside,shape,size,selected);
-    markers(ctx,points,ring,state);
-  }
-  const pos=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*470/r.height];};
-  canvas.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    drag={x:e.clientX,y:e.clientY,angle,id:e.pointerId};
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointermove',e=>{
-    if(!drag||drag.id!==e.pointerId)return;
-    const delta=e.clientX-drag.x;
-    if(Math.abs(delta)<5&&!drag.moved)return;
-    drag.moved=true;
-    cancelAnimationFrame(raf);
-    raf=requestAnimationFrame(()=>{if(drag)rotate((drag.angle+delta*1.1+3600)%360,inside);});
-  });
-  function end(e){
-    if(!drag||drag.id!==e.pointerId)return;
-    const start=drag;drag=null;cancelAnimationFrame(raf);
-    if(start.moved||e.type!=='pointerup')rotate(angle,inside);
-    else if(Math.abs(start.y-e.clientY)<10)choose(pick(points,...pos(e)),true);
-  }
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,end);
-  canvas.addEventListener('keydown',e=>{
-    if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();rotate((angle+(e.key==='ArrowLeft'?345:15))%360,inside);}
-    if(e.key==='Escape')choose(null);
-  });
-  return {draw};
-}
-
-twinSurface.parts=()=>build('neutral','regular').parts;return twinSurface
-})()
+const createTwin={parts:()=>build('neutral','regular').parts}
 
 const rad = Math.PI / 180
 const shift = (p) => new M().makeTranslation(p.x, p.y, p.z)
@@ -371,7 +160,7 @@ function limbs(rig, row, s) {
 
 const T = THREE, M = T.Matrix4, V = T.Vector3
 const centre = mesh => mesh.geometry.boundingBox.getCenter(new V())
-const meshes = [], byKey = new Map(), kneeParts = {}
+const meshes = [], byKey = new Map()
 const scene = new T.Scene(), camera = new T.OrthographicCamera(-1,1,1,-1,.01,1000)
 const skeleton = new T.Group(), joint = new T.Group()
 scene.add(skeleton, joint, new T.HemisphereLight(0xfff6ec,0x8da8be,1.5))
@@ -454,7 +243,7 @@ function walkPose() {
   }
 }
 function paintMaterials(){
-  const dark = (document.documentElement.dataset.appearance || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')) === 'dark'
+  const dark = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')) === 'dark'
   const bone = dark ? 0xb1e3ec : 0xd9be90
   const warm = dark ? 0xbdff68 : 0xcc542b
   const tissue = dark ? 0x2bbbc0 : 0x42908c
@@ -512,7 +301,7 @@ function drawModel(){
 }
 async function activateModel(which,token) {
   el('loading').hidden = false
-  el('loading').textContent = 'Loading '+(which==='walk'?'Motion Atlas':'Knee VR')+'…'
+  el('loading').textContent = 'Loading Motion Atlas…'
   try {
     if (!renderer) {
       renderer = new T.WebGLRenderer({canvas:el('model'),alpha:true,antialias:true})
@@ -541,11 +330,13 @@ async function activateModel(which,token) {
   } catch(error) {
     if (token!==loadingId) return
     console.error(error)
-    el('loading').textContent = 'The model needs WebGL. Select this option again to retry.'
+    el('loading').textContent = 'The model could not be shown. Select a view again to retry.'
   }
 }
 new ResizeObserver(drawModel).observe(el('model'))
-new MutationObserver(()=>{paintMaterials();drawModel()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-appearance']})
+const repaint=()=>{if(ready){paintMaterials();drawModel()}}
+new MutationObserver(repaint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',repaint)
 
 // Fit the neutral Digital Me rings to the Motion Atlas rest pose.
 // Two neighbouring reference segments drive each ring.
@@ -646,4 +437,11 @@ let x
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);x=e.clientX}
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){yaw+=(e.clientX-x)*.012;x=e.clientX;drawModel()}}
 canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();yaw+=e.key==='ArrowLeft'?-.2:.2;drawModel()}}
-view(location.hash==='#spine'?'spine':location.pathname.includes('/cast/')?'tour':'skeleton')
+// Load the models only when the figure is on screen, and pause the motion while it is off screen.
+let started=false, resume=false
+new IntersectionObserver(([entry])=>{
+ if(entry.isIntersecting){
+  if(!started){started=true;view(location.hash==='#spine'?'spine':location.pathname.includes('/cast/')?'tour':'skeleton')}
+  else if(resume){resume=false;play()}
+ }else if(started && wantsMotion){resume=true;pause()}
+}).observe(canvas)

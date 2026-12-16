@@ -5,11 +5,11 @@ function show(mode) {
   for (const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.appearanceChoice === mode))
 }
 for (const button of buttons) button.addEventListener('click',()=>{
-  document.documentElement.dataset.appearance = button.dataset.appearanceChoice
+  document.documentElement.dataset.theme = button.dataset.appearanceChoice
   show(button.dataset.appearanceChoice)
 })
 function follow(){
-  if (!document.documentElement.dataset.appearance) show(system.matches?'dark':'light')
+  if (!document.documentElement.dataset.theme) show(system.matches?'dark':'light')
 }
 system.addEventListener('change',follow)
 follow()
