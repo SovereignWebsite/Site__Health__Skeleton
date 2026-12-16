@@ -28,10 +28,12 @@
 <script type="module" src="main.mjs"></script>
 <script defer src="/assets/obs/config.js"></script>
 <script defer src="/assets/obs/sg-obs.js"></script>
+<link rel="stylesheet" href="/assets/local-nav.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="health-sites" aria-label="Health family" data-health-family></nav>
+<nav class="local-strip" aria-label="This site"><a class="name" href="/">Skeleton</a><a href="/experiments/cast/">Walking reveal</a><a href="/experiments/atlas/">Atlas</a><a href="/start/">Start here</a><a href="/agents/">Use with your AI</a></nav>
 <main id="main"><a href="/">← Skeleton</a> · PADEL / 03<h1>Off the back wall</h1><div class="stage"><canvas id="stage" role="img" aria-label="An adult reference skeleton playing a padel shot off the back wall, with the joint in focus highlighted. Drag to rotate."></canvas><div class="note"><strong id="focus"></strong><h2 id="cue">Loading anatomy…</h2></div></div><select id="view" aria-label="Camera"><option value="0">Whole body</option><option value="1">Racket arm</option><option value="2">Footwork</option></select><div class="bar"><button id="play" disabled>Play</button><input aria-label="Position" type="range" id="time" value="0" max="136.4" step=".01"><output id="stamp"></output><select id="speed" aria-label="Speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></div>
 <button data-t="23">Turn</button> <button data-t="38">Bounce</button> <button data-t="42.3">Contact</button> <button data-t="44">Step</button> <button data-t="80">Repeat</button>
 <p id="sound">Silent rehearsal · Choose backwall.mp3 for music</p><input id="file" type="file" accept="audio/*" aria-label="Local song">

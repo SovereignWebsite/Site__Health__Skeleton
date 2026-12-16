@@ -48,3 +48,13 @@ body:has(.family-credit) header:has(> nav.local-links) { padding-right:9.5rem }
 /* SKN-R1 (cl-8.programme.dev; as Ankle a02ad3a): below 1100px the Sovereign Website menu sits at the top right of pages
    without the guide header, so give their header room under it. */
 @media (max-width:1099px){ body header:not(.guide-head):has(> nav.local-links){ padding-top:3.5rem } }
+
+/* A slim strip with Skeleton's menu under the family bar, on pages that keep their own app header
+   (the atlases, the family design study, /padel/). Built by tools/build_local.py. */
+.local-strip{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.1rem;box-sizing:border-box;margin:0;
+  padding:.5rem max(1rem,(100% - 75rem)/2);border-bottom:1px solid var(--fam-rule,#bec6b6);
+  background:var(--fam-paper,#faf7ed);font:600 .86rem/1.4 var(--fam-font,system-ui,sans-serif)}
+.local-strip a{color:var(--fam-accent,#194b38);text-decoration:none}
+.local-strip a:hover,.local-strip a[aria-current]{text-decoration:underline;text-underline-offset:.3em}
+.local-strip a:focus-visible{outline:2px solid var(--fam-mark,#a04721);outline-offset:2px}
+.local-strip .name{font-weight:700;letter-spacing:-.02em;margin-right:auto;color:var(--fam-ink,#193e32)}
