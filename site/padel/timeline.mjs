@@ -136,7 +136,6 @@ export function clock(draw) {
     if (Math.abs(audio.duration - 136.4) > 0.5)
       $('sound').textContent = 'Different duration. Cues may drift.'
   }
-  // OFFLINE_TRACK
   show(0)
   play.disabled = false
 }
